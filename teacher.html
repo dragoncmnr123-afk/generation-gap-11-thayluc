@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Giáo Viên — English 11 | Thầy Lực</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff8233" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=xmas11" />
+  <link rel="stylesheet" href="/teacher.css?v=xmas11" />
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <nav class="brand-topbar no-print">
+    <a href="/teacher/" class="e11-logo">
+      <span class="e11-dots-wrap">
+        <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+        <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
+      </span>
+      <span>English 11</span>
+    </a>
+    <div class="topbar-right">
+      <a href="/" target="_blank" class="topbar-pill">Trang Học sinh</a>
+      <a href="/tai-app/" target="_blank" class="topbar-pill">Tải App &amp; QR</a>
+      <a href="/404/" target="_blank" class="topbar-pill">Trang 404 Noel</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN GATE -->
+  <section id="loginGate" class="login-gate">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <span class="pill pill-modern" style="margin-bottom: 10px;">Cổng Quản Trị Giáo Viên</span>
+      <h1 class="login-title">Đăng nhập Trang Thầy Lực</h1>
+      <p class="login-desc">
+        Nhập mã PIN giáo viên để xem danh sách bài nộp theo thời gian thực, thống kê lỗi sai cả lớp và bình chọn <strong>"Thầy Lực đẹp trai không?"</strong>.
+      </p>
+      <form id="loginForm" class="login-form">
+        <label for="pinInput">Mã PIN Giáo viên</label>
+        <input id="pinInput" type="password" placeholder="Nhập mã PIN (mặc định: thayluc11)" autocomplete="current-password" required />
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          🔓 Mở Cổng Giáo Viên
+        </button>
+        <p id="loginError" class="login-error hidden"></p>
+      </form>
+      <div class="login-footer-link">
+        <a href="/">← Chuyển sang giao diện Học sinh</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TEACHER DASHBOARD -->
+  <div id="teacherApp" class="app-shell teacher-shell hidden">
+    <!-- Top Header & Share Links -->
+    <header class="teacher-hero">
+      <div class="teacher-hero-top">
+        <div>
+          <div class="hero-badges" style="justify-content:flex-start; margin-bottom:8px;">
+            <span class="pill pill-bridge" id="serverStatusPill">🟢 Máy chủ đang hoạt động</span>
+            <span class="pill pill-retro">📚 Tiếng Anh Khối 11</span>
+            <span class="pill pill-modern">👨‍🏫 GV: Thầy Lực</span>
+          </div>
+          <h1 class="teacher-title">Bảng Quản Lý Bài Tập — The Generation Gap</h1>
+          <p class="teacher-subtitle">
+            Dữ liệu học sinh nộp được lưu trữ tập trung 24/7 trên nền tảng đám mây • Tự động cập nhật theo thời gian thực.
+          </p>
+        </div>
+
+        <div class="teacher-top-actions">
+          <label class="auto-refresh-toggle">
+            <input type="checkbox" id="autoRefreshCheck" checked />
+            <span>Tự cập nhật (5s)</span>
+          </label>
+          <a href="/tai-app" target="_blank" class="btn btn-accent btn-sm">📲 Trang Tải App &amp; QR</a>
+          <button type="button" id="btnRefreshNow" class="btn btn-primary btn-sm">🔄 Làm mới</button>
+          <button type="button" id="btnLogout" class="btn btn-ghost btn-sm">🔒 Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- Shareable Links Strip -->
+      <div class="links-strip">
+        <div class="link-box">
+          <span class="link-label">🔗 Link gửi cho Học sinh làm bài:</span>
+          <div class="link-row">
+            <input type="text" id="studentShareUrl" readonly />
+            <button type="button" id="btnCopyStudentUrl" class="btn btn-accent btn-sm">📋 Sao chép</button>
+            <a id="btnOpenStudentUrl" href="/" target="_blank" class="btn btn-ghost btn-sm">↗ Mở thử</a>
+          </div>
+        </div>
+        <div class="link-box">
+          <span class="link-label">👨‍🏫 Link Cổng Giáo Viên (riêng thầy):</span>
+          <div class="link-row">
+            <input type="text" id="teacherShareUrl" readonly />
+            <button type="button" id="btnCopyTeacherUrl" class="btn btn-primary btn-sm">📋 Sao chép</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI METRICS -->
+    <section class="kpi-grid">
+      <div class="kpi-card kpi-primary">
+        <span class="kpi-label">👥 Tổng số bài đã nộp</span>
+        <strong id="kpiTotalSubs" class="kpi-value">0</strong>
+        <span id="kpiClassCount" class="kpi-sub">Chưa có bài nộp nào</span>
+      </div>
+      <div class="kpi-card kpi-ok">
+        <span class="kpi-label">🏆 Điểm TB sau tự sửa</span>
+        <strong id="kpiAvgFinal" class="kpi-value">—</strong>
+        <span id="kpiAvgFirst" class="kpi-sub">Điểm TB lần đầu: —</span>
+      </div>
+      <div class="kpi-card kpi-retro">
+        <span class="kpi-label">😍 Khen "Thầy Lực đẹp trai"</span>
+        <strong id="kpiHandsomeRate" class="kpi-value">—</strong>
+        <span id="kpiHandsomeSub" class="kpi-sub">Đang chờ bình chọn</span>
+      </div>
+      <div class="kpi-card kpi-warn">
+        <span class="kpi-label">⚠️ Câu lớp hay sai nhất</span>
+        <strong id="kpiHardestQ" class="kpi-value" style="font-size:1.25rem;">—</strong>
+        <span id="kpiHardestSub" class="kpi-sub">Thống kê tự động từ bài nộp</span>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <nav class="teacher-tabs" role="tablist">
+      <button type="button" class="teacher-tab active" data-tab="roster">🎓 3 Lớp Khối 11 &amp; Tiến trình (<span id="tabRosterDone">0</span>/<span id="tabRosterTotal">125</span>)</button>
+      <button type="button" class="teacher-tab" data-tab="submissions">📋 Bảng điểm &amp; Bài nộp (<span id="tabSubCount">0</span>)</button>
+      <button type="button" class="teacher-tab" data-tab="editor">✏️ Quản lý &amp; Thêm bài tập (<span id="tabQCount">20</span>)</button>
+      <button type="button" class="teacher-tab" data-tab="analytics">📊 Phân tích lỗi sai &amp; Bình chọn Thầy Lực</button>
+      <button type="button" class="teacher-tab" data-tab="key">📖 Đáp án giảng dạy &amp; Cài đặt</button>
+    </nav>
+
+    <!-- TAB 0: 3-CLASS ROSTER & PERSONAL PROGRESS TRACKER (11A3, 11C2, 11C3 — 125 HS) -->
+    <section id="tab-roster" class="teacher-panel">
+      <div class="roster-summary-strip">
+        <div class="roster-sum-box rsum-ok">
+          <span>🟢 Đã hoàn thành &amp; nộp bài</span>
+          <strong id="rosterCountSubmitted">0 / 125</strong>
+        </div>
+        <div class="roster-sum-box rsum-prog">
+          <span>🔵 Đang làm bài / Đã đăng nhập</span>
+          <strong id="rosterCountInProgress">0 / 125</strong>
+        </div>
+        <div class="roster-sum-box rsum-idle">
+          <span>⚪ Chưa bắt đầu</span>
+          <strong id="rosterCountNotStarted">125 / 125</strong>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="toolbar-filters">
+          <input type="search" id="searchRoster" class="toolbar-input" placeholder="🔍 Tìm theo tên hoặc mã (VD: 11A301, 11C201)..." />
+          <select id="filterRosterClass" class="toolbar-select">
+            <option value="all">Tất cả 3 lớp (125 HS)</option>
+            <option value="11A3">Lớp 11A3 (46 HS)</option>
+            <option value="11C2">Lớp 11C2 (41 HS)</option>
+            <option value="11C3">Lớp 11C3 (38 HS)</option>
+          </select>
+          <select id="filterRosterStatus" class="toolbar-select">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="submitted">🟢 Đã nộp bài</option>
+            <option value="in_progress">🔵 Đang làm dở / Đã vào</option>
+            <option value="not_started">⚪ Chưa bắt đầu</option>
+          </select>
+        </div>
+        <div class="toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btnExportRosterCodes" class="btn btn-primary btn-sm">🪪 Tải DS Mã Code (.csv)</button>
+          <button type="button" id="btnExportRosterProgress" class="btn btn-teal btn-sm">📥 Xuất Tiến trình (.csv)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="subs-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã Code</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Trạng thái</th>
+              <th>Tiến trình</th>
+              <th>Điểm sửa</th>
+              <th>Lần đầu</th>
+              <th>Cập nhật lúc</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="rosterTableBody">
+            <tr><td colspan="10" style="text-align:center; padding:24px; color:var(--ink-muted);">⏳ Đang tải danh sách 125 học sinh (11A3, 11C2, 11C3)...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 1: SUBMISSIONS TABLE -->
+    <section id="tab-submissions" class="teacher-panel hidden">
+      <div class="toolbar-row">
+        <div class="toolbar-filters">
+          <input type="search" id="searchStudent" class="toolbar-input" placeholder="🔍 Tìm theo tên học sinh..." />
+          <select id="filterClass" class="toolbar-select">
+            <option value="all">Tất cả các lớp</option>
+          </select>
+          <select id="sortOrder" class="toolbar-select">
+            <option value="newest">Mới nộp nhất</option>
+            <option value="score_desc">Điểm cao → thấp</option>
+            <option value="score_asc">Điểm thấp → cao</option>
+            <option value="name_asc">Tên A → Z</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="btnExportCsv" class="btn btn-teal btn-sm">📥 Xuất Excel (.csv)</button>
+        </div>
+      </div>
+
+      <div id="emptySubsBox" class="empty-subs-box">
+        <div style="font-size:2.4rem; margin-bottom:8px;">📬</div>
+        <h3>Chưa có học sinh nào nộp bài</h3>
+        <p>Thầy chỉ cần sao chép <strong>Link gửi Học sinh</strong> ở phía trên và gửi vào nhóm lớp. Khi học sinh bấm nộp bài, điểm số và nhận xét sẽ tự động hiện ngay tại đây!</p>
+      </div>
+
+      <div id="tableWrap" class="table-wrap hidden">
+        <table class="subs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Học sinh</th>
+              <th>Lớp</th>
+              <th>Điểm sửa</th>
+              <th>Lần đầu</th>
+              <th>Gerund</th>
+              <th>Modal</th>
+              <th>Thầy Lực đẹp trai?</th>
+              <th>Thời gian</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="subsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 1b: LIVE EXERCISE MANAGER (REAL-TIME SYNC TO STUDENTS!) -->
+    <section id="tab-editor" class="teacher-panel hidden">
+      <div class="editor-banner">
+        <div>
+          <h3 style="margin:0 0 4px;">🚀 Cập nhật bài tập thời gian thực cho App Học sinh</h3>
+          <p class="panel-note" style="margin:0;">
+            Mỗi khi thầy thêm, sửa hoặc xóa câu hỏi tại đây, <strong>App đã cài trên điện thoại iOS &amp; Android của học sinh sẽ tự động cập nhật trong ~15 giây</strong> (không cần cài lại App, không mất bài học sinh đang làm dở!).
+          </p>
+          <p class="panel-note" style="margin:6px 0 0; font-weight:700; color:var(--bridge-teal);" id="editorSyncMeta">
+            Đang dùng bộ 20 câu mặc định (10 Gerund + 10 Modal Verbs)
+          </p>
+        </div>
+        <div class="editor-top-btns">
+          <button type="button" id="btnOpenAddQ" class="btn btn-accent btn-sm">➕ Thêm câu hỏi mới</button>
+          <button type="button" id="btnResetDefaultQ" class="btn btn-ghost btn-sm">↺ Khôi phục 20 câu gốc</button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Form -->
+      <form id="qEditorForm" class="q-editor-form hidden">
+        <div class="q-editor-form-head">
+          <h4 id="qFormTitle" style="margin:0;">➕ Thêm câu hỏi mới</h4>
+          <button type="button" id="btnCancelQForm" class="btn btn-ghost btn-sm">✕ Đóng</button>
+        </div>
+
+        <input type="hidden" id="qEditIndex" value="-1" />
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="qPart">Phần bài tập</label>
+            <select id="qPart">
+              <option value="gerund">Phần 1: Gerund (V-ing Rewrite)</option>
+              <option value="modal">Phần 2: Modal Verbs (có gợi ý phía sau)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="qLevel">Mức độ khó</label>
+            <select id="qLevel">
+              <option value="easy">Dễ ★</option>
+              <option value="medium" selected>Trung bình ★★</option>
+              <option value="hard">Khó ★★★</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="qOriginal">Câu gốc (đề bài cho học sinh viết lại) *</label>
+          <input type="text" id="qOriginal" placeholder="VD: It is not necessary for teens to follow every trend on social media." required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field" id="qStarterWrap">
+            <label for="qStarter">Gợi ý đầu câu (dành cho phần Gerund)</label>
+            <input type="text" id="qStarter" placeholder="VD: Teens enjoy / My parents avoid..." />
+          </div>
+          <div class="form-field" id="qHintAfterWrap">
+            <label for="qHintAfter">Từ gợi ý trong ngoặc phía sau (dành cho Modal Verbs)</label>
+            <input type="text" id="qHintAfter" placeholder="VD: should, mustn't, don't have to, ought..." />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="qModelAnswer">Đáp án chuẩn đầy đủ *</label>
+          <input type="text" id="qModelAnswer" placeholder="VD: Teens don't have to follow every trend on social media." required />
+        </div>
+
+        <div class="form-field">
+          <label for="qAcceptedExtra">Các biến thể đáp án khác cũng được chấm ĐÚNG (mỗi dòng 1 câu — tùy chọn)</label>
+          <textarea id="qAcceptedExtra" rows="2" placeholder="VD:&#10;Teens do not have to follow every trend on social media."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="qFormulaHint">Gợi ý công thức (khi học sinh bấm xem gợi ý)</label>
+            <input type="text" id="qFormulaHint" placeholder="VD: It is not necessary for sb to V → S + don't have to + V." />
+          </div>
+          <div class="form-field">
+            <label for="qExplanation">Giải thích tiếng Việt (hiện khi chấm/sửa đáp án)</label>
+            <input type="text" id="qExplanation" placeholder="VD: Dùng 'don't have to + V' để diễn tả việc không cần thiết." />
+          </div>
+        </div>
+
+        <div class="form-actions-row">
+          <button type="submit" id="btnSaveQCloud" class="btn btn-primary">🚀 Lưu &amp; Cập nhật ngay cho App Học sinh</button>
+          <button type="button" id="btnCancelQForm2" class="btn btn-ghost">Hủy</button>
+        </div>
+      </form>
+
+      <!-- Filter & List of Questions -->
+      <div class="editor-filter-row">
+        <button type="button" class="filter-tab active" data-efilter="all">Tất cả</button>
+        <button type="button" class="filter-tab" data-efilter="gerund">Phần 1: Gerund</button>
+        <button type="button" class="filter-tab" data-efilter="modal">Phần 2: Modal Verbs</button>
+      </div>
+      <div id="editorQuestionList" class="editor-q-list"></div>
+    </section>
+
+    <!-- TAB 2: ANALYTICS & HANDSOME POLL -->
+    <section id="tab-analytics" class="teacher-panel hidden">
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>💖 Thống kê bình chọn: "Thầy Lực đẹp trai không?"</h3>
+          <div id="handsomeStatsBars" class="poll-bars"></div>
+        </div>
+        <div class="analytics-card">
+          <h3>💌 Lời nhắn &amp; Nhận xét từ học sinh</h3>
+          <div id="commentsWall" class="comments-wall"></div>
+        </div>
+      </div>
+
+      <div class="analytics-card" style="margin-top:18px;">
+        <h3>📈 Tỷ lệ làm đúng ngay lần đầu theo từng câu (20 câu)</h3>
+        <p class="panel-note">Giúp thầy nhìn nhanh câu ngữ pháp nào học sinh khối 11 đang gặp khó để giảng lại trực tiếp trên lớp.</p>
+        <div id="questionAccuracyList" class="accuracy-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANSWER KEY & SETTINGS -->
+    <section id="tab-key" class="teacher-panel hidden">
+      <div class="settings-grid">
+        <div class="analytics-card">
+          <h3>🗄️ Thông tin Kho lưu trữ dữ liệu</h3>
+          <p class="panel-note">Toàn bộ bài nộp của học sinh được lưu trữ an toàn, tự động 24/7 tại kho dữ liệu:</p>
+          <code id="storagePathDisplay" class="storage-path-box">storage/submissions.json</code>
+          <p class="panel-note" style="margin-top:8px;">Cập nhật lần cuối lúc: <strong id="lastSyncTime">—</strong></p>
+        </div>
+
+        <div class="analytics-card">
+          <h3>🔑 Đổi mã PIN Giáo viên &amp; Quản lý dữ liệu</h3>
+          <form id="changePinForm" class="pin-change-form">
+            <input type="text" id="newPinInput" placeholder="Nhập mã PIN mới (từ 4 ký tự)..." minlength="4" maxlength="32" required />
+            <button type="submit" class="btn btn-primary btn-sm">Lưu PIN mới</button>
+          </form>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-soft); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:0.84rem; color:var(--err-main); font-weight:600;">Xóa toàn bộ bài nộp cũ (ví dụ sau khi thử nghiệm):</span>
+            <button type="button" id="btnClearAllSubs" class="btn btn-warning btn-sm">🗑️ Xóa hết bài nộp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="analytics-card" style="margin-top:18px;">
+        <h3>📖 Bảng đáp án chuẩn &amp; Ghi chú giảng dạy (20 câu)</h3>
+        <div id="answerKeyContainer" class="answer-key-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STUDENT DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalStudentTitle">Chi tiết bài làm</h3>
+          <p id="modalStudentMeta" class="modal-meta"></p>
+        </div>
+        <button type="button" id="btnCloseModal" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/data.js?v=xmas11"></script>
+  <script src="/teacher.js?v=xmas11"></script>
+</body>
+</html>

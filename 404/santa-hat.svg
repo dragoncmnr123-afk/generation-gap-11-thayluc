@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="hatRed" x1="20" y1="10" x2="90" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF233C"/>
+      <stop offset="55%" stop-color="#D90429"/>
+      <stop offset="100%" stop-color="#9B0A1F"/>
+    </linearGradient>
+    <linearGradient id="hatHighlight" x1="28" y1="16" x2="62" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF758F" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EF233C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="furWhite" x1="12" y1="62" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#7C2D12" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <!-- Drooping Red Felt Hat Body -->
+    <path
+      d="M18 68 C19 36, 40 12, 66 13 C86 14, 98 28, 102 48 C103 52, 99 56, 95 54 C89 51, 86 44, 79 42 C78 51, 80 61, 83 68 Z"
+      fill="url(#hatRed)"
+      stroke="#FFFFFF"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <!-- Soft Velvet Highlight -->
+    <path
+      d="M27 59 C29 36, 45 19, 64 19 C73 19, 80 23, 84 29 C71 27, 52 36, 40 58 Z"
+      fill="url(#hatHighlight)"
+    />
+    <!-- Fluffy White Pom-Pom -->
+    <circle cx="101" cy="54" r="11.5" fill="url(#furWhite)" stroke="#F8FAFC" stroke-width="1.5"/>
+    <circle cx="97" cy="50" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+    <!-- Fluffy White Fur Brim -->
+    <path
+      d="M11 72 C10 64, 17 60, 25 61 C31 58, 41 58, 49 60 C57 58, 67 58, 75 61 C83 60, 90 64, 89 72 C89 80, 82 84, 73 83 C65 86, 56 85, 49 84 C41 86, 31 86, 24 83 C16 84, 10 80, 11 72 Z"
+      fill="url(#furWhite)"
+      stroke="#FFFFFF"
+      stroke-width="1.5"
+    />
+    <!-- Soft Fur Rim Highlight -->
+    <path
+      d="M20 67 C34 64, 64 64, 79 67"
+      stroke="#FFFFFF"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      opacity="0.9"
+    />
+  </g>
+</svg>

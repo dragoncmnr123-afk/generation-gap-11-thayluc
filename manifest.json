@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "English 11 — Bài Tập Thầy Lực",
+  "short_name": "English 11",
+  "description": "Ứng dụng bài tập trực tiếp Tiếng Anh Khối 11 (Gerund & Modal Verbs) — GV: Thầy Lực",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#ff8233",
+  "theme_color": "#ff8233",
+  "lang": "vi",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

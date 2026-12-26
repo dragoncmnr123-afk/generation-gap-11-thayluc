@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tải App English 11 (iOS &amp; Android) | Thầy Lực</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff8233" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="English 11" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .dl-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .dl-hero {
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 22px;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(255, 130, 51, 0.18), transparent 48%),
+        radial-gradient(circle at 100% 100%, rgba(253, 172, 85, 0.24), transparent 48%);
+    }
+
+    .dl-app-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .dl-big-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 12px 26px rgba(67, 56, 202, 0.28);
+      flex-shrink: 0;
+    }
+
+    .dl-title {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      line-height: 1.18;
+    }
+
+    .dl-dev {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--bridge-teal);
+    }
+
+    .dl-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .dl-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .dl-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .qr-panel {
+      background: #ffffff;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .qr-panel img {
+      width: 172px;
+      height: 172px;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .zalo-alert {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .os-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .os-card.os-active {
+      border-color: var(--modern-main);
+      box-shadow: 0 12px 28px rgba(67, 56, 202, 0.14);
+    }
+
+    .os-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .os-card-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .os-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--modern-soft);
+      color: var(--modern-dark);
+    }
+
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .feat-box {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .feat-box .feat-ic {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .feat-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+    }
+
+    .feat-box p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .dl-hero {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+      }
+
+      .qr-panel {
+        display: none;
+      }
+
+      .os-grid,
+      .feature-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .dl-big-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <nav class="brand-topbar no-print">
+    <a href="/" class="e11-logo">
+      <span class="e11-dots-wrap">
+        <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+        <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
+      </span>
+      <span>English 11</span>
+    </a>
+    <div class="topbar-right">
+      <a href="/" class="topbar-pill">Làm bài ngay</a>
+      <a href="/404/" class="topbar-pill">Trang 404 Noel</a>
+    </div>
+  </nav>
+
+  <div class="dl-shell">
+    <!-- Zalo/Messenger In-App Browser Warning -->
+    <div id="zaloNotice" class="zalo-alert hidden">
+      <strong>⚠️ Em đang mở link bên trong Zalo / Messenger!</strong><br />
+      Để tải App độc lập ra màn hình chính điện thoại, em bấm dấu <strong>•••</strong> (hoặc <strong>⋮</strong>) ở góc trên cùng bên phải → chọn
+      <strong>Mở bằng Safari</strong> (iPhone) hoặc <strong>Mở bằng Chrome</strong> (Android), sau đó bấm cài App ngay nhé!
+    </div>
+
+    <!-- App Store Style Hero -->
+    <section class="dl-hero">
+      <div>
+        <div class="dl-app-head">
+          <img src="/icons/icon-512.png" alt="Biểu tượng ứng dụng GenGap 11" class="dl-big-icon" />
+          <div>
+            <h1 class="dl-title">English 11 — Thầy Lực 🎅</h1>
+            <div class="dl-dev">GV: Thầy Lực • Khối 11 • The Generation Gap</div>
+          </div>
+        </div>
+
+        <p style="margin:0; font-size:0.93rem; color:var(--ink-secondary);">
+          Ứng dụng học và làm bài tập viết lại câu <strong>10 câu Gerund + 10 câu Modal Verbs</strong> độc lập cho điện thoại
+          <strong>iPhone (iOS)</strong> và <strong>Android</strong>. Chạy toàn màn hình như App riêng, làm bài cả khi mất mạng và tự động nộp điểm 24/7 về máy Thầy Lực!
+        </p>
+
+        <div class="dl-meta-row">
+          <span class="dl-chip">⭐ 5.0 • Khối 11</span>
+          <span class="dl-chip">🍎 iOS &amp; 🤖 Android</span>
+          <span class="dl-chip">📴 Dùng được Offline</span>
+          <span class="dl-chip">🆓 Miễn phí 100%</span>
+        </div>
+
+        <div class="dl-cta-row">
+          <button type="button" id="btnInstallPrimary" class="btn btn-primary btn-lg">
+            📲 Tải / Cài App về điện thoại
+          </button>
+          <a href="/" class="btn btn-accent btn-lg">
+            🚀 Mở App làm bài ngay
+          </a>
+        </div>
+        <p id="installStatusNote" style="margin:10px 0 0; font-size:0.82rem; color:var(--ok-main); font-weight:700;"></p>
+      </div>
+
+      <!-- Classroom Projector QR Code -->
+      <div class="qr-panel">
+        <img id="qrImg" alt="Mã QR tải App GenGap 11" />
+        <div class="qr-caption">📷 Quét mã QR bằng Camera điện thoại để tải App GenGap 11</div>
+        <button type="button" id="btnCopyDlLink" class="btn btn-ghost btn-sm" style="margin-top:8px; width:100%;">
+          📋 Sao chép link tải App
+        </button>
+      </div>
+    </section>
+
+    <!-- Platform-Specific Install Cards -->
+    <section class="os-grid">
+      <!-- Android -->
+      <article id="cardAndroid" class="os-card">
+        <div class="os-card-head">
+          <h2>🤖 Điện thoại Android</h2>
+          <span class="os-badge">Samsung • Oppo • Xiaomi</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:0.86rem; color:var(--ink-secondary);">
+          Cài trực tiếp gói <strong>WebAPK độc lập</strong> vào ngăn ứng dụng Android — không bị cảnh báo file lạ:
+        </p>
+        <div class="install-step-list">
+          <div class="install-step">
+            <span class="install-step-num">1</span>
+            <div>Mở trang này bằng trình duyệt <strong>Google Chrome</strong>.</div>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">2</span>
+            <div>Bấm nút xanh <strong>📲 Tải / Cài App về điện thoại</strong> ở phía trên (hoặc bấm dấu <strong>⋮</strong> góc trên phải Chrome).</div>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">3</span>
+            <div>Chọn <strong>“Cài đặt ứng dụng” (Install app)</strong> → bấm <strong>Cài đặt</strong>. Biểu tượng <strong>GenGap 11</strong> sẽ xuất hiện ngay trên màn hình chính!</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- iOS -->
+      <article id="cardIOS" class="os-card">
+        <div class="os-card-head">
+          <h2>🍎 iPhone / iPad (iOS)</h2>
+          <span class="os-badge">Safari • Toàn màn hình</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:0.86rem; color:var(--ink-secondary);">
+          Cài trực tiếp thành <strong>App độc lập trên iOS</strong> không cần App Store, không cần tài khoản Apple:
+        </p>
+        <div class="install-step-list">
+          <div class="install-step">
+            <span class="install-step-num">1</span>
+            <div>Mở trang này bằng trình duyệt <strong>Safari</strong> trên iPhone/iPad.</div>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">2</span>
+            <div>Bấm nút <strong>Chia sẻ (Share ⬆️)</strong> ở giữa thanh công cụ phía dưới Safari.</div>
+          </div>
+          <div class="install-step">
+            <span class="install-step-num">3</span>
+            <div>Chọn <strong>“Thêm vào MH chính” (Add to Home Screen ➕)</strong> → bấm <strong>Thêm</strong>. Mở App từ màn hình chính sẽ chạy full-screen như app thật!</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Highlights -->
+    <section class="feature-strip">
+      <div class="feat-box">
+        <div class="feat-ic">📴</div>
+        <h3>Làm bài cả khi Offline</h3>
+        <p>Đã cài xong là mở lên làm đủ 20 câu ngay cả khi tắt 4G/Wi-Fi; có mạng lại tự gửi bài về thầy.</p>
+      </div>
+      <div class="feat-box">
+        <div class="feat-ic">🛠️</div>
+        <h3>Tự chấm &amp; Sửa từng từ</h3>
+        <p>Báo đúng/sai ngay lập tức, tô đỏ lỗi sai, nhắc bẫy ngữ pháp và cho sửa lại đến khi đạt 10/10.</p>
+      </div>
+      <div class="feat-box">
+        <div class="feat-ic">☁️</div>
+        <h3>Đồng bộ Thầy Lực 24/7</h3>
+        <p>Nộp bài lúc nào cũng được kể cả khi thầy tắt máy tính — điểm và nhận xét lưu an toàn 24/7.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      }
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var isInApp = /Zalo|FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua);
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+
+      var cardAndroid = document.getElementById("cardAndroid");
+      var cardIOS = document.getElementById("cardIOS");
+      var zaloNotice = document.getElementById("zaloNotice");
+      var btnInstall = document.getElementById("btnInstallPrimary");
+      var statusNote = document.getElementById("installStatusNote");
+      var qrImg = document.getElementById("qrImg");
+      var btnCopy = document.getElementById("btnCopyDlLink");
+
+      var pageUrl = window.location.origin + "/tai-app";
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=" + encodeURIComponent(pageUrl);
+      qrImg.onerror = function () { qrImg.style.display = "none"; };
+
+      if (isInApp) zaloNotice.classList.remove("hidden");
+      if (isIOS) cardIOS.classList.add("os-active");
+      else if (isAndroid) cardAndroid.classList.add("os-active");
+
+      if (isStandalone) {
+        statusNote.textContent = "✅ Bạn đang mở trực tiếp từ App độc lập GenGap 11 rồi! Bấm 'Mở App làm bài ngay' nhé.";
+      }
+
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        btnInstall.textContent = "📲 Cài đặt App GenGap 11 ngay (1 chạm)";
+        statusNote.textContent = "✨ Điện thoại của bạn hỗ trợ cài App 1 chạm! Bấm nút xanh phía trên để cài ngay.";
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        statusNote.textContent = "🎉 Đã cài đặt thành công App GenGap 11 về màn hình chính điện thoại!";
+      });
+
+      btnInstall.addEventListener("click", function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              statusNote.textContent = "🎉 Đang hoàn tất cài đặt App GenGap 11 lên điện thoại...";
+            }
+            deferredPrompt = null;
+          });
+          return;
+        }
+        var target = isIOS ? cardIOS : cardAndroid;
+        target.classList.add("os-active");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        statusNote.textContent = isIOS
+          ? "🍎 Trên iPhone: Bấm nút Chia sẻ (⬆️) ở dưới Safari → chọn 'Thêm vào MH chính' nhé!"
+          : "🤖 Trên Android: Bấm dấu ⋮ ở góc trên phải Chrome → chọn 'Cài đặt ứng dụng' nhé!";
+      });
+
+      btnCopy.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pageUrl).then(function () {
+            btnCopy.textContent = "✅ Đã sao chép link!";
+            setTimeout(function () { btnCopy.textContent = "📋 Sao chép link tải App"; }, 2200);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

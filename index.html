@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>English 11 — Bài Tập Tiếng Anh Khối 11 | Thầy Lực</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0a2d24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="English 11" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/icons/xmas-fox.png?v=xmas18" fetchpriority="high" />
+  <link rel="stylesheet" href="/styles.css?v=xmas18" />
+  <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-enabled");</script>
+</head>
+<body class="mode-hub">
+  <!-- FESTIVE XMAS WELCOME SCREEN (Entry Page -> Tap "Bắt đầu ngay" to enter exercises!) -->
+  <section id="noelWelcomeScreen" class="noel-welcome" style="background:linear-gradient(180deg,#0a2d24 0%,#114737 46%,#185c45 80%,#0b2920 100%);" aria-label="Chào mừng đến với Global Success 11">
+    <!-- Hanging Twinkling Christmas Fairy String Lights -->
+    <svg class="xmas-lights-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q150 48 300 14 T600 16 T900 14 T1200 12" stroke="#1e293b" stroke-width="2.5" fill="none" opacity="0.7"/>
+      <circle class="bulb b1" cx="75" cy="24" r="6" fill="#FDE047"/>
+      <circle class="bulb b2" cx="165" cy="31" r="6" fill="#EF4444"/>
+      <circle class="bulb b3" cx="255" cy="21" r="6" fill="#7DD3FC"/>
+      <circle class="bulb b1" cx="375" cy="25" r="6" fill="#4ADE80"/>
+      <circle class="bulb b2" cx="465" cy="32" r="6" fill="#FDE047"/>
+      <circle class="bulb b3" cx="555" cy="22" r="6" fill="#F87171"/>
+      <circle class="bulb b1" cx="675" cy="25" r="6" fill="#FDE047"/>
+      <circle class="bulb b2" cx="765" cy="31" r="6" fill="#7DD3FC"/>
+      <circle class="bulb b3" cx="855" cy="20" r="6" fill="#EF4444"/>
+      <circle class="bulb b1" cx="975" cy="25" r="6" fill="#4ADE80"/>
+      <circle class="bulb b2" cx="1065" cy="30" r="6" fill="#FDE047"/>
+      <circle class="bulb b3" cx="1145" cy="19" r="6" fill="#F87171"/>
+    </svg>
+
+    <!-- Gentle Falling Snowflakes -->
+    <div class="xmas-snow-layer" aria-hidden="true">
+      <span class="snowflake" style="left:6%; animation-duration:8s; animation-delay:0s; font-size:14px;">❄</span>
+      <span class="snowflake" style="left:15%; animation-duration:11s; animation-delay:-3s; font-size:18px;">❄</span>
+      <span class="snowflake" style="left:24%; animation-duration:9s; animation-delay:-5s; font-size:12px;">•</span>
+      <span class="snowflake" style="left:33%; animation-duration:12s; animation-delay:-2s; font-size:16px;">❄</span>
+      <span class="snowflake" style="left:43%; animation-duration:10s; animation-delay:-6s; font-size:11px;">•</span>
+      <span class="snowflake" style="left:54%; animation-duration:9.5s; animation-delay:-1s; font-size:17px;">❄</span>
+      <span class="snowflake" style="left:64%; animation-duration:13s; animation-delay:-4s; font-size:13px;">•</span>
+      <span class="snowflake" style="left:74%; animation-duration:8.5s; animation-delay:-2.5s; font-size:19px;">❄</span>
+      <span class="snowflake" style="left:84%; animation-duration:11.5s; animation-delay:-7s; font-size:15px;">❄</span>
+      <span class="snowflake" style="left:93%; animation-duration:9.2s; animation-delay:-3.5s; font-size:12px;">•</span>
+    </div>
+
+    <!-- Giant Background "GLOBAL SUCCESS 11" Typography + Warm Holiday Glow -->
+    <div class="noel-bg-layer" aria-hidden="true">
+      <div class="noel-gs-stack">
+        <span class="noel-gs-line">GLOBAL</span>
+        <span class="noel-gs-line">SUCCESS 11</span>
+      </div>
+      <div class="noel-xmas-halo"></div>
+    </div>
+
+    <!-- Snow-Dusted Pine Tree Silhouettes at Bottom Corners -->
+    <svg class="xmas-trees-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Snowy ground curve -->
+      <path d="M0 190 Q360 155 720 185 T1440 175 L1440 220 L0 220 Z" fill="rgba(255,255,255,0.14)"/>
+      <!-- Left Pine Cluster -->
+      <polygon points="70,40 15,195 125,195" fill="rgba(7,36,28,0.68)"/>
+      <polygon points="70,40 48,100 92,100" fill="rgba(255,255,255,0.22)"/>
+      <polygon points="155,85 110,200 200,200" fill="rgba(10,48,37,0.58)"/>
+      <polygon points="155,85 138,128 172,128" fill="rgba(255,255,255,0.2)"/>
+      <!-- Right Pine Cluster -->
+      <polygon points="1365,35 1305,195 1425,195" fill="rgba(7,36,28,0.68)"/>
+      <polygon points="1365,35 1342,96 1388,96" fill="rgba(255,255,255,0.22)"/>
+      <polygon points="1275,90 1230,200 1320,200" fill="rgba(10,48,37,0.58)"/>
+      <polygon points="1275,90 1258,132 1292,132" fill="rgba(255,255,255,0.2)"/>
+    </svg>
+
+    <!-- Welcome Top Bar: ONLY Logo English 11 (NO Part 1, NO Part 2, NO Menu!) -->
+    <header class="noel-topbar">
+      <a href="/" class="e11-logo">
+        <span class="e11-dots-wrap">
+          <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+          <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
+        </span>
+        <span>English 11</span>
+      </a>
+    </header>
+
+    <!-- Center 3D Santa Fox Mascot -->
+    <div class="noel-fox-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:16;margin-top:calc(-10vh - 22px);" aria-hidden="true">
+      <img
+        src="/icons/xmas-fox.png?v=xmas18"
+        alt="Chú cáo 3D mặc trang phục ông già Noel cầm điện thoại"
+        width="480"
+        height="480"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="noel-fox-img"
+        style="height:min(49vh,415px);width:auto;max-width:82vw;object-fit:contain;opacity:1;display:block;"
+      />
+    </div>
+
+    <!-- Bottom Welcome CTA + Student Code Input directly on Start Slide -->
+    <div class="noel-bottom">
+      <p class="noel-heading">🎄 Chào mừng đến với English 11 — Thầy Lực! ❄️</p>
+      <form id="welcomeCodeForm" class="noel-code-form" autocomplete="off">
+        <input
+          id="welcomeCodeInput"
+          type="text"
+          maxlength="16"
+          class="noel-code-input"
+          placeholder="Nhập mã học sinh (VD: 11A301)"
+          autocapitalize="characters"
+          spellcheck="false"
+          aria-label="Nhập mã học sinh"
+          required
+        />
+        <button type="submit" id="btnEnterMainApp" class="noel-start-btn">
+          <span>Bắt đầu học</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p id="welcomeCodeError" class="noel-code-error hidden" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- STUDENT CODE SWITCH MODAL (Opened from Menu -> Đổi mã học sinh) -->
+  <section id="studentCodeGate" class="code-gate hidden js-only no-print" aria-label="Đổi mã học sinh">
+    <div class="code-gate-card">
+      <div class="code-gate-top">
+        <span class="code-gate-badge">Khối 11 (11A3 • 11C2 • 11C3) • THCS &amp; THPT Hồng Ngự 2</span>
+      </div>
+      <h2 class="code-gate-title">Đổi Mã Học Sinh</h2>
+      <p class="code-gate-desc">
+        Nhập mã số thứ tự của em thuộc lớp <strong>11A3</strong>, <strong>11C2</strong> hoặc <strong>11C3</strong> (VD: <code>11A301</code>, <code>11C201</code>, <code>11C301</code>).
+      </p>
+
+      <form id="studentCodeForm" class="code-gate-form" autocomplete="off">
+        <label for="studentCodeInput">Mã học sinh (Code)</label>
+        <input
+          id="studentCodeInput"
+          type="text"
+          maxlength="16"
+          placeholder="Ví dụ: 11A301"
+          autocapitalize="characters"
+          spellcheck="false"
+          required
+        />
+        <p id="studentCodeError" class="code-gate-error hidden" role="alert"></p>
+        <button type="submit" id="btnStudentCodeSubmit" class="btn btn-accent btn-lg" style="width:100%;">
+          Bắt đầu học →
+        </button>
+        <button type="button" id="btnCancelCodeGate" class="btn btn-ghost btn-sm hidden" style="width:100%;">
+          Quay lại bài hiện tại
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Confetti Layer -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ENGLISH 11 SANTA HAT NAVIGATION BAR -->
+  <nav class="brand-topbar no-print" aria-label="Điều hướng chính English 11">
+    <div class="topbar-left">
+      <button type="button" id="btnBackToHub" class="topbar-back-btn hidden js-only" aria-label="Quay về Màn hình chính" title="Quay về Màn hình chính">
+        <span aria-hidden="true">←</span>
+      </button>
+      <a href="#hub" id="topbarLogoLink" class="e11-logo">
+        <span class="e11-dots-wrap">
+          <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+          <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
+        </span>
+        <span>English 11</span>
+      </a>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" id="topbarStudentChip" class="topbar-student-chip hidden js-only" title="Thông tin học sinh">
+        <span>👤</span>
+        <span id="topbarStudentLabel">11C2</span>
+      </button>
+      <button type="button" id="btnOpenTopDrawer" class="topbar-menu-btn js-only" aria-label="Mở menu">
+        <span>☰</span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SLIDE-IN MENU OVERLAY (ALL 10 UNITS: Unit 1 -> Unit 10 + Đổi mã học sinh!) -->
+  <div id="topDrawerOverlay" class="drawer-overlay js-only no-print" aria-hidden="true">
+    <div id="topDrawerBackdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <a href="#hub" id="drawerLogoLink" class="e11-logo">
+          <span class="e11-dots-wrap">
+            <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+            <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
+          </span>
+          <span>English 11</span>
+        </a>
+        <button type="button" id="btnCloseTopDrawer" class="drawer-close" aria-label="Đóng menu">✕</button>
+      </div>
+      <div class="drawer-nav drawer-nav-10">
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-1" style="transition-delay:60ms;">🌿 Unit 1: A Long and Healthy Life</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn drawer-unit-ready" data-open-unit="unit-2" style="transition-delay:90ms;"><span>🌉 Unit 2: The Generation Gap</span><span class="drawer-ready-tag">20 câu</span></button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-3" style="transition-delay:120ms;">🏙️ Unit 3: Cities of the Future</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-4" style="transition-delay:150ms;">🌏 Unit 4: ASEAN and Viet Nam</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn drawer-unit-ready" data-open-unit="unit-5" style="transition-delay:180ms;"><span>🌍 Unit 5: Global Warming</span><span class="drawer-ready-tag">🎧 Listening</span></button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-6" style="transition-delay:210ms;">🏛️ Unit 6: Preserving Our Heritage</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-7" style="transition-delay:240ms;">🎓 Unit 7: Education Options</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-8" style="transition-delay:270ms;">🧭 Unit 8: Becoming Independent</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-9" style="transition-delay:300ms;">🤝 Unit 9: Social Issues</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-10" style="transition-delay:330ms;">🌳 Unit 10: The Ecosystem</button>
+        <button type="button" id="btnSwitchStudentCode" class="drawer-link drawer-action-btn drawer-switch-btn" style="transition-delay:360ms;">🔄 Đổi mã học sinh</button>
+      </div>
+      <div class="drawer-bottom">
+        <button type="button" class="drawer-cta" id="btnDrawerStart" style="border:none; cursor:pointer; font-family:inherit;">
+          🏠 Màn hình chính
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FULL-SCREEN 10-UNIT EXPANDING PILL HUB + CHRISTMAS SNOW & FAIRY LIGHTS -->
+  <section id="unitHubScreen" class="unit-hub-fullscreen js-only no-print" aria-label="Màn hình chính — 10 Unit Global Success 11">
+    <!-- Twinkling Christmas Fairy String Lights on Main Hub -->
+    <svg class="hub-xmas-lights" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8 Q150 42 300 12 T600 14 T900 12 T1200 10" stroke="rgba(255,255,255,0.28)" stroke-width="2" fill="none"/>
+      <circle class="bulb b1" cx="75" cy="21" r="5" fill="#FDE047"/>
+      <circle class="bulb b2" cx="170" cy="28" r="5" fill="#F87171"/>
+      <circle class="bulb b3" cx="265" cy="18" r="5" fill="#7DD3FC"/>
+      <circle class="bulb b1" cx="385" cy="22" r="5" fill="#4ADE80"/>
+      <circle class="bulb b2" cx="485" cy="27" r="5" fill="#FDE047"/>
+      <circle class="bulb b3" cx="585" cy="18" r="5" fill="#FCA5A5"/>
+      <circle class="bulb b1" cx="705" cy="22" r="5" fill="#FDE047"/>
+      <circle class="bulb b2" cx="805" cy="27" r="5" fill="#7DD3FC"/>
+      <circle class="bulb b3" cx="905" cy="17" r="5" fill="#EF4444"/>
+      <circle class="bulb b1" cx="1015" cy="22" r="5" fill="#4ADE80"/>
+      <circle class="bulb b2" cx="1120" cy="24" r="5" fill="#FDE047"/>
+    </svg>
+
+    <!-- Gentle Falling Snowflakes & Christmas Sparkles across Full-Screen Hub -->
+    <div class="hub-snow-layer" aria-hidden="true">
+      <span class="snowflake" style="left:4%; animation-duration:9s; animation-delay:0s; font-size:15px;">❄</span>
+      <span class="snowflake" style="left:11%; animation-duration:12s; animation-delay:-4s; font-size:11px;">•</span>
+      <span class="snowflake" style="left:19%; animation-duration:10.5s; animation-delay:-2s; font-size:18px;">❄</span>
+      <span class="snowflake" style="left:27%; animation-duration:13s; animation-delay:-6s; font-size:13px;">✦</span>
+      <span class="snowflake" style="left:36%; animation-duration:9.5s; animation-delay:-1.5s; font-size:16px;">❄</span>
+      <span class="snowflake" style="left:45%; animation-duration:11.5s; animation-delay:-5s; font-size:12px;">•</span>
+      <span class="snowflake" style="left:53%; animation-duration:8.8s; animation-delay:-3s; font-size:19px;">❄</span>
+      <span class="snowflake" style="left:62%; animation-duration:12.5s; animation-delay:-7s; font-size:14px;">❄</span>
+      <span class="snowflake" style="left:70%; animation-duration:10s; animation-delay:-2.5s; font-size:11px;">✦</span>
+      <span class="snowflake" style="left:78%; animation-duration:9.2s; animation-delay:-4.5s; font-size:17px;">❄</span>
+      <span class="snowflake" style="left:86%; animation-duration:11.8s; animation-delay:-1s; font-size:13px;">•</span>
+      <span class="snowflake" style="left:94%; animation-duration:8.6s; animation-delay:-3.8s; font-size:16px;">❄</span>
+    </div>
+
+    <!-- Subtle Snow-Dusted Christmas Pine Corners -->
+    <svg class="hub-xmas-pines" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 142 Q360 116 720 138 T1440 130 L1440 160 L0 160 Z" fill="rgba(255,255,255,0.08)"/>
+      <polygon points="55,28 10,148 100,148" fill="rgba(255,255,255,0.09)"/>
+      <polygon points="122,68 88,150 156,150" fill="rgba(255,255,255,0.06)"/>
+      <polygon points="1385,26 1338,148 1432,148" fill="rgba(255,255,255,0.09)"/>
+      <polygon points="1312,68 1278,150 1346,150" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+
+    <div id="unitCarouselSection" class="unit-stage">
+      <div class="unit-stage-top">
+        <div id="unitStageNav" class="unit-stage-nav" role="tablist" aria-label="Chọn 1 trong 10 Unit học tập"></div>
+        <div class="unit-stage-top-right">
+          <span class="unit-stage-pill">🎄 10 UNITS • GLOBAL SUCCESS 11 ❄️</span>
+          <div class="unit-stage-arrows">
+            <button type="button" id="btnUnitPrev" class="unit-arrow-btn" aria-label="Unit trước">←</button>
+            <button type="button" id="btnUnitNext" class="unit-arrow-btn" aria-label="Unit tiếp theo">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="unitPillTrack" class="unit-pill-track" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- UNIT DETAIL SHELL (Botanical Sage #E5E8CE & #789575 Theme — Opened ONLY when entering a Unit!) -->
+  <div id="unitDetailShell" class="app-shell unit-detail-shell hidden">
+    <div class="unit-breadcrumb-bar no-print js-only">
+      <button type="button" id="btnBackToHubInline" class="btn-back-hub" aria-label="Quay về Màn hình chính" title="Quay về Màn hình chính">
+        <span aria-hidden="true">←</span>
+      </button>
+      <span id="activeUnitBreadcrumb" class="unit-crumb-pill">UNIT 2 • THE GENERATION GAP</span>
+    </div>
+
+    <!-- COMPACT UNIT PROGRESS CARD (Score + Cloud Save + Progress Bar) -->
+    <section id="studentProfileCard" class="student-profile-card student-profile-compact hidden js-only" aria-label="Tiến trình học tập">
+      <div class="profile-head">
+        <div class="profile-actions no-print">
+          <div class="profile-score-inline">
+            <span class="pstat-label">⭐ Điểm hiện tại</span>
+            <strong id="profileScoreNow" class="pstat-val pstat-accent">0.0 / 10</strong>
+          </div>
+          <button type="button" id="btnManualSaveProgress" class="btn btn-teal btn-sm">☁️ Lưu tiến trình</button>
+        </div>
+      </div>
+
+      <div class="profile-progress-wrap">
+        <div class="profile-progress-top">
+          <span id="profileProgressText">📈 Tiến trình học tập: 0 / 20 câu đã kiểm tra</span>
+          <strong id="profileProgressPct">0%</strong>
+        </div>
+        <div class="profile-progress-track">
+          <div id="profileProgressBar" class="profile-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 MAIN SKILL TABS INSIDE EVERY UNIT (Từ vựng • Listening • Reading • Ngữ pháp) -->
+    <nav id="unitSkillTabs" class="unit-skill-tabs js-only no-print" role="tablist" aria-label="4 phần kỹ năng của Unit">
+      <button type="button" class="unit-skill-tab" role="tab" data-skill="vocab" aria-selected="false">
+        <span class="uskill-icon" aria-hidden="true">📚</span>
+        <span class="uskill-text">Từ vựng</span>
+        <span class="uskill-badge hidden" id="skillBadgeVocab"></span>
+      </button>
+      <button type="button" class="unit-skill-tab" role="tab" data-skill="listening" aria-selected="false">
+        <span class="uskill-icon" aria-hidden="true">🎧</span>
+        <span class="uskill-text">Listening</span>
+        <span class="uskill-badge hidden" id="skillBadgeListening"></span>
+      </button>
+      <button type="button" class="unit-skill-tab" role="tab" data-skill="reading" aria-selected="false">
+        <span class="uskill-icon" aria-hidden="true">📖</span>
+        <span class="uskill-text">Reading</span>
+        <span class="uskill-badge hidden" id="skillBadgeReading"></span>
+      </button>
+      <button type="button" class="unit-skill-tab" role="tab" data-skill="grammar" aria-selected="false">
+        <span class="uskill-icon" aria-hidden="true">📝</span>
+        <span class="uskill-text">Ngữ pháp</span>
+        <span class="uskill-badge hidden" id="skillBadgeGrammar"></span>
+      </button>
+    </nav>
+
+    <!-- LISTENING DICTATION WORKSPACE (CHÉP CHÍNH TẢ) -->
+    <section id="listeningWorkspace" class="listening-workspace hidden js-only" aria-label="Luyện nghe Chép chính tả">
+      <audio id="dictationSegmentAudio" preload="auto" playsinline></audio>
+
+      <header class="dict-hero-card">
+        <div class="dict-hero-top">
+          <div>
+            <span id="dictUnitBadge" class="dict-eyebrow">🎧 UNIT 5 • LISTENING — CHÉP CHÍNH TẢ</span>
+            <h2 id="dictTitle" class="dict-title">Global Warming — Luyện Nghe Chép Chính Tả</h2>
+            <p id="dictSubtitle" class="dict-subtitle">
+              Nghe từng câu, bấm Replay (nghe lại) không giới hạn rồi chép lại đúng số ô trống. Từ nào đúng sẽ tự hiện xanh, từ sai giữ nguyên ô trống để em tự nghe lại!
+            </p>
+          </div>
+          <div class="dict-hero-score">
+            <span class="dict-hero-score-label">Hoàn thành</span>
+            <strong id="dictOverallCount" class="dict-hero-score-val">0 / 33 câu</strong>
+          </div>
+        </div>
+
+        <div id="dictationTrackTabs" class="dict-track-tabs" role="tablist" aria-label="Chọn bài nghe"></div>
+
+        <div class="dict-track-info-row">
+          <p id="dictTrackDesc" class="dict-track-desc"></p>
+          <button type="button" id="btnToggleFullAudio" class="btn btn-ghost btn-sm dict-full-toggle">
+            🎵 Nghe trước cả bài
+          </button>
+        </div>
+
+        <div id="dictFullAudioWrap" class="dict-full-audio-wrap hidden">
+          <audio id="dictFullAudioPlayer" controls preload="metadata" style="width:100%;"></audio>
+        </div>
+      </header>
+
+      <!-- Sentence Jump Strip -->
+      <div class="dict-nav-card">
+        <div class="dict-nav-head">
+          <span id="dictNavTitle" class="dict-nav-title">Danh sách câu nghe (chạm số câu để chuyển nhanh):</span>
+          <span id="dictTrackProgressText" class="dict-nav-progress">0 / 24 câu đúng trọn vẹn</span>
+        </div>
+        <div id="dictationSentencePills" class="dict-sentence-pills" role="list"></div>
+      </div>
+
+      <!-- Active Dictation Sentence Card -->
+      <article id="dictationActiveCard" class="dict-sentence-card">
+        <div class="dict-card-head">
+          <div class="dict-card-head-left">
+            <span id="dictSentenceBadge" class="dict-num-badge">Câu 1 / 24</span>
+            <span id="dictBlankCountBadge" class="dict-blank-badge">📝 9 ô trống cần điền</span>
+          </div>
+          <div class="dict-card-head-right">
+            <span id="dictWordMatchBadge" class="dict-match-badge">Đúng: 0 / 9 từ</span>
+            <span id="dictStatusPill" class="status-badge status-unanswered">Chưa làm</span>
+          </div>
+        </div>
+
+        <!-- Audio Player Dock (Play + Unlimited Replay + Playback Speed) -->
+        <div class="dict-player-dock">
+          <div class="dict-player-btns">
+            <button type="button" id="btnDictPlay" class="dict-play-btn">
+              <span id="dictPlayIcon" aria-hidden="true">▶</span>
+              <span id="dictPlayLabel">Nghe câu 1</span>
+            </button>
+            <button type="button" id="btnDictReplay" class="dict-replay-btn" title="Replay — Nghe lại từ đầu câu này">
+              <span aria-hidden="true">🔁</span>
+              <span>Nghe lại</span>
+            </button>
+            <div class="dict-speed-group" role="group" aria-label="Tốc độ đọc">
+              <button type="button" class="dict-speed-btn" data-speed="0.75">🐢 0.75x</button>
+              <button type="button" class="dict-speed-btn active" data-speed="1">1.0x</button>
+              <button type="button" class="dict-speed-btn" data-speed="1.15">1.15x</button>
+            </div>
+          </div>
+
+          <div class="dict-progress-row">
+            <div id="dictWaveBars" class="dict-wave-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="dict-audio-bar-track">
+              <div id="dictAudioProgressFill" class="dict-audio-bar-fill" style="width: 0%;"></div>
+            </div>
+            <span id="dictAudioTimeLabel" class="dict-audio-time">0:00 / 0:03</span>
+          </div>
+        </div>
+
+        <!-- Blank Slots Display: Exact number of words to fill; ONLY correct words reveal! -->
+        <div class="dict-blanks-section">
+          <div class="dict-blanks-label">
+            <span>📋 Các ô trống cần điền (<strong id="dictBlankCountInline">9</strong> từ) — từ đúng sẽ tự hiện màu xanh:</span>
+          </div>
+          <div id="dictationBlanksGrid" class="dict-blanks-grid" aria-live="polite"></div>
+        </div>
+
+        <!-- Dictation Input & Actions -->
+        <div class="dict-input-section">
+          <label for="dictationInput" class="dict-input-label">✍️ Gõ lại đoạn em nghe được (nhấn Enter hoặc bấm Kiểm tra):</label>
+          <textarea
+            id="dictationInput"
+            class="dict-textarea"
+            rows="2"
+            placeholder="Nghe câu trên rồi gõ câu tiếng Anh em nghe được vào đây... (Với câu dài, em có thể gõ từng cụm nghe được và bấm Kiểm tra, từ đúng sẽ tự giữ xanh!)"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="dict-action-row">
+            <button type="button" id="btnDictCheck" class="btn btn-primary dict-check-btn">
+              ✓ Kiểm tra đáp án
+            </button>
+            <button type="button" id="btnDictReplay2" class="btn btn-ghost btn-sm">
+              🔁 Nghe lại
+            </button>
+            <button type="button" id="btnDictResetOne" class="btn btn-ghost btn-sm">
+              ↺ Làm lại câu này
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner (Never spoils unsolved words!) -->
+        <div id="dictationFeedbackBox" class="dict-feedback hidden" aria-live="polite"></div>
+
+        <!-- Prev / Next Sentence Navigation -->
+        <div class="dict-card-footer">
+          <button type="button" id="btnDictPrev" class="btn btn-ghost btn-sm">← Câu trước</button>
+          <span id="dictFooterHint" class="dict-footer-hint">Phím tắt: Enter để kiểm tra</span>
+          <button type="button" id="btnDictNext" class="btn btn-primary btn-sm">Câu tiếp theo →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PLACEHOLDER VIEW FOR SKILLS NOT YET POPULATED -->
+    <section id="unitPlaceholderView" class="unit-placeholder-card hidden js-only" aria-label="Nội dung mục kỹ năng đang cập nhật">
+      <div id="placeholderUnitIcon" class="placeholder-icon" aria-hidden="true">📘</div>
+      <span id="placeholderUnitBadge" class="placeholder-badge">UNIT 6 • GLOBAL SUCCESS 11</span>
+      <h2 id="placeholderUnitTitle" class="placeholder-title">Preserving Our Heritage</h2>
+      <p id="placeholderUnitDesc" class="placeholder-desc">
+        Nội dung bài tập cho mục này đang được Thầy Lực chuẩn bị và sẽ tự động đồng bộ lên ứng dụng ngay khi có đề mới.
+      </p>
+      <div class="placeholder-actions">
+        <button type="button" id="btnPlaceholderBackHub" class="btn btn-primary">← Màn hình chính</button>
+        <button type="button" id="btnPlaceholderGoUnit5" class="btn btn-ghost">🎧 Listening Unit 5 (Chép chính tả)</button>
+        <button type="button" id="btnPlaceholderGoUnit2" class="btn btn-ghost">📝 Ngữ pháp Unit 2 (20 câu)</button>
+      </div>
+    </section>
+
+    <!-- UNIT 2 WORKSPACE (20 Questions: Part 1 Gerund & Part 2 Modal Verbs!) -->
+    <div id="unit2Workspace">
+    <!-- HERO SECTION -->
+    <header class="hero-card">
+      <div class="hero-bg-split" aria-hidden="true">
+        <div class="hero-half hero-half-retro">
+          <!-- Retro Cassette & Vinyl SVG Pattern -->
+          <svg class="hero-deco hero-deco-left" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Vinyl Record -->
+            <circle cx="52" cy="128" r="46" fill="#2A201B" opacity="0.14"/>
+            <circle cx="52" cy="128" r="34" stroke="#C85A32" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+            <circle cx="52" cy="128" r="16" fill="#D99B26" opacity="0.35"/>
+            <circle cx="52" cy="128" r="5" fill="#FAF6EE"/>
+            <!-- Retro Cassette Tape -->
+            <g transform="translate(82 22) rotate(-8)">
+              <rect x="0" y="0" width="114" height="72" rx="10" fill="#FFF8EC" stroke="#C85A32" stroke-width="2.5"/>
+              <rect x="10" y="10" width="94" height="36" rx="5" fill="#FDE8D7"/>
+              <circle cx="36" cy="28" r="9" fill="#FFF8EC" stroke="#C85A32" stroke-width="2"/>
+              <circle cx="78" cy="28" r="9" fill="#FFF8EC" stroke="#C85A32" stroke-width="2"/>
+              <line x1="45" y1="28" x2="69" y2="28" stroke="#C85A32" stroke-width="2"/>
+              <path d="M26 72 L34 55 H80 L88 72" fill="#F6D5B0" stroke="#C85A32" stroke-width="2"/>
+              <circle cx="44" cy="64" r="2.5" fill="#C85A32"/>
+              <circle cx="70" cy="64" r="2.5" fill="#C85A32"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-half hero-half-modern">
+          <!-- Gen Z Headphones & Chat Bubbles SVG Pattern -->
+          <svg class="hero-deco hero-deco-right" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wi-Fi / Signal Rings -->
+            <circle cx="170" cy="135" r="44" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.28"/>
+            <circle cx="170" cy="135" r="26" stroke="#0D9488" stroke-width="1.5" opacity="0.35"/>
+            <!-- Wireless Headphones -->
+            <g transform="translate(36 22) rotate(7)">
+              <path d="M18 54 C18 22, 74 22, 74 54" stroke="#4338CA" stroke-width="6" stroke-linecap="round"/>
+              <rect x="8" y="48" width="18" height="30" rx="8" fill="#4338CA"/>
+              <rect x="66" y="48" width="18" height="30" rx="8" fill="#4338CA"/>
+              <rect x="13" y="53" width="8" height="20" rx="4" fill="#A5B4FC"/>
+              <rect x="71" y="53" width="8" height="20" rx="4" fill="#A5B4FC"/>
+            </g>
+            <!-- Chat Bubble -->
+            <g transform="translate(115 86)">
+              <rect x="0" y="0" width="88" height="44" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+              <circle cx="26" cy="22" r="4" fill="#4338CA"/>
+              <circle cx="44" cy="22" r="4" fill="#0D9488"/>
+              <circle cx="62" cy="22" r="4" fill="#4338CA"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="pill pill-retro">📚 Tiếng Anh Khối 11</span>
+          <span class="pill pill-bridge">🌉 Unit 2: The Generation Gap</span>
+          <span class="pill pill-modern">👨‍🏫 GV: Thầy Lực</span>
+          <span class="pill pill-bridge js-only" id="serverSyncBadge">🔄 Đang kết nối máy chủ...</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="title-retro">The Generation</span>
+          <span class="title-divider">×</span>
+          <span class="title-modern">Gap Lab</span>
+        </h1>
+        <p class="hero-subtitle">
+          Bài tập thực hành trực tiếp dạng <strong>Sentence Rewrite (Viết lại câu)</strong> gồm
+          <strong>10 câu Gerund</strong> &amp; <strong>10 câu Modal Verbs</strong> (có gợi ý phía sau),
+          sắp xếp từ <strong>Dễ → Khó</strong>, hỗ trợ tự kiểm tra và sửa đáp án từng câu.
+        </p>
+
+        <!-- Bridge Graphic Connecting Both Generations -->
+        <div class="hero-bridge-art" aria-hidden="true">
+          <span class="gen-chip gen-chip-old">👵 Gen X &amp; Bố mẹ</span>
+          <svg class="bridge-svg" viewBox="0 0 260 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 30 Q130 2 256 30" stroke="url(#bridgeGrad)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="4" y1="30" x2="256" y2="30" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="56" y1="19" x2="56" y2="30" stroke="#C85A32" stroke-width="2" opacity="0.6"/>
+            <line x1="95" y1="12" x2="95" y2="30" stroke="#D99B26" stroke-width="2" opacity="0.6"/>
+            <line x1="130" y1="9" x2="130" y2="30" stroke="#0D9488" stroke-width="2.5"/>
+            <line x1="165" y1="12" x2="165" y2="30" stroke="#4338CA" stroke-width="2" opacity="0.6"/>
+            <line x1="204" y1="19" x2="204" y2="30" stroke="#4338CA" stroke-width="2" opacity="0.6"/>
+            <defs>
+              <linearGradient id="bridgeGrad" x1="4" y1="30" x2="256" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff8233"/>
+                <stop offset="0.5" stop-color="#f16524"/>
+                <stop offset="1" stop-color="#fdac55"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="gen-chip gen-chip-new">🎧 Gen Z &amp; Khối 11</span>
+        </div>
+      </div>
+
+      <!-- Student Identity Bar -->
+      <div class="student-bar">
+        <div class="student-field">
+          <label for="studentName">Họ và tên học sinh <span id="studentVerifiedBadge" class="verified-lock-badge hidden">🔒 Đã xác thực</span></label>
+          <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" />
+        </div>
+        <div class="student-field student-field-sm">
+          <label for="studentClass">Lớp</label>
+          <input id="studentClass" type="text" placeholder="Ví dụ: 11C2" />
+        </div>
+        <div class="student-stats-mini js-only">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Tiến độ</span>
+            <strong id="heroAnswered">0 / 20</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Điểm hiện tại</span>
+            <strong id="heroScore" class="score-accent">0.0 / 10</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NOTICE WHEN OPENED IN ZALO / PHONE FILE VIEWER (JS DISABLED) -->
+    <div class="mobile-viewer-notice no-js-only" role="note">
+      📱 <strong>Chế độ xem trực tiếp trên điện thoại:</strong> Trình xem tệp (Zalo / Tệp iPhone / Trình xem HTML Android) đang tắt JavaScript.
+      Bạn vẫn xem đủ <strong>20 câu bài tập</strong>, gõ câu trả lời, bấm <strong>💡 Xem gợi ý &amp; Đáp án chuẩn</strong> ở từng câu và trả lời <strong>Khung nhận xét thầy Lực</strong> bên dưới!
+      Để bật thêm <em>chấm điểm tự động 10/10 &amp; so sánh lỗi từng từ</em>, hãy bấm <strong>Chia sẻ → Mở bằng Chrome / Safari</strong> (hoặc mở qua link web thầy gửi).
+    </div>
+
+    <!-- STICKY PROGRESS BRIDGE & FILTER BAR -->
+    <nav class="sticky-hud js-only" aria-label="Tiến độ và bộ lọc bài tập">
+      <div class="hud-top">
+        <div class="bridge-meter">
+          <div class="bridge-meter-labels">
+            <span class="meter-title">🌉 Cầu nối thế hệ — Tiến độ làm bài</span>
+            <span id="bridgeStatusText" class="meter-percent">0/20 câu đã kiểm tra (0 đúng)</span>
+          </div>
+          <div class="bridge-track">
+            <div id="bridgeFillLeft" class="bridge-fill-left" style="width: 0%"></div>
+            <div id="bridgeFillRight" class="bridge-fill-right" style="width: 0%"></div>
+            <span id="walkerLeft" class="bridge-walker walker-left" style="left: 2%" title="Thế hệ đi trước">📻</span>
+            <span id="bridgeMeetIcon" class="bridge-meet-icon" title="Kết nối thành công!">🤝</span>
+            <span id="walkerRight" class="bridge-walker walker-right" style="right: 2%" title="Thế hệ Gen Z">🎧</span>
+          </div>
+        </div>
+
+        <div class="hud-score-pills">
+          <div class="hud-pill hud-pill-correct" title="Số câu làm đúng hiện tại">
+            <span>✓ Đúng:</span>
+            <strong id="hudCorrect">0</strong>
+          </div>
+          <div class="hud-pill hud-pill-wrong" title="Số câu cần sửa lại">
+            <span>✗ Cần sửa:</span>
+            <strong id="hudWrong">0</strong>
+          </div>
+          <div class="hud-pill hud-pill-score" title="Điểm quy đổi thang 10">
+            <span>★ Điểm:</span>
+            <strong id="hudScore">0.0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="gerund">Phần 1: Gerund (<span id="gerundTabCount">10</span>)</button>
+          <button type="button" class="filter-tab" data-filter="modal">Phần 2: Modal Verbs (<span id="modalTabCount">10</span>)</button>
+          <button type="button" class="filter-tab" data-filter="all">Tất cả (<span id="allTabCount">20</span>)</button>
+          <button type="button" class="filter-tab" data-filter="wrong">Cần sửa (<span id="wrongTabCount">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="unanswered">Chưa làm (<span id="unansweredTabCount">20</span>)</button>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" id="btnCheckAllTop" class="btn btn-primary btn-sm">
+            ✓ Chấm toàn bài
+          </button>
+          <button type="button" id="btnJumpFinish" class="btn btn-accent btn-sm">
+            🏁 Hoàn thành &amp; Nhận xét
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+      <!-- PART 1: GERUND -->
+      <section id="sectionGerund" class="exercise-section section-gerund">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-icon section-icon-retro" aria-hidden="true">📼</div>
+            <div>
+              <span class="section-eyebrow">PHẦN 1 • ANALOG MEETS MODERN</span>
+              <h2 class="section-title" id="gerundSectionTitle">10 Câu Gerund (Danh động từ — Rewrite)</h2>
+              <p class="section-desc">
+                Viết lại câu sử dụng danh động từ <strong>(V-ing)</strong> giữ nguyên nghĩa câu gốc.
+                Các câu được sắp xếp từ <strong>Dễ → Trung bình → Khó</strong>. Bạn có thể gõ phần tiếp theo sau gợi ý đầu câu hoặc gõ cả câu hoàn chỉnh.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm cheat-toggle js-only" data-target="gerundCheat">
+            📖 Bảng công thức Gerund
+          </button>
+        </div>
+
+        <details class="static-details no-js-only" style="margin-bottom: 14px;">
+          <summary>📖 Bấm xem nhanh Bảng công thức Gerund (V-ing)</summary>
+          <div class="static-details-body"><div class="cheatsheet-box" style="margin:0;border:none;padding:0;box-shadow:none;"><div class="cheat-item"><h4>1. Động từ + V-ing</h4><code class="cheat-formula">enjoy / suggest / dislike / stop / avoid / finish / mind + V-ing</code><p class="cheat-example">VD: My grandmother enjoys listening to folk songs.</p></div><div class="cheat-item"><h4>2. Danh động từ làm chủ ngữ</h4><code class="cheat-formula">It is + adj + to V  →  V-ing + is + adj</code><p class="cheat-example">VD: Respecting different opinions is very important.</p></div><div class="cheat-item"><h4>3. Cấu trúc cố định với V-ing</h4><code class="cheat-formula">spend + time + V-ing  |  prefer V1-ing to V2-ing  |  have difficulty (in) + V-ing</code><p class="cheat-example">VD: Teenagers prefer texting to making phone calls.</p></div><div class="cheat-item"><h4>4. Giới từ + V-ing &amp; Bị động V-ing</h4><code class="cheat-formula">look forward to + V-ing  |  apologize to sb for + V-ing  |  dislike + being + V3/ed</code><p class="cheat-example">VD: Teens dislike being criticized in front of friends.</p></div></div></div>
+        </details>
+        <div id="gerundCheat" class="cheatsheet-box hidden"></div>
+        <div id="gerundList" class="question-list ux u044"><article class="q-card" data-static-qid="g1"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 1</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">My grandmother likes to listen to traditional folk songs on the radio.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">My grandmother enjoys</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: like to V → enjoy + V-ing (thích làm gì).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: My grandmother enjoys listening to traditional folk songs on the radio.</div><div><strong>Giải thích:</strong> Động từ &#39;enjoy&#39; luôn đi kèm danh động từ (V-ing), không dùng &#39;to V&#39;. Do đó &#39;likes to listen&#39; được viết lại thành &#39;enjoys listening&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g2"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 2</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It is very important to respect different opinions in an extended family.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Respecting</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It is + adj + to V → V-ing + ... + is + adj (Danh động từ làm chủ ngữ).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Respecting different opinions in an extended family is very important.</div><div><strong>Giải thích:</strong> Danh động từ &#39;Respecting different opinions in an extended family&#39; đóng vai trò chủ ngữ số ít nên động từ to-be theo sau chia là &#39;is&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g3"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 3</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">&quot;Why don&#39;t we have dinner together without using smartphones?&quot; my mom said.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">My mom suggested</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: Why don&#39;t we + V? → S + suggested + V-ing (đề nghị cùng làm gì).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: My mom suggested having dinner together without using smartphones.</div><div><strong>Giải thích:</strong> Câu đề nghị &#39;Why don&#39;t we + V?&#39; khi chuyển sang câu tường thuật dùng cấu trúc &#39;suggest + V-ing&#39; (suggested having).</div></div></details></div></article>
+<article class="q-card" data-static-qid="g4"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 4</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It takes my teenage brother two hours to play online games every evening.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">My teenage brother spends</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It takes + O + time + to V → S + spend(s) + time + V-ing.</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: My teenage brother spends two hours playing online games every evening.</div><div><strong>Giải thích:</strong> Cấu trúc &#39;spend + khoảng thời gian + V-ing&#39; tương đương với &#39;It takes + ai đó + khoảng thời gian + to V&#39;. Đổi &#39;to play&#39; thành &#39;playing&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g5"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 5</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">Lan can&#39;t wait to show her grandparents how to make a video call.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Lan is looking forward to</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: can&#39;t wait to V → be looking forward to + V-ing (mong chờ làm gì).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Lan is looking forward to showing her grandparents how to make a video call.</div><div><strong>Giải thích:</strong> Trong cụm &#39;look forward to&#39;, từ &#39;to&#39; là giới từ nên động từ theo sau bắt buộc chia ở dạng V-ing (&#39;showing&#39;), rất hay bị nhầm thành &#39;show&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g6"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 6</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">My dad used to complain about my hairstyle, but he doesn&#39;t do it anymore.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">My dad has stopped</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: used to V, but doesn&#39;t anymore → stop + V-ing (dừng hẳn một thói quen).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: My dad has stopped complaining about my hairstyle.</div><div><strong>Giải thích:</strong> &#39;stop + V-ing&#39; mang nghĩa từ bỏ / chấm dứt hẳn việc đang làm (khác với &#39;stop + to V&#39; là dừng lại để làm việc khác). Bỏ phần &#39;used to&#39; và &#39;but he doesn&#39;t do it anymore&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g7"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 7</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">Most teenagers would rather text their friends than make phone calls.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Most teenagers prefer</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: would rather + V1 + than + V2 → prefer + V1-ing + to + V2-ing.</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Most teenagers prefer texting their friends to making phone calls.</div><div><strong>Giải thích:</strong> Cấu trúc &#39;prefer + V1-ing + to + V2-ing&#39; diễn tả thích làm việc 1 hơn việc 2. Lưu ý dùng giới từ &#39;to&#39; (không dùng &#39;than&#39;) và cả hai động từ đều thêm -ing.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g8"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 8</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">&quot;I&#39;m sorry I argued with you about my career choice, Dad,&quot; Nam said.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Nam apologized to his dad for</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: apologize to sb for + V-ing / having V3 (lưu ý đổi đại từ &#39;you&#39; → &#39;him&#39;, &#39;my&#39; → &#39;his&#39;).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Nam apologized to his dad for arguing with him about his career choice.</div><div><strong>Giải thích:</strong> Cấu trúc tường thuật lời xin lỗi: &#39;apologize to sb for + V-ing&#39; (hoặc &#39;having + V3/ed&#39; để nhấn mạnh hành động đã xảy ra trước đó). Nhớ lùi/đổi ngôi: &#39;you&#39; → &#39;him&#39;, &#39;my&#39; → &#39;his&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g9"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 9</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">Older generations often find it difficult to adapt to rapidly changing technology.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Older generations often have difficulty</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: find it difficult to V → have difficulty (in) + V-ing (gặp khó khăn khi làm gì).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Older generations often have difficulty adapting to rapidly changing technology.</div><div><strong>Giải thích:</strong> Cụm từ &#39;have difficulty (in) + V-ing&#39; đồng nghĩa với &#39;find it difficult to V&#39;. Có thể giữ hoặc lược bỏ giới từ &#39;in&#39; trước &#39;adapting&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="g10"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-gerund">Gerund • Câu 10</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">Most teenagers don&#39;t like it when their parents criticize them in front of their friends.</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><span class="starter-chip">Most teenagers dislike</span><input type="text" class="q-input" placeholder="Nhập tiếp phần còn lại (hoặc gõ cả câu hoàn chỉnh)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức bị động của Gerund: dislike + being + V3/ed + (by O) (không thích bị ai làm gì).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Most teenagers dislike being criticized by their parents in front of their friends.</div><div><strong>Giải thích:</strong> Đây là dạng Danh động từ bị động (Passive Gerund): &#39;being + V3/ed&#39;. Thanh thiếu niên không thích việc &#39;bị phê bình bởi bố mẹ&#39; → &#39;dislike being criticized by their parents&#39;.</div></div></details></div></article></div>
+        <div class="part-switch-footer js-only">
+          <button type="button" class="btn btn-primary part-switch-btn" data-jump="modal">
+            Chuyển sang Phần 2: 10 câu Modal Verbs →
+          </button>
+        </div>
+      </section>
+
+      <!-- PART 2: MODAL VERBS -->
+      <section id="sectionModal" class="exercise-section section-modal">
+        <div class="section-header">
+          <div class="section-header-main">
+            <div class="section-icon section-icon-modern" aria-hidden="true">💬</div>
+            <div>
+              <span class="section-eyebrow">PHẦN 2 • FAMILY RULES &amp; ADVICE</span>
+              <h2 class="section-title" id="modalSectionTitle">10 Câu Modal Verbs (Động từ khuyết thiếu — Rewrite)</h2>
+              <p class="section-desc">
+                Viết lại câu hoàn chỉnh sử dụng <strong>từ gợi ý trong ngoặc phía sau mỗi câu</strong>.
+                Sắp xếp từ <strong>Dễ → Trung bình → Khó</strong>, bám sát trọng tâm Unit 2: The Generation Gap.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm cheat-toggle js-only" data-target="modalCheat">
+            📖 Bảng công thức Modal Verbs
+          </button>
+        </div>
+
+        <details class="static-details no-js-only" style="margin-bottom: 14px;">
+          <summary>📖 Bấm xem nhanh Bảng công thức Modal Verbs (Unit 2)</summary>
+          <div class="static-details-body"><div class="cheatsheet-box" style="margin:0;border:none;padding:0;box-shadow:none;"><div class="cheat-item"><h4>1. Lời khuyên (Advice)</h4><code class="cheat-formula">should / shouldn&#39;t / ought (not) to / had better (not) + V(nguyên thể)</code><p class="cheat-example">VD: Parents should listen patiently to their children.</p></div><div class="cheat-item"><h4>2. Bắt buộc &amp; Cấm đoán</h4><code class="cheat-formula">must / have to (phải)  ≠  mustn&#39;t (cấm, không được phép)</code><p class="cheat-example">VD: You mustn&#39;t stay out past 10 p.m.</p></div><div class="cheat-item"><h4>3. Không cần thiết</h4><code class="cheat-formula">don&#39;t/doesn&#39;t have to + V  =  needn&#39;t + V(không &#39;to&#39;)</code><p class="cheat-example">VD: You needn&#39;t buy expensive gifts.</p></div><div class="cheat-item"><h4>4. Suy đoán &amp; Quá khứ (Nâng cao)</h4><code class="cheat-formula">must + V (chắc hẳn ở hiện tại)  |  shouldn&#39;t have + V3/ed (đáng lẽ không nên làm)</code><p class="cheat-example">VD: Hoa shouldn&#39;t have shouted at her mother.</p></div></div></div>
+        </details>
+        <div id="modalCheat" class="cheatsheet-box hidden"></div>
+        <div id="modalList" class="question-list ux u044"><article class="q-card" data-static-qid="m1"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 1</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It is a good idea for parents to listen patiently to their children.</span><span class="hint-after-badge">💡 Gợi ý: (should)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (should)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It is a good idea for sb to V → S + should + V(nguyên thể).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Parents should listen patiently to their children.</div><div><strong>Giải thích:</strong> &#39;It is a good idea for sb to V&#39; diễn tả lời khuyên, được viết lại ngắn gọn bằng động từ khuyết thiếu &#39;should + V(nguyên thể không to)&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m2"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 2</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It is necessary for teenagers to respect their grandparents.</span><span class="hint-after-badge">💡 Gợi ý: (must)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (must)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It is necessary for sb to V → S + must + V(nguyên thể).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Teenagers must respect their grandparents.</div><div><strong>Giải thích:</strong> &#39;It is necessary for sb to V&#39; diễn tả sự cần thiết/bổn phận quan trọng, viết lại bằng &#39;must + V(nguyên thể)&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m3"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 3</span><span class="level-badge level-easy">Dễ ★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">You are not allowed to stay out past 10 p.m. on weekdays.</span><span class="hint-after-badge">💡 Gợi ý: (mustn&#39;t)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (mustn&#39;t)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: S + be not allowed to V → S + mustn&#39;t + V(nguyên thể) (cấm đoán).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: You mustn&#39;t stay out past 10 p.m. on weekdays.</div><div><strong>Giải thích:</strong> &#39;be not allowed to V&#39; (không được phép làm gì) tương đương với động từ khuyết thiếu chỉ sự cấm đoán &#39;mustn&#39;t + V(nguyên thể)&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m4"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 4</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It is not necessary for children to follow their parents&#39; exact career paths.</span><span class="hint-after-badge">💡 Gợi ý: (don&#39;t have to)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (don&#39;t have to)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It is not necessary for sb to V → S + don&#39;t/doesn&#39;t have to + V (không cần phải).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Children don&#39;t have to follow their parents&#39; exact career paths.</div><div><strong>Giải thích:</strong> &#39;don&#39;t have to + V&#39; mang nghĩa &#39;không cần thiết phải làm gì&#39; (khác hoàn toàn với &#39;mustn&#39;t&#39; là cấm đoán). Đây là trọng tâm Unit 2 Tiếng Anh 11.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m5"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 5</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">I advise parents not to compare their children with other kids.</span><span class="hint-after-badge">💡 Gợi ý: (ought)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (ought)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: advise sb not to V → S + ought not to + V(nguyên thể).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Parents ought not to compare their children with other kids.</div><div><strong>Giải thích:</strong> Dạng phủ định của &#39;ought to&#39; là &#39;ought not to&#39; (hoặc &#39;oughtn&#39;t to&#39;) + V(nguyên thể), mang nghĩa &#39;không nên làm gì&#39;, tương đương &#39;shouldn&#39;t&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m6"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 6</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">My sister is required to do the household chores before using her phone.</span><span class="hint-after-badge">💡 Gợi ý: (have to)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (have to)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: S + be required to V → S + have/has to + V (chú ý chia theo chủ ngữ số ít!).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: My sister has to do the household chores before using her phone.</div><div><strong>Giải thích:</strong> &#39;be required to V&#39; diễn tả nghĩa vụ bắt buộc từ bên ngoài → dùng &#39;have to&#39;. Vì chủ ngữ &#39;My sister&#39; là ngôi thứ 3 số ít ở hiện tại nên phải chia thành &#39;has to&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m7"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 7</span><span class="level-badge level-medium">Trung bình ★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">You don&#39;t need to buy expensive gifts to make your grandparents happy.</span><span class="hint-after-badge">💡 Gợi ý: (needn&#39;t)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (needn&#39;t)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: don&#39;t need to V → needn&#39;t + V(nguyên thể KHÔNG &#39;to&#39;).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: You needn&#39;t buy expensive gifts to make your grandparents happy.</div><div><strong>Giải thích:</strong> Khi đóng vai trò động từ khuyết thiếu, &#39;needn&#39;t&#39; đi trực tiếp với động từ nguyên thể KHÔNG có &#39;to&#39; (&#39;needn&#39;t buy&#39;), khác với động từ thường &#39;don&#39;t need to buy&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m8"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 8</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It would be better for Minh not to argue with his father right now.</span><span class="hint-after-badge">💡 Gợi ý: (had better)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (had better)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức: It would be better for sb not to V → S + had better not + V(nguyên thể).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Minh had better not argue with his father right now.</div><div><strong>Giải thích:</strong> &#39;had better (not) + V(nguyên thể)&#39; diễn tả lời khuyên mạnh mẽ cho tình huống cụ thể (tốt hơn hết là không nên). Phủ định đặt &#39;not&#39; ngay sau &#39;better&#39; và không có &#39;to&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m9"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 9</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">I am sure that living in a three-generation family is full of interesting experiences.</span><span class="hint-after-badge">💡 Gợi ý: (must)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (must)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức suy đoán hiện tại: I am sure that S + be/V → S + must + be/V(nguyên thể).</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Living in a three-generation family must be full of interesting experiences.</div><div><strong>Giải thích:</strong> &#39;must + V(nguyên thể)&#39; còn dùng để suy đoán logic có độ chắc chắn cao ở hiện tại (&#39;chắc hẳn là...&#39;), thay cho &#39;I am sure that...&#39;. Lưu ý đưa &#39;is&#39; về nguyên thể là &#39;be&#39;.</div></div></details></div></article>
+<article class="q-card" data-static-qid="m10"><div class="q-header"><div class="q-meta-left"><span class="q-num q-num-modal">Modal • Câu 10</span><span class="level-badge level-hard">Khó ★★★</span></div><span class="status-badge status-unanswered">Tự làm &amp; kiểm tra</span></div><div class="q-original-box"><span class="q-original-text">It was wrong of Hoa to shout at her mother during the family discussion.</span><span class="hint-after-badge">💡 Gợi ý: (shouldn&#39;t)</span></div><div class="q-rewrite-wrap"><span class="rewrite-arrow" aria-hidden="true">→</span><input type="text" class="q-input" placeholder="Viết lại câu hoàn chỉnh sử dụng gợi ý (shouldn&#39;t)..." autocomplete="off" spellcheck="false" /></div><div class="static-details-row"><details class="static-details"><summary>💡 Gợi ý công thức</summary><div class="static-details-body">Công thức quá khứ nâng cao: It was wrong of sb to V → S + shouldn&#39;t have + V3/ed.</div></details><details class="static-details"><summary>👁️ Xem đáp án chuẩn &amp; Tự sửa lỗi</summary><div class="static-details-body"><div class="model-answer-sentence">✅ Đáp án chuẩn: Hoa shouldn&#39;t have shouted at her mother during the family discussion.</div><div><strong>Giải thích:</strong> &#39;shouldn&#39;t have + V3/ed&#39; diễn tả sự chê trách hoặc hối tiếc về một việc đáng lẽ không nên làm trong quá khứ (nhưng thực tế đã xảy ra rồi — dựa vào &#39;It was wrong&#39;).</div></div></details></div></article></div>
+        <div class="part-switch-footer js-only">
+          <button type="button" class="btn btn-ghost part-switch-btn" data-jump="gerund">
+            ← Quay lại Phần 1: 10 câu Gerund
+          </button>
+          <button type="button" class="btn btn-accent part-finish-btn">
+            🏁 Hoàn thành &amp; Gửi nhận xét
+          </button>
+        </div>
+      </section>
+
+      <!-- Empty state when filtering -->
+      <div id="emptyFilterState" class="empty-filter-card hidden">
+        <div class="empty-emoji">🎉</div>
+        <h3 id="emptyFilterTitle">Không có câu nào trong mục này!</h3>
+        <p id="emptyFilterDesc">Bạn đã xử lý xong tất cả các câu ở bộ lọc này rồi.</p>
+        <button type="button" id="btnResetFilter" class="btn btn-primary btn-sm">Xem lại tất cả 20 câu</button>
+      </div>
+
+      <!-- BOTTOM ACTION BAR -->
+      <section class="action-dock js-only">
+        <div class="action-dock-info">
+          <h3>Đã làm xong hoặc muốn tự kiểm tra?</h3>
+          <p>
+            Nhấn <strong>Chấm toàn bộ bài làm</strong> để xem ngay câu nào đúng, câu nào cần sửa.
+            Sau đó bạn có thể sửa lại trực tiếp các câu sai rồi bấm <strong>Hoàn thành bài tập</strong> để mở khung nhận xét!
+          </p>
+        </div>
+        <div class="action-dock-buttons">
+          <button type="button" id="btnCheckAllBottom" class="btn btn-primary">
+            ✓ Chấm toàn bộ bài làm
+          </button>
+          <button type="button" id="btnFilterWrongBottom" class="btn btn-warning">
+            🛠️ Lọc câu sai để sửa
+          </button>
+          <button type="button" id="btnCompleteExercise" class="btn btn-accent">
+            🏁 Hoàn thành bài tập &amp; Nhận xét
+          </button>
+          <button type="button" id="btnResetAll" class="btn btn-ghost">
+            ↺ Làm lại từ đầu
+          </button>
+        </div>
+      </section>
+
+      <!-- COMPLETION & FEEDBACK SECTION (Thầy Lực đẹp trai không?) -->
+      <section id="completionSection" class="completion-section hidden" aria-live="polite">
+        <div class="completion-banner js-only">
+          <div class="completion-badge" id="completionRankBadge">🏆 Đại sứ kết nối thế hệ</div>
+          <h2 class="completion-title">Chúc mừng bạn đã hoàn thành bài tập Generation Gap!</h2>
+          <p class="completion-subtitle" id="completionMotivation">
+            Bạn đã vượt qua thử thách 20 câu Gerund &amp; Modal Verbs tiếng Anh khối 11!
+          </p>
+
+          <div class="score-grid">
+            <div class="score-box score-box-primary">
+              <span class="score-box-label">Điểm sau khi tự kiểm tra &amp; sửa</span>
+              <strong id="finalScoreValue" class="score-box-big">0.0 / 10</strong>
+              <span id="finalCorrectCount" class="score-box-sub">0 / 20 câu đúng</span>
+            </div>
+            <div class="score-box">
+              <span class="score-box-label">Điểm lần đầu làm bài</span>
+              <strong id="firstTryScoreValue" class="score-box-num">0.0 / 10</strong>
+              <span id="firstTryCount" class="score-box-sub">0 / 20 câu đúng ngay lần đầu</span>
+            </div>
+            <div class="score-box">
+              <span class="score-box-label">Phần 1: Gerund</span>
+              <strong id="gerundPartScore" class="score-box-num">0 / 10</strong>
+              <span class="score-box-sub">V-ing Rewrite</span>
+            </div>
+            <div class="score-box">
+              <span class="score-box-label">Phần 2: Modal Verbs</span>
+              <strong id="modalPartScore" class="score-box-num">0 / 10</strong>
+              <span class="score-box-sub">Động từ khuyết thiếu</span>
+            </div>
+          </div>
+
+          <div id="unfinishedWarning" class="unfinished-warning hidden">
+            <span>⚠️ Bạn vẫn còn <strong id="unfinishedCountText">0</strong> câu chưa làm đúng hoàn toàn. Bạn vẫn có thể quay lên sửa thêm bất cứ lúc nào!</span>
+            <button type="button" id="btnFixRemaining" class="btn btn-warning btn-sm">Quay lên sửa câu sai</button>
+          </div>
+        </div>
+
+        <!-- SPECIAL FEEDBACK CARD: THẦY LỰC ĐẸP TRAI KHÔNG? -->
+        <div class="feedback-card" id="feedbackCard">
+          <div class="feedback-card-tape" aria-hidden="true"></div>
+          <div class="feedback-header">
+            <span class="feedback-tag">✨ KHUNG NHẬN XÉT DÀNH CHO HỌC SINH ✨</span>
+            <h3 class="feedback-question">Thầy Lực đẹp trai không?</h3>
+            <p class="feedback-hint">Hãy chọn câu trả lời thật lòng nhất trước khi xuất phiếu hoàn thành bài tập nhé! 😉</p>
+          </div>
+
+          <div id="handsomeOptionsGrid" class="handsome-grid js-only" role="radiogroup" aria-label="Thầy Lực đẹp trai không?"></div>
+          <div class="static-handsome-grid no-js-only"><div class="static-handsome-item"><input type="radio" name="handsomeStatic" id="st-h-0" /><label class="static-handsome-label" for="st-h-0"><span class="handsome-emoji">😍</span><span>Quá đẹp trai luôn thầy ơi! (1000/10)</span></label><div class="static-reply-note">Chuẩn không cần chỉnh! +100 điểm tinh tế và gu thẩm mỹ đỉnh cao cho học sinh khối 11! 💖</div></div>
+<div class="static-handsome-item"><input type="radio" name="handsomeStatic" id="st-h-1" /><label class="static-handsome-label" for="st-h-1"><span class="handsome-emoji">🤩</span><span>Đẹp trai nhất trường, dạy Tiếng Anh siêu cuốn!</span></label><div class="static-reply-note">Nghe mát lòng mát dạ quá trời! Thầy Lực đọc xong chắc cười tươi cả tuần luôn đó! ✨</div></div>
+<div class="static-handsome-item"><input type="radio" name="handsomeStatic" id="st-h-2" /><label class="static-handsome-label" for="st-h-2"><span class="handsome-emoji">😎</span><span>Đẹp trai chuẩn phong độ, đề cũng rất hay!</span></label><div class="static-reply-note">Vừa khen thầy vừa chăm học, đúng chuẩn học sinh thanh lịch khối 11! 🏆</div></div>
+<div class="static-handsome-item"><input type="radio" name="handsomeStatic" id="st-h-3" /><label class="static-handsome-label" for="st-h-3"><span class="handsome-emoji">🤭</span><span>Cũng bình thường thôi ạ...</span></label><div class="static-reply-note">Học sinh dũng cảm nhất khối 11 đã xuất hiện! Thầy Lực xin phép ghi nhận sự thật thà này bằng một nụ cười hiền từ 😜</div></div></div>
+
+          <div id="handsomeReplyBox" class="handsome-reply hidden"></div>
+
+          <div class="feedback-extra">
+            <div class="feedback-block js-only">
+              <label class="feedback-label">Đánh giá mức độ bài tập hôm nay:</label>
+              <div id="difficultyRatingGroup" class="rating-chips"></div>
+            </div>
+
+            <div class="feedback-block">
+              <label class="feedback-label" for="studentComment">
+                Nhận xét / Lời nhắn gửi thầy Lực (hoặc ghi câu em còn thắc mắc):
+              </label>
+              <textarea
+                id="studentComment"
+                rows="3"
+                placeholder="Ví dụ: Em thấy phần câu 8-10 khá hay, nhờ phần sửa đáp án em hiểu cách dùng Passive Gerund và shouldn't have rồi ạ! Thầy Lực mãi đỉnh..."
+              ></textarea>
+            </div>
+
+            <div class="feedback-submit-row js-only">
+              <button type="button" id="btnSubmitFeedback" class="btn btn-accent btn-lg">
+                🚀 Nộp bài &amp; Gửi nhận xét về máy Thầy Lực
+              </button>
+            </div>
+            <p class="no-js-only" style="margin:0; font-size:0.84rem; color:var(--ink-muted); text-align:center;">
+              📸 Bạn có thể chụp màn hình kết quả &amp; nhận xét ở trên để gửi thầy Lực, hoặc mở tệp bằng <strong>Chrome / Safari</strong> để tự động chấm điểm và xuất phiếu hoàn thành!
+            </p>
+          </div>
+        </div>
+
+        <!-- FINAL RESULT CERTIFICATE / REPORT CARD -->
+        <div id="resultCertificate" class="certificate-card hidden">
+          <div class="certificate-header">
+            <div>
+              <span class="cert-eyebrow">PHIẾU HOÀN THÀNH BÀI TẬP TRỰC TIẾP</span>
+              <h3 class="cert-title">English 11 • The Generation Gap</h3>
+            </div>
+            <div class="cert-stamp">ĐÃ HOÀN THÀNH</div>
+          </div>
+
+          <div class="cert-body" id="certBody"></div>
+
+          <div class="cert-actions no-print">
+            <button type="button" id="btnCopyReport" class="btn btn-primary">
+              📋 Sao chép kết quả gửi thầy Lực
+            </button>
+            <button type="button" id="btnPrintReport" class="btn btn-ghost">
+              🖨️ In / Lưu PDF phiếu kết quả
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <p>
+        🌿 <strong>English 11 — Global Success 11</strong> • Bài tập trực tiếp dành cho học sinh khối 11 • GV: <strong>Thầy Lực</strong>
+      </p>
+    </footer>
+    </div><!-- /#unit2Workspace -->
+  </div><!-- /#unitDetailShell -->
+
+  <!-- MOBILE APP BOTTOM NAVIGATION BAR (Shown ONLY inside Unit 2!) -->
+  <nav class="mobile-app-nav js-only no-print" aria-label="Điều hướng nhanh trên điện thoại">
+    <button type="button" class="mnav-btn" data-mnav="hub"><span>🏠</span><small>Màn chính</small></button>
+    <button type="button" class="mnav-btn mnav-active" data-mnav="gerund"><span>📼</span><small>Phần 1</small></button>
+    <button type="button" class="mnav-btn" data-mnav="modal"><span>💬</span><small>Phần 2</small></button>
+    <button type="button" class="mnav-btn" data-mnav="finish"><span>🏁</span><small>Nộp bài</small></button>
+  </nav>
+
+  <script src="/units.js?v=xmas18"></script>
+  <script src="/listening-data.js?v=xmas18"></script>
+  <script src="/data.js?v=xmas18"></script>
+  <script src="/app.js?v=xmas18"></script>
+</body>
+</html>

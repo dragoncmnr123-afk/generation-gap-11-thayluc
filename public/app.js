@@ -366,6 +366,7 @@
       code: activeStudent.code,
       answers: state.answers,
       dictation: state.dictation || {},
+      vocab: state.vocab || {},
       dictationStats: computeDictationStats("unit-5"),
       stats: s,
       completed: Boolean(state.completed),
@@ -2428,7 +2429,26 @@
         }
       });
       nextState.dictation = mergedDict;
-      nextState.vocab = localForStudent.vocab && typeof localForStudent.vocab === "object" ? localForStudent.vocab : {};
+      const cloudVocab = progress && progress.vocab && typeof progress.vocab === "object" ? progress.vocab : {};
+      const localVocab = localForStudent.vocab && typeof localForStudent.vocab === "object" ? localForStudent.vocab : {};
+      const mergedVocab = Object.assign({}, localVocab);
+      Object.keys(cloudVocab).forEach((uid) => {
+        const cv = cloudVocab[uid];
+        const lv = mergedVocab[uid];
+        if (!cv || typeof cv !== "object") return;
+        if (!lv || typeof lv !== "object") {
+          mergedVocab[uid] = cv;
+          return;
+        }
+        mergedVocab[uid] = {
+          masteredIds: Array.from(new Set([].concat(lv.masteredIds || [], cv.masteredIds || []))),
+          completedRounds: Array.from(new Set([].concat(lv.completedRounds || [], cv.completedRounds || []))),
+          clozeAnswers: Object.assign({}, lv.clozeAnswers || {}, cv.clozeAnswers || {}),
+          clozeChecked: Boolean(cv.clozeChecked || lv.clozeChecked),
+          confusingAnswers: Object.assign({}, lv.confusingAnswers || {}, cv.confusingAnswers || {})
+        };
+      });
+      nextState.vocab = mergedVocab;
 
       ensureAnswerSlots(nextState.answers);
       state = nextState;
@@ -3693,7 +3713,7 @@
           vmatchLeftOrder.forEach((w) => {
             if (!prog.masteredIds.includes(w.id)) prog.masteredIds.push(w.id);
           });
-          saveState({ skipCloud: true });
+          saveState();
           updateVocabSummaryHeader();
           showToast(`🎉 Hoàn thành Lượt ${vmatchRoundId} ghép cặp!`, "ok");
         }
@@ -3771,7 +3791,7 @@
             }
             prog.clozeAnswers[targetId] = word;
             prog.clozeChecked = false;
-            saveState({ skipCloud: true });
+            saveState();
             renderVocabCloze();
             updateVocabSummaryHeader();
           });
@@ -3815,7 +3835,7 @@
               delete prog.clozeAnswers[bid];
               prog.clozeChecked = false;
               vclozeActiveBlank = bid;
-              saveState({ skipCloud: true });
+              saveState();
               renderVocabCloze();
               updateVocabSummaryHeader();
             } else {
@@ -3844,7 +3864,7 @@
             });
             prog.clozeAnswers[bid] = droppedWord;
             prog.clozeChecked = false;
-            saveState({ skipCloud: true });
+            saveState();
             renderVocabCloze();
             updateVocabSummaryHeader();
           });
@@ -3951,7 +3971,7 @@
           const qid = btn.dataset.vconfQ;
           const opt = btn.dataset.vconfOpt;
           prog.confusingAnswers[qid] = opt;
-          saveState({ skipCloud: true });
+          saveState();
           renderVocabConfusingQuiz();
           updateVocabSummaryHeader();
         });
@@ -4113,7 +4133,7 @@
           const item = vfcDeck[vfcIndex];
           const prog = getVocabUnitProgress(vocabActiveUnitId);
           if (!prog.masteredIds.includes(item.id)) prog.masteredIds.push(item.id);
-          saveState({ skipCloud: true });
+          saveState();
           if (vfcFilter === "unmastered") {
             rebuildVocabFlashcardDeck(false);
           } else {
@@ -4130,7 +4150,7 @@
           const item = vfcDeck[vfcIndex];
           const prog = getVocabUnitProgress(vocabActiveUnitId);
           prog.masteredIds = prog.masteredIds.filter((id) => id !== item.id);
-          saveState({ skipCloud: true });
+          saveState();
           rebuildVocabFlashcardDeck(vfcFilter !== "mastered");
           if (vfcDeck.length > 1 && vfcFilter !== "mastered") {
             vfcIndex = (vfcIndex + 1) % vfcDeck.length;
@@ -4151,7 +4171,7 @@
         btnClozeCheck.addEventListener("click", () => {
           const prog = getVocabUnitProgress(vocabActiveUnitId);
           prog.clozeChecked = true;
-          saveState({ skipCloud: true });
+          saveState();
           renderVocabCloze();
           updateVocabSummaryHeader();
         });
@@ -4163,7 +4183,7 @@
           prog.clozeAnswers = {};
           prog.clozeChecked = false;
           vclozeActiveBlank = null;
-          saveState({ skipCloud: true });
+          saveState();
           renderVocabCloze();
           updateVocabSummaryHeader();
         });
@@ -4176,7 +4196,7 @@
         btnConfReset.addEventListener("click", () => {
           const prog = getVocabUnitProgress(vocabActiveUnitId);
           prog.confusingAnswers = {};
-          saveState({ skipCloud: true });
+          saveState();
           renderVocabConfusingQuiz();
           updateVocabSummaryHeader();
         });

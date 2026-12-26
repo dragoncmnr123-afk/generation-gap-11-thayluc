@@ -1,44 +1,56 @@
-import { DurableObject } from "cloudflare:workers";
-import { ROSTER_STUDENTS, INITIAL_NETLIFY_PROGRESS } from "./roster-data.js";
+import { D1ClassStore, formatVNTime } from "./d1-store.js";
 
-const DEFAULT_PIN = "thayluc11";
-const STORE_INSTANCE_NAME = "english11-main";
-const ROSTER_SEED_VERSION = "real_v1";
-const MAX_BODY_BYTES = 1_048_576; // 1 MiB cap for bounded JSON payloads
+const MAX_BODY_BYTES = 1_048_576; // 1 MiB cap for bounded JSON API payloads
+const MEDIA_EXTENSIONS = /\.(png|jpe?g|webp|gif|svg|ico|mp3|wav|m4a|ogg|aac|mp4|webm)$/i;
 
-function formatVNTime(date = new Date()) {
-  try {
-    return new Intl.DateTimeFormat("vi-VN", {
-      timeZone: "Asia/Ho_Chi_Minh",
-      hour12: false,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-    }).format(date);
-  } catch {
-    return date.toISOString();
-  }
+const MIME_BY_EXT = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+  ico: "image/x-icon",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  m4a: "audio/mp4",
+  ogg: "audio/ogg",
+  aac: "audio/aac",
+  mp4: "video/mp4",
+  webm: "video/webm",
+};
+
+function guessContentType(key, fallback = "application/octet-stream") {
+  const ext = String(key || "").split(".").pop()?.toLowerCase() || "";
+  return MIME_BY_EXT[ext] || fallback;
 }
 
-function safeJsonParse(raw, fallback) {
-  if (!raw || typeof raw !== "string") return fallback;
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return fallback;
+function sanitizeMediaKey(raw) {
+  const cleaned = decodeURIComponent(String(raw || ""))
+    .replace(/^\/+/, "")
+    .replace(/\/+/g, "/");
+  if (!cleaned || cleaned.includes("..") || cleaned.includes("\\")) {
+    return null;
   }
+  return cleaned;
 }
 
-async function timingSafePinEqual(provided, expected) {
-  const encoder = new TextEncoder();
-  const [providedHash, expectedHash] = await Promise.all([
-    crypto.subtle.digest("SHA-256", encoder.encode(String(provided || ""))),
-    crypto.subtle.digest("SHA-256", encoder.encode(String(expected || ""))),
-  ]);
-  return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
+function isMediaPathname(pathname) {
+  if (pathname.startsWith("/media/") || pathname.startsWith("/audio/") || pathname.startsWith("/icons/")) {
+    return true;
+  }
+  return (
+    pathname === "/santa-hat.svg" ||
+    pathname === "/icon.svg" ||
+    pathname === "/404/santa-hat.svg"
+  );
+}
+
+function pathnameToR2Key(pathname) {
+  if (pathname.startsWith("/media/")) {
+    return sanitizeMediaKey(pathname.slice("/media/".length));
+  }
+  return sanitizeMediaKey(pathname.slice(1));
 }
 
 function csvCell(value) {
@@ -97,746 +109,13 @@ async function readJsonBody(request) {
   }
 }
 
-export class ClassStore extends DurableObject {
-  constructor(ctx, env) {
-    super(ctx, env);
-    this.ctx.blockConcurrencyWhile(async () => {
-      this.#initSchema();
-      this.#seedDefaults();
-    });
+async function getD1Store(env) {
+  if (!env.DB) {
+    throw Object.assign(new Error("Cloudflare D1 binding (DB) chưa được cấu hình."), { status: 500 });
   }
-
-  #initSchema() {
-    this.ctx.storage.sql.exec(`
-      CREATE TABLE IF NOT EXISTS settings (
-        key TEXT PRIMARY KEY,
-        value TEXT NOT NULL
-      );
-
-      CREATE TABLE IF NOT EXISTS students (
-        code TEXT PRIMARY KEY,
-        stt INTEGER NOT NULL,
-        name TEXT NOT NULL,
-        class_name TEXT NOT NULL,
-        dob TEXT NOT NULL DEFAULT ''
-      );
-
-      CREATE TABLE IF NOT EXISTS student_progress (
-        code TEXT PRIMARY KEY,
-        status TEXT NOT NULL DEFAULT 'not_started',
-        login_count INTEGER NOT NULL DEFAULT 0,
-        last_login_at TEXT,
-        updated_at TEXT,
-        updated_iso TEXT,
-        answers_json TEXT,
-        dictation_json TEXT,
-        dictation_completed INTEGER NOT NULL DEFAULT 0,
-        dictation_total INTEGER NOT NULL DEFAULT 33,
-        total_questions INTEGER NOT NULL DEFAULT 20,
-        checked_count INTEGER NOT NULL DEFAULT 0,
-        final_score REAL NOT NULL DEFAULT 0,
-        first_try_score REAL NOT NULL DEFAULT 0,
-        completed INTEGER NOT NULL DEFAULT 0,
-        feedback_json TEXT,
-        details_json TEXT,
-        history_json TEXT
-      );
-
-      CREATE TABLE IF NOT EXISTS submissions (
-        id TEXT PRIMARY KEY,
-        student_code TEXT NOT NULL DEFAULT '',
-        student_name TEXT NOT NULL,
-        student_class TEXT NOT NULL DEFAULT 'Khối 11',
-        final_score REAL NOT NULL DEFAULT 0,
-        first_try_score REAL NOT NULL DEFAULT 0,
-        correct_count INTEGER NOT NULL DEFAULT 0,
-        first_try_correct_count INTEGER NOT NULL DEFAULT 0,
-        gerund_correct INTEGER NOT NULL DEFAULT 0,
-        modal_correct INTEGER NOT NULL DEFAULT 0,
-        total_questions INTEGER NOT NULL DEFAULT 20,
-        handsome_id TEXT NOT NULL DEFAULT '',
-        handsome_label TEXT NOT NULL DEFAULT '',
-        difficulty_id TEXT NOT NULL DEFAULT '',
-        difficulty_label TEXT NOT NULL DEFAULT '',
-        comment TEXT NOT NULL DEFAULT '',
-        answers_json TEXT,
-        details_json TEXT,
-        submitted_at TEXT NOT NULL,
-        submitted_iso TEXT NOT NULL
-      );
-    `);
-  }
-
-  #seedDefaults() {
-    const initialPin =
-      typeof this.env?.TEACHER_PIN === "string" && this.env.TEACHER_PIN.trim()
-        ? this.env.TEACHER_PIN.trim()
-        : DEFAULT_PIN;
-
-    this.ctx.storage.sql.exec(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('teacher_pin', ?)",
-      initialPin
-    );
-    this.ctx.storage.sql.exec(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('exercises_version', '1')"
-    );
-    this.ctx.storage.sql.exec(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('exercises_updated_at', '')"
-    );
-
-    const seedVer = this.#getSetting("roster_seed_version", "");
-    if (seedVer !== ROSTER_SEED_VERSION) {
-      for (const s of ROSTER_STUDENTS) {
-        this.ctx.storage.sql.exec(
-          `INSERT INTO students (code, stt, name, class_name, dob)
-           VALUES (?, ?, ?, ?, '')
-           ON CONFLICT(code) DO UPDATE SET
-             stt = excluded.stt,
-             name = excluded.name,
-             class_name = excluded.class_name`,
-          s.code,
-          s.stt,
-          s.name,
-          s.className
-        );
-      }
-
-      for (const p of INITIAL_NETLIFY_PROGRESS) {
-        const existingRows = this.ctx.storage.sql
-          .exec("SELECT code, checked_count, answers_json FROM student_progress WHERE code = ?", p.code)
-          .toArray();
-        const fbJson = JSON.stringify({
-          handsomeLabel: p.handsomeLabel || "",
-          comment: p.comment || "",
-          submitted: p.status === "submitted",
-        });
-        const historyJson = p.updatedAt
-          ? JSON.stringify([
-              {
-                at: p.updatedAt,
-                status: p.status,
-                checkedCount: p.checkedCount,
-                total: p.totalQuestions,
-                score: p.finalScore,
-              },
-            ])
-          : "[]";
-
-        if (existingRows.length === 0) {
-          this.ctx.storage.sql.exec(
-            `INSERT INTO student_progress (
-              code, status, login_count, last_login_at, updated_at, updated_iso,
-              answers_json, dictation_json, dictation_completed, dictation_total,
-              total_questions, checked_count, final_score, first_try_score,
-              completed, feedback_json, details_json, history_json
-            ) VALUES (?, ?, 1, ?, ?, NULL, '{}', '{}', 0, 33, ?, ?, ?, ?, ?, ?, '[]', ?)`,
-            p.code,
-            p.status,
-            p.updatedAt,
-            p.updatedAt,
-            p.totalQuestions,
-            p.checkedCount,
-            p.finalScore,
-            p.firstTryScore,
-            p.checkedCount >= p.totalQuestions ? 1 : 0,
-            fbJson,
-            historyJson
-          );
-        } else {
-          const cur = existingRows[0];
-          const curAnswersEmpty = !cur.answers_json || cur.answers_json === "{}";
-          if (Number(cur.checked_count || 0) === 0 && curAnswersEmpty && p.checkedCount > 0) {
-            this.ctx.storage.sql.exec(
-              `UPDATE student_progress
-               SET status = ?, updated_at = ?, total_questions = ?, checked_count = ?,
-                   final_score = ?, first_try_score = ?, completed = ?,
-                   feedback_json = ?, history_json = ?
-               WHERE code = ?`,
-              p.status,
-              p.updatedAt,
-              p.totalQuestions,
-              p.checkedCount,
-              p.finalScore,
-              p.firstTryScore,
-              p.checkedCount >= p.totalQuestions ? 1 : 0,
-              fbJson,
-              historyJson,
-              p.code
-            );
-          }
-        }
-      }
-
-      this.#setSetting("roster_seed_version", ROSTER_SEED_VERSION);
-    }
-  }
-
-  #getSetting(key, fallback = "") {
-    const rows = this.ctx.storage.sql
-      .exec("SELECT value FROM settings WHERE key = ?", key)
-      .toArray();
-    return rows.length > 0 ? String(rows[0].value) : fallback;
-  }
-
-  #setSetting(key, value) {
-    this.ctx.storage.sql.exec(
-      "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-      key,
-      String(value)
-    );
-  }
-
-  async verifyTeacherPin(providedPin) {
-    const expectedPin = this.#getSetting(
-      "teacher_pin",
-      typeof this.env?.TEACHER_PIN === "string" && this.env.TEACHER_PIN.trim()
-        ? this.env.TEACHER_PIN.trim()
-        : DEFAULT_PIN
-    );
-    return timingSafePinEqual(providedPin, expectedPin);
-  }
-
-  async setTeacherPin(newPin) {
-    const cleaned = String(newPin || "").trim();
-    if (cleaned.length < 4 || cleaned.length > 64) {
-      return { ok: false, error: "Mã PIN phải có từ 4 đến 64 ký tự." };
-    }
-    this.#setSetting("teacher_pin", cleaned);
-    return { ok: true };
-  }
-
-  async getExercisesVersion() {
-    const version = Number(this.#getSetting("exercises_version", "1")) || 1;
-    const updatedAt = this.#getSetting("exercises_updated_at", "") || null;
-    const raw = this.#getSetting("exercises_json", "");
-    const hasCustom = raw.trim().length > 0;
-    return { ok: true, version, updatedAt, hasCustom };
-  }
-
-  async getExercises() {
-    const version = Number(this.#getSetting("exercises_version", "1")) || 1;
-    const updatedAt = this.#getSetting("exercises_updated_at", "") || null;
-    const raw = this.#getSetting("exercises_json", "");
-    const questions = raw ? safeJsonParse(raw, null) : null;
-    const hasCustom = Array.isArray(questions) && questions.length > 0;
-    return {
-      ok: true,
-      version,
-      updatedAt,
-      hasCustom,
-      questions: hasCustom ? questions : null,
-    };
-  }
-
-  async saveExercises(questions) {
-    if (!Array.isArray(questions) || questions.length === 0) {
-      return { ok: false, error: "Danh sách câu hỏi không hợp lệ hoặc trống." };
-    }
-    const nextVersion = (Number(this.#getSetting("exercises_version", "1")) || 1) + 1;
-    const updatedAt = formatVNTime();
-    this.#setSetting("exercises_version", String(nextVersion));
-    this.#setSetting("exercises_updated_at", updatedAt);
-    this.#setSetting("exercises_json", JSON.stringify(questions));
-    return { ok: true, version: nextVersion, updatedAt, questions };
-  }
-
-  async resetExercises() {
-    const nextVersion = (Number(this.#getSetting("exercises_version", "1")) || 1) + 1;
-    const updatedAt = formatVNTime();
-    this.#setSetting("exercises_version", String(nextVersion));
-    this.#setSetting("exercises_updated_at", updatedAt);
-    this.ctx.storage.sql.exec("DELETE FROM settings WHERE key = 'exercises_json'");
-    return { ok: true, version: nextVersion, updatedAt };
-  }
-
-  async studentLogin(rawCode, silent = false) {
-    const code = String(rawCode || "").trim().toUpperCase();
-    if (!code) {
-      return { ok: false, status: 400, error: "Vui lòng nhập mã học sinh!" };
-    }
-
-    const studentRows = this.ctx.storage.sql
-      .exec("SELECT code, stt, name, class_name, dob FROM students WHERE code = ?", code)
-      .toArray();
-    if (studentRows.length === 0) {
-      return {
-        ok: false,
-        status: 404,
-        error: "Mã học sinh không tồn tại! Hãy nhập đúng mã lớp 11A3, 11C2 hoặc 11C3.",
-      };
-    }
-
-    const st = studentRows[0];
-    const nowText = formatVNTime();
-    const nowIso = new Date().toISOString();
-
-    const progRows = this.ctx.storage.sql
-      .exec("SELECT * FROM student_progress WHERE code = ?", code)
-      .toArray();
-    let prog = progRows[0] || null;
-
-    if (!prog) {
-      const loginCount = 1;
-      this.ctx.storage.sql.exec(
-        `INSERT INTO student_progress (
-          code, status, login_count, last_login_at, updated_at, updated_iso,
-          answers_json, dictation_json, feedback_json, details_json, history_json
-        ) VALUES (?, 'started', ?, ?, ?, ?, '{}', '{}', '{}', '[]', '[]')`,
-        code,
-        loginCount,
-        nowText,
-        nowText,
-        nowIso
-      );
-      prog = this.ctx.storage.sql
-        .exec("SELECT * FROM student_progress WHERE code = ?", code)
-        .one();
-    } else if (!silent) {
-      const nextCount = Number(prog.login_count || 0) + 1;
-      const nextStatus = prog.status === "not_started" ? "started" : prog.status;
-      this.ctx.storage.sql.exec(
-        "UPDATE student_progress SET login_count = ?, last_login_at = ?, status = ? WHERE code = ?",
-        nextCount,
-        nowText,
-        nextStatus,
-        code
-      );
-      prog = this.ctx.storage.sql
-        .exec("SELECT * FROM student_progress WHERE code = ?", code)
-        .one();
-    }
-
-    return {
-      ok: true,
-      status: 200,
-      student: {
-        stt: Number(st.stt),
-        code: st.code,
-        name: st.name,
-        className: st.class_name,
-        dob: st.dob || "",
-      },
-      progress: {
-        status: prog.status,
-        loginCount: Number(prog.login_count || 1),
-        lastLoginAt: prog.last_login_at || nowText,
-        updatedAt: prog.updated_at || null,
-        answers: safeJsonParse(prog.answers_json, {}),
-        dictation: safeJsonParse(prog.dictation_json, {}),
-        completed: Boolean(prog.completed),
-        feedback: safeJsonParse(prog.feedback_json, {}),
-        details: safeJsonParse(prog.details_json, []),
-        history: safeJsonParse(prog.history_json, []),
-      },
-    };
-  }
-
-  async saveStudentProgress(payload) {
-    const code = String(payload?.code || "").trim().toUpperCase();
-    if (!code) {
-      return { ok: false, status: 400, error: "Thiếu mã học sinh." };
-    }
-
-    const studentRows = this.ctx.storage.sql
-      .exec("SELECT code FROM students WHERE code = ?", code)
-      .toArray();
-    if (studentRows.length === 0) {
-      return { ok: false, status: 404, error: "Mã học sinh không tồn tại." };
-    }
-
-    const nowText = formatVNTime();
-    const nowIso = new Date().toISOString();
-    const existingRows = this.ctx.storage.sql
-      .exec("SELECT * FROM student_progress WHERE code = ?", code)
-      .toArray();
-    const existing = existingRows[0] || null;
-
-    const stats = payload.stats || {};
-    const dictationStats = payload.dictationStats || {};
-    const feedback = payload.feedback || {};
-    const checkedCount = Number(stats.checkedCount || 0);
-    const totalQuestions = Number(stats.total || 20);
-    const finalScore = Number(Number(stats.score || 0).toFixed(1));
-    const firstTryScore = Number(Number(stats.firstTryScore || 0).toFixed(1));
-    const dictationCompleted = Number(dictationStats.completed || 0);
-    const dictationTotal = Number(dictationStats.total || 33);
-    const completed = payload.completed ? 1 : 0;
-
-    let status = "started";
-    if (feedback.submitted || existing?.status === "submitted") {
-      status = "submitted";
-    } else if (checkedCount > 0 || dictationCompleted > 0 || completed) {
-      status = "in_progress";
-    }
-
-    const history = safeJsonParse(existing?.history_json, []);
-    const lastEntry = history[history.length - 1];
-    const shouldAppend =
-      !lastEntry ||
-      lastEntry.checkedCount !== checkedCount ||
-      lastEntry.score !== finalScore ||
-      lastEntry.status !== status;
-    if (shouldAppend) {
-      history.push({
-        at: nowText,
-        status,
-        checkedCount,
-        total: totalQuestions,
-        score: finalScore,
-      });
-    }
-    const trimmedHistory = history.slice(-20);
-
-    const loginCount = existing ? Number(existing.login_count || 1) : 1;
-    const lastLoginAt = existing?.last_login_at || nowText;
-
-    this.ctx.storage.sql.exec(
-      `INSERT INTO student_progress (
-        code, status, login_count, last_login_at, updated_at, updated_iso,
-        answers_json, dictation_json, dictation_completed, dictation_total,
-        total_questions, checked_count, final_score, first_try_score,
-        completed, feedback_json, details_json, history_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(code) DO UPDATE SET
-        status = excluded.status,
-        updated_at = excluded.updated_at,
-        updated_iso = excluded.updated_iso,
-        answers_json = excluded.answers_json,
-        dictation_json = excluded.dictation_json,
-        dictation_completed = excluded.dictation_completed,
-        dictation_total = excluded.dictation_total,
-        total_questions = excluded.total_questions,
-        checked_count = excluded.checked_count,
-        final_score = excluded.final_score,
-        first_try_score = excluded.first_try_score,
-        completed = excluded.completed,
-        feedback_json = excluded.feedback_json,
-        details_json = excluded.details_json,
-        history_json = excluded.history_json`,
-      code,
-      status,
-      loginCount,
-      lastLoginAt,
-      nowText,
-      nowIso,
-      JSON.stringify(payload.answers || {}),
-      JSON.stringify(payload.dictation || {}),
-      dictationCompleted,
-      dictationTotal,
-      totalQuestions,
-      checkedCount,
-      finalScore,
-      firstTryScore,
-      completed,
-      JSON.stringify(feedback),
-      JSON.stringify(Array.isArray(payload.details) ? payload.details : []),
-      JSON.stringify(trimmedHistory)
-    );
-
-    return { ok: true, status: 200, savedAt: nowText, history: trimmedHistory };
-  }
-
-  async saveSubmission(payload) {
-    const studentName = String(payload?.studentName || "").trim();
-    if (!studentName) {
-      return { ok: false, status: 400, error: "Vui lòng nhập họ và tên học sinh." };
-    }
-
-    const studentCode = String(payload?.studentCode || "").trim().toUpperCase();
-    const studentClass = String(payload?.studentClass || "Khối 11").trim() || "Khối 11";
-    const now = new Date();
-    const submittedAt = formatVNTime(now);
-    const submittedIso = now.toISOString();
-
-    let id = String(payload?.submissionId || "").trim();
-    if (!id || id.length > 64) {
-      if (studentCode) {
-        const existingSub = this.ctx.storage.sql
-          .exec("SELECT id FROM submissions WHERE student_code = ? ORDER BY submitted_iso DESC LIMIT 1", studentCode)
-          .toArray();
-        id = existingSub.length > 0
-          ? existingSub[0].id
-          : `SUB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-      } else {
-        id = `SUB-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-      }
-    }
-
-    const finalScore = Number(Number(payload?.finalScore || 0).toFixed(1));
-    const firstTryScore = Number(Number(payload?.firstTryScore || 0).toFixed(1));
-    const correctCount = Number(payload?.correctCount || 0);
-    const firstTryCorrectCount = Number(payload?.firstTryCorrectCount || 0);
-    const gerundCorrect = Number(payload?.gerundCorrect || 0);
-    const modalCorrect = Number(payload?.modalCorrect || 0);
-    const totalQuestions = Number(payload?.totalQuestions || 20);
-    const handsomeId = String(payload?.handsomeId || "");
-    const handsomeLabel = String(payload?.handsomeLabel || "");
-    const difficultyId = String(payload?.difficultyId || "");
-    const difficultyLabel = String(payload?.difficultyLabel || "");
-    const comment = String(payload?.comment || "");
-    const answers = payload?.answers || {};
-    const details = Array.isArray(payload?.details) ? payload.details : [];
-
-    this.ctx.storage.sql.exec(
-      `INSERT INTO submissions (
-        id, student_code, student_name, student_class,
-        final_score, first_try_score, correct_count, first_try_correct_count,
-        gerund_correct, modal_correct, total_questions,
-        handsome_id, handsome_label, difficulty_id, difficulty_label,
-        comment, answers_json, details_json, submitted_at, submitted_iso
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(id) DO UPDATE SET
-        student_code = excluded.student_code,
-        student_name = excluded.student_name,
-        student_class = excluded.student_class,
-        final_score = excluded.final_score,
-        first_try_score = excluded.first_try_score,
-        correct_count = excluded.correct_count,
-        first_try_correct_count = excluded.first_try_correct_count,
-        gerund_correct = excluded.gerund_correct,
-        modal_correct = excluded.modal_correct,
-        total_questions = excluded.total_questions,
-        handsome_id = excluded.handsome_id,
-        handsome_label = excluded.handsome_label,
-        difficulty_id = excluded.difficulty_id,
-        difficulty_label = excluded.difficulty_label,
-        comment = excluded.comment,
-        answers_json = excluded.answers_json,
-        details_json = excluded.details_json,
-        submitted_at = excluded.submitted_at,
-        submitted_iso = excluded.submitted_iso`,
-      id,
-      studentCode,
-      studentName,
-      studentClass,
-      finalScore,
-      firstTryScore,
-      correctCount,
-      firstTryCorrectCount,
-      gerundCorrect,
-      modalCorrect,
-      totalQuestions,
-      handsomeId,
-      handsomeLabel,
-      difficultyId,
-      difficultyLabel,
-      comment,
-      JSON.stringify(answers),
-      JSON.stringify(details),
-      submittedAt,
-      submittedIso
-    );
-
-    if (studentCode) {
-      const existingProgRows = this.ctx.storage.sql
-        .exec("SELECT * FROM student_progress WHERE code = ?", studentCode)
-        .toArray();
-      const existingProg = existingProgRows[0] || null;
-      const history = safeJsonParse(existingProg?.history_json, []);
-      history.push({
-        at: submittedAt,
-        status: "submitted",
-        checkedCount: totalQuestions,
-        total: totalQuestions,
-        score: finalScore,
-      });
-      const feedbackObj = {
-        handsomeId,
-        handsomeLabel,
-        difficultyId,
-        difficultyLabel,
-        comment,
-        submitted: true,
-        submittedAt,
-        submissionId: id,
-        serverSaved: true,
-      };
-      this.ctx.storage.sql.exec(
-        `INSERT INTO student_progress (
-          code, status, login_count, last_login_at, updated_at, updated_iso,
-          answers_json, dictation_json, dictation_completed, dictation_total,
-          total_questions, checked_count, final_score, first_try_score,
-          completed, feedback_json, details_json, history_json
-        ) VALUES (?, 'submitted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
-        ON CONFLICT(code) DO UPDATE SET
-          status = 'submitted',
-          updated_at = excluded.updated_at,
-          updated_iso = excluded.updated_iso,
-          answers_json = excluded.answers_json,
-          total_questions = excluded.total_questions,
-          checked_count = excluded.checked_count,
-          final_score = excluded.final_score,
-          first_try_score = excluded.first_try_score,
-          completed = 1,
-          feedback_json = excluded.feedback_json,
-          details_json = excluded.details_json,
-          history_json = excluded.history_json`,
-        studentCode,
-        existingProg ? Number(existingProg.login_count || 1) : 1,
-        existingProg?.last_login_at || submittedAt,
-        submittedAt,
-        submittedIso,
-        JSON.stringify(answers),
-        existingProg?.dictation_json || "{}",
-        Number(existingProg?.dictation_completed || 0),
-        Number(existingProg?.dictation_total || 33),
-        totalQuestions,
-        totalQuestions,
-        finalScore,
-        firstTryScore,
-        JSON.stringify(feedbackObj),
-        JSON.stringify(details),
-        JSON.stringify(history.slice(-20))
-      );
-    }
-
-    return { ok: true, status: 200, id, submittedAt };
-  }
-
-  async listSubmissions() {
-    const rows = this.ctx.storage.sql
-      .exec("SELECT * FROM submissions ORDER BY submitted_iso DESC")
-      .toArray();
-    const submissions = rows.map((r) => ({
-      id: r.id,
-      studentCode: r.student_code || "",
-      studentName: r.student_name,
-      studentClass: r.student_class || "Khối 11",
-      finalScore: Number(r.final_score || 0),
-      firstTryScore: Number(r.first_try_score || 0),
-      correctCount: Number(r.correct_count || 0),
-      firstTryCorrectCount: Number(r.first_try_correct_count || 0),
-      gerundCorrect: Number(r.gerund_correct || 0),
-      modalCorrect: Number(r.modal_correct || 0),
-      totalQuestions: Number(r.total_questions || 20),
-      handsomeId: r.handsome_id || "",
-      handsomeLabel: r.handsome_label || "",
-      difficultyId: r.difficulty_id || "",
-      difficultyLabel: r.difficulty_label || "",
-      comment: r.comment || "",
-      answers: safeJsonParse(r.answers_json, {}),
-      details: safeJsonParse(r.details_json, []),
-      submittedAt: r.submitted_at,
-      submittedIso: r.submitted_iso,
-    }));
-
-    return {
-      ok: true,
-      submissions,
-      storagePath: "Cloudflare Durable Object (SQLite)",
-      tunnelUrl: "",
-      serverTime: formatVNTime(),
-    };
-  }
-
-  async deleteSubmission(subId) {
-    this.ctx.storage.sql.exec("DELETE FROM submissions WHERE id = ?", subId);
-    return { ok: true };
-  }
-
-  async clearAllSubmissions() {
-    this.ctx.storage.sql.exec("DELETE FROM submissions");
-    return { ok: true };
-  }
-
-  async getRoster() {
-    const rows = this.ctx.storage.sql
-      .exec(
-        `SELECT
-          s.code, s.stt, s.name, s.class_name, s.dob,
-          p.status, p.login_count, p.last_login_at, p.updated_at,
-          p.dictation_completed, p.dictation_total,
-          p.total_questions, p.checked_count,
-          p.final_score, p.first_try_score,
-          p.feedback_json, p.details_json, p.history_json
-        FROM students s
-        LEFT JOIN student_progress p ON s.code = p.code
-        ORDER BY s.class_name ASC, s.stt ASC`
-      )
-      .toArray();
-
-    let submitted = 0;
-    let inProgress = 0;
-    let notStarted = 0;
-
-    const students = rows.map((r) => {
-      const status = r.status || "not_started";
-      if (status === "submitted") submitted++;
-      else if (status === "in_progress" || status === "started") inProgress++;
-      else notStarted++;
-
-      const fb = safeJsonParse(r.feedback_json, {});
-      return {
-        stt: Number(r.stt),
-        code: r.code,
-        name: r.name,
-        className: r.class_name,
-        dob: r.dob || "",
-        status,
-        loginCount: Number(r.login_count || 0),
-        lastLoginAt: r.last_login_at || null,
-        updatedAt: r.updated_at || null,
-        dictationCompleted: Number(r.dictation_completed || 0),
-        dictationTotal: Number(r.dictation_total || 33),
-        totalQuestions: Number(r.total_questions || 20),
-        checkedCount: Number(r.checked_count || 0),
-        finalScore: Number(r.final_score || 0),
-        firstTryScore: Number(r.first_try_score || 0),
-        handsomeLabel: fb.handsomeLabel || "",
-        comment: fb.comment || "",
-        details: safeJsonParse(r.details_json, []),
-        history: safeJsonParse(r.history_json, []),
-      };
-    });
-
-    return {
-      ok: true,
-      students,
-      summary: { submitted, inProgress, notStarted },
-    };
-  }
-
-  async resetStudentProgress(rawCode) {
-    const code = String(rawCode || "").trim().toUpperCase();
-    this.ctx.storage.sql.exec("DELETE FROM student_progress WHERE code = ?", code);
-    this.ctx.storage.sql.exec("DELETE FROM submissions WHERE student_code = ?", code);
-    return { ok: true };
-  }
-
-  async importRoster(studentsList) {
-    if (!Array.isArray(studentsList) || studentsList.length === 0) {
-      return { ok: false, error: "Danh sách học sinh trống hoặc không hợp lệ." };
-    }
-    let updated = 0;
-    for (const item of studentsList) {
-      const code = String(item?.code || "").trim().toUpperCase();
-      const name = String(item?.name || "").trim();
-      const className = String(item?.className || "").trim();
-      const stt = Number(item?.stt || 0);
-      const dob = String(item?.dob || "").trim();
-      if (!code || !name || !className) continue;
-      this.ctx.storage.sql.exec(
-        `INSERT INTO students (code, stt, name, class_name, dob)
-         VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(code) DO UPDATE SET
-           stt = excluded.stt,
-           name = excluded.name,
-           class_name = excluded.class_name,
-           dob = excluded.dob`,
-        code,
-        stt,
-        name,
-        className,
-        dob
-      );
-      updated++;
-    }
-    return { ok: true, updated };
-  }
-}
-
-function getStore(env) {
-  return env.CLASS_STORE.getByName(STORE_INSTANCE_NAME);
+  const store = new D1ClassStore(env.DB, env);
+  await store.ensureInitialized();
+  return store;
 }
 
 async function requireTeacherAuth(request, url, store) {
@@ -851,25 +130,128 @@ async function requireTeacherAuth(request, url, store) {
   return null;
 }
 
+async function handleR2MediaRequest(request, env, url) {
+  const method = request.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD") {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: { Allow: "GET, HEAD" },
+    });
+  }
+
+  const key = pathnameToR2Key(url.pathname);
+  if (!key) {
+    return new Response("Invalid media path", { status: 400 });
+  }
+
+  if (env.MEDIA_BUCKET) {
+    if (method === "HEAD") {
+      const head = await env.MEDIA_BUCKET.head(key);
+      if (head) {
+        const headers = new Headers();
+        head.writeHttpMetadata(headers);
+        if (!headers.has("Content-Type")) {
+          headers.set("Content-Type", guessContentType(key));
+        }
+        headers.set("ETag", head.httpEtag);
+        headers.set("Content-Length", String(head.size));
+        headers.set("Accept-Ranges", "bytes");
+        headers.set("Cache-Control", headers.get("Cache-Control") || "public, max-age=31536000, immutable");
+        headers.set("X-Media-Source", "cloudflare-r2");
+        return new Response(null, { status: 200, headers });
+      }
+    } else {
+      const ifNoneMatch = request.headers.get("If-None-Match");
+      const rangeHeaders = request.headers.has("If-Range") ? undefined : request.headers;
+      let object;
+      try {
+        object = await env.MEDIA_BUCKET.get(key, {
+          range: rangeHeaders,
+          onlyIf: ifNoneMatch ? { etagDoesNotMatch: ifNoneMatch } : undefined,
+        });
+      } catch (error) {
+        if (error instanceof Error && error.message.endsWith("(10039)")) {
+          const head = await env.MEDIA_BUCKET.head(key);
+          if (!head) {
+            return new Response("Media Not Found", { status: 404 });
+          }
+          return new Response("Range Not Satisfiable", {
+            status: 416,
+            headers: { "Content-Range": `bytes */${head.size}` },
+          });
+        }
+        throw error;
+      }
+
+      if (object) {
+        const headers = new Headers();
+        object.writeHttpMetadata(headers);
+        if (!headers.has("Content-Type")) {
+          headers.set("Content-Type", guessContentType(key));
+        }
+        headers.set("ETag", object.httpEtag);
+        headers.set("Accept-Ranges", "bytes");
+        headers.set("Cache-Control", headers.get("Cache-Control") || "public, max-age=31536000, immutable");
+        headers.set("X-Media-Source", "cloudflare-r2");
+
+        // Conditional 304 Not Modified when body is omitted by onlyIf
+        if (!("body" in object) || !object.body) {
+          return new Response(null, { status: 304, headers });
+        }
+
+        const range = object.range;
+        if (
+          range &&
+          "offset" in range &&
+          typeof range.offset === "number" &&
+          typeof range.length === "number" &&
+          range.length > 0 &&
+          range.length < object.size
+        ) {
+          const end = range.offset + range.length - 1;
+          headers.set("Content-Range", `bytes ${range.offset}-${end}/${object.size}`);
+          headers.set("Content-Length", String(range.length));
+          return new Response(object.body, { status: 206, headers });
+        }
+
+        headers.set("Content-Length", String(object.size));
+        return new Response(object.body, { status: 200, headers });
+      }
+    }
+  }
+
+  // Fallback to static assets during zero-downtime migration if object isn't in R2 yet
+  if (env.ASSETS && !url.pathname.startsWith("/media/")) {
+    return env.ASSETS.fetch(request);
+  }
+
+  return new Response("Media Not Found", { status: 404 });
+}
+
 async function handleApiRequest(request, env, url) {
   const path = url.pathname;
   const method = request.method.toUpperCase();
+  const isGet = method === "GET" || method === "HEAD";
 
   if (method === "OPTIONS") {
     return new Response(null, { status: 204 });
   }
 
-  const store = getStore(env);
-  const isGet = method === "GET" || method === "HEAD";
-
-  // Public health & exercise sync endpoints
+  // Public health check
   if (isGet && path === "/api/health") {
+    const store = await getD1Store(env);
+    const ex = await store.getExercisesVersion();
     return jsonResponse({
       ok: true,
       platform: "cloudflare-workers",
+      database: "cloudflare-d1",
+      media: env.MEDIA_BUCKET ? "cloudflare-r2" : "assets",
+      exercisesVersion: ex.version,
       serverTime: formatVNTime(),
     });
   }
+
+  const store = await getD1Store(env);
 
   if (isGet && path === "/api/exercises/version") {
     return jsonResponse(await store.getExercisesVersion());
@@ -879,7 +261,7 @@ async function handleApiRequest(request, env, url) {
     return jsonResponse(await store.getExercises());
   }
 
-  // Student endpoints
+  // Student endpoints (stored in Cloudflare D1)
   if (method === "POST" && path === "/api/student/login") {
     const body = await readJsonBody(request);
     const res = await store.studentLogin(body.code, Boolean(body.silent));
@@ -912,6 +294,64 @@ async function handleApiRequest(request, env, url) {
   if (path.startsWith("/api/teacher/")) {
     const authErr = await requireTeacherAuth(request, url, store);
     if (authErr) return authErr;
+
+    // --- R2 Media management endpoints ---
+    if (isGet && path === "/api/teacher/media") {
+      if (!env.MEDIA_BUCKET) {
+        return jsonResponse({ ok: false, error: "R2 binding MEDIA_BUCKET chưa được cấu hình." }, 500);
+      }
+      const prefix = url.searchParams.get("prefix") || undefined;
+      const listed = await env.MEDIA_BUCKET.list({ prefix, limit: 1000 });
+      const objects = (listed.objects || []).map((obj) => ({
+        key: obj.key,
+        size: obj.size,
+        etag: obj.httpEtag,
+        uploaded: obj.uploaded,
+        contentType: obj.httpMetadata?.contentType || guessContentType(obj.key),
+        url: `${url.origin}/${obj.key}`,
+      }));
+      return jsonResponse({ ok: true, count: objects.length, objects });
+    }
+
+    if (method === "PUT" && path.startsWith("/api/teacher/media/")) {
+      if (!env.MEDIA_BUCKET) {
+        return jsonResponse({ ok: false, error: "R2 binding MEDIA_BUCKET chưa được cấu hình." }, 500);
+      }
+      const key = sanitizeMediaKey(path.slice("/api/teacher/media/".length));
+      if (!key || !MEDIA_EXTENSIONS.test(key)) {
+        return jsonResponse(
+          { ok: false, error: "Tên file media không hợp lệ (chỉ hỗ trợ ảnh và audio)." },
+          400
+        );
+      }
+      const contentType = request.headers.get("Content-Type") || guessContentType(key);
+      const putResult = await env.MEDIA_BUCKET.put(key, request.body, {
+        httpMetadata: {
+          contentType,
+          cacheControl: "public, max-age=31536000, immutable",
+        },
+      });
+      return jsonResponse({
+        ok: true,
+        key,
+        size: putResult?.size ?? null,
+        etag: putResult?.httpEtag ?? null,
+        contentType,
+        url: `${url.origin}/${key}`,
+      });
+    }
+
+    if (method === "DELETE" && path.startsWith("/api/teacher/media/")) {
+      if (!env.MEDIA_BUCKET) {
+        return jsonResponse({ ok: false, error: "R2 binding MEDIA_BUCKET chưa được cấu hình." }, 500);
+      }
+      const key = sanitizeMediaKey(path.slice("/api/teacher/media/".length));
+      if (!key) {
+        return jsonResponse({ ok: false, error: "Tên file media không hợp lệ." }, 400);
+      }
+      await env.MEDIA_BUCKET.delete(key);
+      return jsonResponse({ ok: true, deleted: key });
+    }
 
     if (method === "POST" && path === "/api/teacher/pin") {
       const body = await readJsonBody(request);
@@ -1072,6 +512,23 @@ export default {
           { ok: false, error: status >= 500 ? "Lỗi máy chủ nội bộ." : message },
           status
         );
+      }
+    }
+
+    if (isMediaPathname(url.pathname)) {
+      try {
+        return await handleR2MediaRequest(request, env, url);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        console.error(
+          JSON.stringify({
+            message: "r2_media_error",
+            method: request.method,
+            path: url.pathname,
+            error: message,
+          })
+        );
+        return new Response("Internal Media Error", { status: 500 });
       }
     }
 

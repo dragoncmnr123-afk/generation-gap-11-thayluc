@@ -1,14 +1,10 @@
 import { DurableObject } from "cloudflare:workers";
+import { ROSTER_STUDENTS, INITIAL_NETLIFY_PROGRESS } from "./roster-data.js";
 
 const DEFAULT_PIN = "thayluc11";
 const STORE_INSTANCE_NAME = "english11-main";
+const ROSTER_SEED_VERSION = "real_v1";
 const MAX_BODY_BYTES = 1_048_576; // 1 MiB cap for bounded JSON payloads
-
-const CLASS_SIZES = [
-  { className: "11A3", count: 46 },
-  { className: "11C2", count: 41 },
-  { className: "11C3", count: 38 },
-];
 
 function formatVNTime(date = new Date()) {
   try {
@@ -188,24 +184,90 @@ export class ClassStore extends DurableObject {
       "INSERT OR IGNORE INTO settings (key, value) VALUES ('exercises_updated_at', '')"
     );
 
-    const existing = this.ctx.storage.sql
-      .exec("SELECT COUNT(*) AS cnt FROM students")
-      .one();
-    if (Number(existing.cnt) === 0) {
-      for (const cls of CLASS_SIZES) {
-        for (let i = 1; i <= cls.count; i++) {
-          const num = String(i).padStart(2, "0");
-          const code = `${cls.className}${num}`;
-          const name = `Học sinh ${cls.className} #${num}`;
+    const seedVer = this.#getSetting("roster_seed_version", "");
+    if (seedVer !== ROSTER_SEED_VERSION) {
+      for (const s of ROSTER_STUDENTS) {
+        this.ctx.storage.sql.exec(
+          `INSERT INTO students (code, stt, name, class_name, dob)
+           VALUES (?, ?, ?, ?, '')
+           ON CONFLICT(code) DO UPDATE SET
+             stt = excluded.stt,
+             name = excluded.name,
+             class_name = excluded.class_name`,
+          s.code,
+          s.stt,
+          s.name,
+          s.className
+        );
+      }
+
+      for (const p of INITIAL_NETLIFY_PROGRESS) {
+        const existingRows = this.ctx.storage.sql
+          .exec("SELECT code, checked_count, answers_json FROM student_progress WHERE code = ?", p.code)
+          .toArray();
+        const fbJson = JSON.stringify({
+          handsomeLabel: p.handsomeLabel || "",
+          comment: p.comment || "",
+          submitted: p.status === "submitted",
+        });
+        const historyJson = p.updatedAt
+          ? JSON.stringify([
+              {
+                at: p.updatedAt,
+                status: p.status,
+                checkedCount: p.checkedCount,
+                total: p.totalQuestions,
+                score: p.finalScore,
+              },
+            ])
+          : "[]";
+
+        if (existingRows.length === 0) {
           this.ctx.storage.sql.exec(
-            "INSERT OR IGNORE INTO students (code, stt, name, class_name, dob) VALUES (?, ?, ?, ?, '')",
-            code,
-            i,
-            name,
-            cls.className
+            `INSERT INTO student_progress (
+              code, status, login_count, last_login_at, updated_at, updated_iso,
+              answers_json, dictation_json, dictation_completed, dictation_total,
+              total_questions, checked_count, final_score, first_try_score,
+              completed, feedback_json, details_json, history_json
+            ) VALUES (?, ?, 1, ?, ?, NULL, '{}', '{}', 0, 33, ?, ?, ?, ?, ?, ?, '[]', ?)`,
+            p.code,
+            p.status,
+            p.updatedAt,
+            p.updatedAt,
+            p.totalQuestions,
+            p.checkedCount,
+            p.finalScore,
+            p.firstTryScore,
+            p.checkedCount >= p.totalQuestions ? 1 : 0,
+            fbJson,
+            historyJson
           );
+        } else {
+          const cur = existingRows[0];
+          const curAnswersEmpty = !cur.answers_json || cur.answers_json === "{}";
+          if (Number(cur.checked_count || 0) === 0 && curAnswersEmpty && p.checkedCount > 0) {
+            this.ctx.storage.sql.exec(
+              `UPDATE student_progress
+               SET status = ?, updated_at = ?, total_questions = ?, checked_count = ?,
+                   final_score = ?, first_try_score = ?, completed = ?,
+                   feedback_json = ?, history_json = ?
+               WHERE code = ?`,
+              p.status,
+              p.updatedAt,
+              p.totalQuestions,
+              p.checkedCount,
+              p.finalScore,
+              p.firstTryScore,
+              p.checkedCount >= p.totalQuestions ? 1 : 0,
+              fbJson,
+              historyJson,
+              p.code
+            );
+          }
         }
       }
+
+      this.#setSetting("roster_seed_version", ROSTER_SEED_VERSION);
     }
   }
 
@@ -900,10 +962,10 @@ async function handleApiRequest(request, env, url) {
       const roster = await store.getRoster();
       const filtered = roster.students.filter((s) => cls === "all" || s.className === cls);
       const csv = buildCsv(
-        ["STT", "Mã Code", "Họ và tên", "Lớp", "Ngày sinh"],
-        filtered.map((s) => [s.stt, s.code, s.name, s.className, s.dob])
+        ["STT", "MaCode", "HoVaTen", "Lop", "LinkTruyCapNhanh"],
+        filtered.map((s) => [s.stt, s.code, s.name, s.className, `${url.origin}/?code=${s.code}`])
       );
-      return csvResponse(csv, `ma-hoc-sinh-${cls}.csv`);
+      return csvResponse(csv, `MaCode_HocSinh_${cls}.csv`);
     }
 
     if (isGet && path === "/api/teacher/roster-progress.csv") {

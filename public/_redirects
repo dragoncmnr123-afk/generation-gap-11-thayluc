@@ -1,0 +1,15 @@
+# Migrated from netlify.toml to Cloudflare Workers Static Assets _redirects
+/noel /404/ 301
+/Tai-app /tai-app/ 301
+/Tai-app/* /tai-app/ 301
+/TAI-APP /tai-app/ 301
+/download/* /tai-app/ 301
+/app /tai-app/ 301
+/app/* /tai-app/ 301
+/Teacher /teacher/ 301
+/Teacher/* /teacher/ 301
+/TEACHER /teacher/ 301
+/giaovien /teacher/ 301
+/giaovien/* /teacher/ 301
+/student / 301
+/hocsinh / 301

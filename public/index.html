@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/icons/xmas-fox.png?v=xmas18" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=xmas18" />
+  <link rel="stylesheet" href="/styles.css?v=xmas19" />
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-enabled");</script>
 </head>
 <body class="mode-hub">
@@ -213,8 +213,8 @@
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn drawer-unit-ready" data-open-unit="unit-2" style="transition-delay:90ms;"><span>🌉 Unit 2: The Generation Gap</span><span class="drawer-ready-tag">20 câu</span></button>
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-3" style="transition-delay:120ms;">🏙️ Unit 3: Cities of the Future</button>
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-4" style="transition-delay:150ms;">🌏 Unit 4: ASEAN and Viet Nam</button>
-        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn drawer-unit-ready" data-open-unit="unit-5" style="transition-delay:180ms;"><span>🌍 Unit 5: Global Warming</span><span class="drawer-ready-tag">🎧 Listening</span></button>
-        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-6" style="transition-delay:210ms;">🏛️ Unit 6: Preserving Our Heritage</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-5" style="transition-delay:180ms;">🌍 Unit 5: Global Warming</button>
+        <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn drawer-unit-ready" data-open-unit="unit-6" style="transition-delay:210ms;"><span>🏛️ Unit 6: Preserving Our Heritage</span><span class="drawer-ready-tag">📚 30 từ</span></button>
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-7" style="transition-delay:240ms;">🎓 Unit 7: Education Options</button>
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-8" style="transition-delay:270ms;">🧭 Unit 8: Becoming Independent</button>
         <button type="button" class="drawer-link drawer-action-btn drawer-unit-btn" data-open-unit="unit-9" style="transition-delay:300ms;">🤝 Unit 9: Social Issues</button>
@@ -474,6 +474,227 @@
       </article>
     </section>
 
+    <!-- VOCABULARY 2-STAGE INTERACTIVE WORKSPACE (FLASHCARDS + MATCHING + CLOZE + CONFUSING PAIRS) -->
+    <section id="vocabWorkspace" class="vocab-workspace hidden js-only" aria-label="Luyện từ vựng 2 giai đoạn">
+      <header class="vocab-hero-card">
+        <div class="vocab-hero-top">
+          <div>
+            <span id="vocabUnitBadge" class="vocab-eyebrow">📚 UNIT 6 • TỪ VỰNG — 2 GIAI ĐOẠN</span>
+            <h2 id="vocabTitle" class="vocab-title">Preserving Our Heritage — Luyện Từ Vựng</h2>
+            <p id="vocabSubtitle" class="vocab-subtitle">
+              Luyện trọn bộ 30 từ vựng trọng tâm qua 2 giai đoạn: Lật thẻ phát âm &amp; Ghép cặp nhanh → Cloze Test chuyến đi thực địa &amp; Phân biệt cặp từ dễ nhầm.
+            </p>
+          </div>
+          <div class="vocab-hero-score">
+            <span class="vocab-hero-score-label">Tiến độ từ vựng</span>
+            <strong id="vocabOverallPct" class="vocab-hero-score-val">0%</strong>
+            <span id="vocabOverallDetail" class="vocab-hero-score-sub">0/30 thẻ • 0/5 lượt ghép</span>
+          </div>
+        </div>
+
+        <!-- 2 MAIN STAGES STEPPER -->
+        <div class="vocab-stage-switcher" role="tablist" aria-label="Chọn giai đoạn học từ vựng">
+          <button type="button" id="btnVocabStage1" class="vocab-stage-btn active" data-vstage="1" role="tab" aria-selected="true">
+            <span class="vstage-num">Giai đoạn 1</span>
+            <strong class="vstage-name">🃏 Lật thẻ &amp; Ghép cặp nhanh</strong>
+            <span class="vstage-sub" id="vStage1Status">30 Flashcards phát âm • 5 lượt ghép (6 từ/lượt)</span>
+          </button>
+          <button type="button" id="btnVocabStage2" class="vocab-stage-btn" data-vstage="2" role="tab" aria-selected="false">
+            <span class="vstage-num">Giai đoạn 2</span>
+            <strong class="vstage-name">📝 Cloze Test &amp; Từ dễ nhầm</strong>
+            <span class="vstage-sub" id="vStage2Status">Đoạn văn Field Trip (10 chỗ trống) • 8 câu phân biệt</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- STAGE 1 PANEL: FLASHCARDS + FAST MATCHING + FULL WORD LIST -->
+      <div id="vocabStage1Panel" class="vocab-stage-panel">
+        <div class="vocab-subtabs" role="tablist" aria-label="Hoạt động Giai đoạn 1">
+          <button type="button" class="vocab-subtab active" data-vsub1="flashcards" role="tab" aria-selected="true">🃏 Lật thẻ (Flashcards)</button>
+          <button type="button" class="vocab-subtab" data-vsub1="matching" role="tab" aria-selected="false">🧩 Ghép cặp nhanh (5 lượt)</button>
+          <button type="button" class="vocab-subtab" data-vsub1="wordlist" role="tab" aria-selected="false">📋 Bảng 30 từ đầy đủ</button>
+        </div>
+
+        <!-- 1A: FLASHCARDS -->
+        <div id="vocabFlashcardsPane" class="vocab-pane">
+          <div class="vfc-toolbar">
+            <div class="vfc-filter-group" role="group" aria-label="Lọc thẻ">
+              <button type="button" class="vfc-filter-btn active" data-vfc-filter="all">Tất cả (30)</button>
+              <button type="button" class="vfc-filter-btn" data-vfc-filter="unmastered">Chưa thuộc</button>
+              <button type="button" class="vfc-filter-btn" data-vfc-filter="mastered">Đã thuộc</button>
+            </div>
+            <div class="vfc-counter-wrap">
+              <span id="vfcCounter" class="vfc-counter">Thẻ 1 / 30</span>
+              <button type="button" id="btnVfcShuffle" class="btn btn-ghost btn-sm" title="Xáo trộn thứ tự thẻ">🔀 Xáo thẻ</button>
+            </div>
+          </div>
+
+          <div class="vfc-stage">
+            <div id="vfcCard" class="vfc-card" tabindex="0" role="button" aria-label="Chạm để lật thẻ từ vựng">
+              <div class="vfc-card-inner">
+                <!-- Front -->
+                <div class="vfc-face vfc-front">
+                  <div class="vfc-face-top">
+                    <span id="vfcFrontNum" class="vfc-num-pill">#01</span>
+                    <span id="vfcFrontPos" class="vfc-pos-pill">adj</span>
+                    <span id="vfcMasteredTag" class="vfc-mastered-pill hidden">✓ Đã thuộc</span>
+                  </div>
+                  <div class="vfc-front-center">
+                    <div id="vfcWord" class="vfc-word">cultural</div>
+                    <div id="vfcIpa" class="vfc-ipa">/ˈkʌltʃərəl/</div>
+                    <div class="vfc-audio-row">
+                      <button type="button" id="btnVfcSpeak" class="vfc-speak-btn" title="Nghe phát âm chuẩn">🔊 Nghe phát âm</button>
+                      <button type="button" id="btnVfcSpeakSlow" class="vfc-speak-btn vfc-speak-slow" title="Nghe chậm 0.75x">🐢 Nghe chậm</button>
+                    </div>
+                  </div>
+                  <div class="vfc-flip-hint">👆 Chạm vào thẻ (hoặc phím Space) để lật xem nghĩa &amp; ví dụ</div>
+                </div>
+
+                <!-- Back -->
+                <div class="vfc-face vfc-back">
+                  <div class="vfc-face-top">
+                    <span id="vfcBackWord" class="vfc-back-word-mini">cultural (adj)</span>
+                    <button type="button" id="btnVfcSpeakBack" class="vfc-speak-mini" title="Nghe lại phát âm">🔊 Nghe lại</button>
+                  </div>
+                  <div class="vfc-back-center">
+                    <div class="vfc-meaning-label">Nghĩa tiếng Việt</div>
+                    <div id="vfcMeaning" class="vfc-meaning">liên quan tới văn hoá</div>
+                    <div class="vfc-example-box">
+                      <div class="vfc-example-en" id="vfcExampleEn"></div>
+                      <div class="vfc-example-vi" id="vfcExampleVi"></div>
+                    </div>
+                  </div>
+                  <div class="vfc-flip-hint">👆 Chạm để lật lại mặt trước</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vfc-controls">
+            <button type="button" id="btnVfcPrev" class="btn btn-ghost btn-sm">← Thẻ trước</button>
+            <div class="vfc-mark-group">
+              <button type="button" id="btnVfcNeedReview" class="btn btn-ghost btn-sm vfc-btn-review">↺ Ôn lại sau</button>
+              <button type="button" id="btnVfcMastered" class="btn btn-primary btn-sm vfc-btn-ok">✓ Đã thuộc từ này</button>
+            </div>
+            <button type="button" id="btnVfcNext" class="btn btn-primary btn-sm">Thẻ tiếp →</button>
+          </div>
+
+          <div class="vocab-next-callout">
+            <span>Lật thẻ xong rồi? Chuyển sang ghép cặp nhanh 6 từ mỗi lượt để nhớ sâu ngay!</span>
+            <button type="button" id="btnGoToMatching" class="btn btn-primary btn-sm">🧩 Sang Ghép cặp nhanh →</button>
+          </div>
+        </div>
+
+        <!-- 1B: FAST MATCHING (5 ROUNDS × 6 WORDS) -->
+        <div id="vocabMatchingPane" class="vocab-pane hidden">
+          <div class="vmatch-head">
+            <div>
+              <h3 class="vmatch-title">🧩 Ghép cặp nhanh (6 từ mỗi lượt)</h3>
+              <p class="vmatch-desc">Chọn 1 từ tiếng Anh ở cột trái rồi chọn nghĩa tiếng Việt tương ứng ở cột phải (có thể bấm 🔊 để nghe phát âm).</p>
+            </div>
+            <div class="vmatch-stats">
+              <span id="vmatchScorePill" class="vmatch-pill">Đã ghép: 0 / 6</span>
+              <button type="button" id="btnVmatchResetRound" class="btn btn-ghost btn-sm">↺ Chơi lại lượt này</button>
+            </div>
+          </div>
+
+          <div id="vmatchRoundTabs" class="vmatch-round-tabs" role="tablist" aria-label="Chọn lượt ghép cặp"></div>
+          <div id="vmatchRoundDesc" class="vmatch-round-desc"></div>
+
+          <div class="vmatch-board">
+            <div class="vmatch-col">
+              <div class="vmatch-col-head">🇬🇧 Từ tiếng Anh</div>
+              <div id="vmatchLeftCol" class="vmatch-col-list"></div>
+            </div>
+            <div class="vmatch-col">
+              <div class="vmatch-col-head">🇻🇳 Nghĩa tiếng Việt</div>
+              <div id="vmatchRightCol" class="vmatch-col-list"></div>
+            </div>
+          </div>
+
+          <div id="vmatchClearBanner" class="vmatch-clear-banner hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- 1C: FULL 30-WORD REFERENCE TABLE -->
+        <div id="vocabWordlistPane" class="vocab-pane hidden">
+          <div class="vlist-head">
+            <h3 class="vmatch-title">📋 Bảng 30 từ vựng Unit 6 — Preserving Our Heritage</h3>
+            <p class="vmatch-desc">Bấm nút 🔊 ở bất kỳ từ nào để nghe phát âm chuẩn tiếng Anh.</p>
+          </div>
+          <div class="vlist-table-wrap">
+            <table class="vlist-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Từ vựng</th>
+                  <th>Loại từ</th>
+                  <th>Phiên âm</th>
+                  <th>Nghĩa tiếng Việt</th>
+                  <th>Nghe</th>
+                </tr>
+              </thead>
+              <tbody id="vocabFullTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 2 PANEL: CLOZE TEST + CONFUSING WORD PAIRS -->
+      <div id="vocabStage2Panel" class="vocab-stage-panel hidden">
+        <div class="vocab-subtabs" role="tablist" aria-label="Hoạt động Giai đoạn 2">
+          <button type="button" class="vocab-subtab active" data-vsub2="cloze" role="tab" aria-selected="true">📝 Cloze Test (Chuyến Field Trip)</button>
+          <button type="button" class="vocab-subtab" data-vsub2="confusing" role="tab" aria-selected="false">⚖️ Phân biệt từ dễ nhầm (8 câu)</button>
+        </div>
+
+        <!-- 2A: CLOZE TEST -->
+        <div id="vocabClozePane" class="vocab-pane">
+          <div class="vcloze-head">
+            <div>
+              <h3 id="vclozeTitle" class="vmatch-title">📝 Chuyến đi thực địa khám phá Di sản</h3>
+              <p id="vclozeInstruction" class="vmatch-desc">
+                Kéo thả hoặc chạm vào từ trong kho từ bên dưới rồi chọn chỗ trống phù hợp. Chạm vào từ đã điền để rút về kho từ.
+              </p>
+            </div>
+            <span id="vclozeScorePill" class="vmatch-pill">Đã điền: 0 / 10</span>
+          </div>
+
+          <div class="vcloze-bank-box">
+            <div class="vcloze-bank-label">🎒 Kho từ (kéo thả hoặc chạm để chọn từ):</div>
+            <div id="vclozeWordBank" class="vcloze-word-bank"></div>
+          </div>
+
+          <div id="vclozePassage" class="vcloze-passage"></div>
+
+          <div class="vcloze-actions">
+            <button type="button" id="btnVclozeCheck" class="btn btn-primary">✓ Kiểm tra bài điền</button>
+            <button type="button" id="btnVclozeReset" class="btn btn-ghost btn-sm">↺ Làm lại</button>
+            <button type="button" id="btnGoToConfusing" class="btn btn-ghost btn-sm">⚖️ Sang Phân biệt từ dễ nhầm →</button>
+          </div>
+
+          <div id="vclozeResultBanner" class="vcloze-result hidden" aria-live="polite"></div>
+          <div id="vclozeExplainList" class="vcloze-explain-list hidden"></div>
+        </div>
+
+        <!-- 2B: CONFUSING WORD PAIRS QUIZ -->
+        <div id="vocabConfusingPane" class="vocab-pane hidden">
+          <div class="vcloze-head">
+            <div>
+              <h3 class="vmatch-title">⚖️ Phân biệt các cặp từ dễ nhầm trong Unit 6</h3>
+              <p class="vmatch-desc">
+                Chọn đáp án đúng nhất cho từng câu (historical / historic, landscape / scenery, preserve / restore, original / ancient, promote / appreciate).
+              </p>
+            </div>
+            <div class="vmatch-stats">
+              <span id="vconfScorePill" class="vmatch-pill">Đúng: 0 / 8</span>
+              <button type="button" id="btnVconfReset" class="btn btn-ghost btn-sm">↺ Làm lại</button>
+            </div>
+          </div>
+
+          <div id="vconfQuizList" class="vconf-quiz-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- PLACEHOLDER VIEW FOR SKILLS NOT YET POPULATED -->
     <section id="unitPlaceholderView" class="unit-placeholder-card hidden js-only" aria-label="Nội dung mục kỹ năng đang cập nhật">
       <div id="placeholderUnitIcon" class="placeholder-icon" aria-hidden="true">📘</div>
@@ -484,8 +705,6 @@
       </p>
       <div class="placeholder-actions">
         <button type="button" id="btnPlaceholderBackHub" class="btn btn-primary">← Màn hình chính</button>
-        <button type="button" id="btnPlaceholderGoUnit5" class="btn btn-ghost">🎧 Listening Unit 5 (Chép chính tả)</button>
-        <button type="button" id="btnPlaceholderGoUnit2" class="btn btn-ghost">📝 Ngữ pháp Unit 2 (20 câu)</button>
       </div>
     </section>
 
@@ -907,9 +1126,10 @@
     <button type="button" class="mnav-btn" data-mnav="finish"><span>🏁</span><small>Nộp bài</small></button>
   </nav>
 
-  <script src="/units.js?v=xmas18"></script>
-  <script src="/listening-data.js?v=xmas18"></script>
-  <script src="/data.js?v=xmas18"></script>
-  <script src="/app.js?v=xmas18"></script>
+  <script src="/units.js?v=xmas19"></script>
+  <script src="/listening-data.js?v=xmas19"></script>
+  <script src="/vocab-data.js?v=xmas19"></script>
+  <script src="/data.js?v=xmas19"></script>
+  <script src="/app.js?v=xmas19"></script>
 </body>
 </html>

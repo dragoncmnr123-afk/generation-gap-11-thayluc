@@ -1,13 +1,14 @@
 /* Service Worker for English 11 — Offline-Ready Standalone App (iOS & Android) */
-const CACHE_NAME = "english11-app-v18";
+const CACHE_NAME = "english11-app-v19";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css?v=xmas18",
-  "/units.js?v=xmas18",
-  "/listening-data.js?v=xmas18",
-  "/data.js?v=xmas18",
-  "/app.js?v=xmas18",
+  "/styles.css?v=xmas19",
+  "/units.js?v=xmas19",
+  "/listening-data.js?v=xmas19",
+  "/vocab-data.js?v=xmas19",
+  "/data.js?v=xmas19",
+  "/app.js?v=xmas19",
   "/manifest.json",
   "/santa-hat.svg",
   "/icons/xmas-fox.png?v=xmas18",

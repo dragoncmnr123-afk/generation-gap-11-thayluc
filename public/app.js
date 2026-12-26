@@ -142,6 +142,7 @@
       activeFilter: "gerund",
       answers,
       dictation: {},
+      vocab: {},
       completed: false,
       feedback: {
         handsomeId: null,
@@ -182,6 +183,97 @@
   function getUnitListeningData(unitId) {
     if (!window.LISTENING_DATA || !unitId) return null;
     return window.LISTENING_DATA[unitId] || null;
+  }
+
+  function getUnitVocabData(unitId) {
+    if (!window.VOCAB_DATA || !unitId) return null;
+    return window.VOCAB_DATA[unitId] || null;
+  }
+
+  function getVocabUnitProgress(unitId) {
+    if (!state.vocab || typeof state.vocab !== "object") state.vocab = {};
+    const cur = state.vocab[unitId];
+    if (!cur || typeof cur !== "object") {
+      state.vocab[unitId] = {
+        masteredIds: [],
+        completedRounds: [],
+        clozeAnswers: {},
+        clozeChecked: false,
+        confusingAnswers: {}
+      };
+    } else {
+      if (!Array.isArray(cur.masteredIds)) cur.masteredIds = [];
+      if (!Array.isArray(cur.completedRounds)) cur.completedRounds = [];
+      if (!cur.clozeAnswers || typeof cur.clozeAnswers !== "object") cur.clozeAnswers = {};
+      if (!cur.confusingAnswers || typeof cur.confusingAnswers !== "object") cur.confusingAnswers = {};
+    }
+    return state.vocab[unitId];
+  }
+
+  function computeVocabStats(unitId) {
+    const vData = getUnitVocabData(unitId);
+    if (!vData) {
+      return {
+        masteredCount: 0,
+        totalWords: 0,
+        roundsDone: 0,
+        totalRounds: 0,
+        clozeCorrect: 0,
+        clozeTotal: 0,
+        confusingCorrect: 0,
+        confusingTotal: 0,
+        pct: 0,
+        score: 0
+      };
+    }
+    const prog = getVocabUnitProgress(unitId);
+    const totalWords = Array.isArray(vData.words) ? vData.words.length : 0;
+    const validWordIds = new Set((vData.words || []).map((w) => w.id));
+    const masteredCount = prog.masteredIds.filter((id) => validWordIds.has(id)).length;
+
+    const totalRounds = Array.isArray(vData.matchingRounds) ? vData.matchingRounds.length : 0;
+    const roundsDone = prog.completedRounds.filter((r) => r >= 1 && r <= totalRounds).length;
+
+    const blanks = [];
+    ((vData.clozeTest && vData.clozeTest.paragraphs) || []).forEach((p) => {
+      p.forEach((seg) => {
+        if (seg.type === "blank") blanks.push(seg);
+      });
+    });
+    const clozeTotal = blanks.length;
+    let clozeCorrect = 0;
+    if (prog.clozeChecked) {
+      blanks.forEach((b) => {
+        if ((prog.clozeAnswers[b.id] || "").toLowerCase() === b.answer.toLowerCase()) {
+          clozeCorrect++;
+        }
+      });
+    }
+
+    const cQuiz = Array.isArray(vData.confusingQuiz) ? vData.confusingQuiz : [];
+    const confusingTotal = cQuiz.length;
+    let confusingCorrect = 0;
+    cQuiz.forEach((q) => {
+      if (prog.confusingAnswers[q.id] === q.answer) confusingCorrect++;
+    });
+
+    const totalPoints = totalWords + totalRounds * 2 + clozeTotal + confusingTotal;
+    const earnedPoints = masteredCount + roundsDone * 2 + clozeCorrect + confusingCorrect;
+    const pct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+    const score = totalPoints > 0 ? Number(((earnedPoints / totalPoints) * 10).toFixed(1)) : 0;
+
+    return {
+      masteredCount,
+      totalWords,
+      roundsDone,
+      totalRounds,
+      clozeCorrect,
+      clozeTotal,
+      confusingCorrect,
+      confusingTotal,
+      pct,
+      score
+    };
   }
 
   function getAllListeningSentences(unitId) {
@@ -242,6 +334,9 @@
       }
       if (parsed.dictation && typeof parsed.dictation === "object") {
         fresh.dictation = sanitizeLocalDictationMap(parsed.dictation);
+      }
+      if (parsed.vocab && typeof parsed.vocab === "object") {
+        fresh.vocab = parsed.vocab;
       }
       ensureAnswerSlots(fresh.answers);
       return fresh;
@@ -652,6 +747,7 @@
     skillBadgeReading: document.getElementById("skillBadgeReading"),
     skillBadgeGrammar: document.getElementById("skillBadgeGrammar"),
     listeningWorkspace: document.getElementById("listeningWorkspace"),
+    vocabWorkspace: document.getElementById("vocabWorkspace"),
     dictationSegmentAudio: document.getElementById("dictationSegmentAudio"),
     dictUnitBadge: document.getElementById("dictUnitBadge"),
     dictTitle: document.getElementById("dictTitle"),
@@ -1303,11 +1399,15 @@
     }
 
     const inListeningMode = activeUnitSkill === "listening" && Boolean(getUnitListeningData(activeUnitId));
+    const inVocabMode = activeUnitSkill === "vocab" && Boolean(getUnitVocabData(activeUnitId));
     const s = computeStats();
     const ds = inListeningMode ? computeDictationStats(activeUnitId) : null;
+    const vs = inVocabMode ? computeVocabStats(activeUnitId) : null;
     const pct = inListeningMode
       ? (ds.totalCount > 0 ? Math.round((ds.completedCount / ds.totalCount) * 100) : 0)
-      : (s.total > 0 ? Math.round((s.checkedCount / s.total) * 100) : 0);
+      : inVocabMode
+        ? vs.pct
+        : (s.total > 0 ? Math.round((s.checkedCount / s.total) * 100) : 0);
 
     el.studentProfileCard.classList.remove("hidden");
     if (el.profileSttBadge) el.profileSttBadge.textContent = String(activeStudent.stt || "").padStart(2, "0");
@@ -1318,7 +1418,9 @@
     if (el.profileProgressText) {
       el.profileProgressText.textContent = inListeningMode
         ? `🎧 Tiến trình Listening: ${ds.completedCount} / ${ds.totalCount} câu chép đúng trọn vẹn`
-        : `📈 Tiến trình cá nhân: ${s.checkedCount} / ${s.total} câu đã kiểm tra (${s.correctCount} đúng)`;
+        : inVocabMode
+          ? `📚 Tiến trình Từ vựng: ${vs.masteredCount}/${vs.totalWords} thẻ • ${vs.roundsDone}/${vs.totalRounds} lượt ghép • Cloze ${vs.clozeCorrect}/${vs.clozeTotal}`
+          : `📈 Tiến trình cá nhân: ${s.checkedCount} / ${s.total} câu đã kiểm tra (${s.correctCount} đúng)`;
     }
     if (el.profileProgressPct) el.profileProgressPct.textContent = `${pct}%`;
     if (el.profileProgressBar) el.profileProgressBar.style.width = `${pct}%`;
@@ -1326,7 +1428,9 @@
     if (el.profileScoreNow) {
       el.profileScoreNow.textContent = inListeningMode
         ? `${ds.score.toFixed(1)} / 10`
-        : `${s.score.toFixed(1)} / 10`;
+        : inVocabMode
+          ? `${vs.score.toFixed(1)} / 10`
+          : `${s.score.toFixed(1)} / 10`;
     }
 
     if (el.profileHistoryWrap && el.profileHistoryList) {
@@ -2324,6 +2428,7 @@
         }
       });
       nextState.dictation = mergedDict;
+      nextState.vocab = localForStudent.vocab && typeof localForStudent.vocab === "object" ? localForStudent.vocab : {};
 
       ensureAnswerSlots(nextState.answers);
       state = nextState;
@@ -2339,6 +2444,9 @@
       setFilter(state.activeFilter || "gerund");
       if (activeUnitId && activeUnitSkill === "listening" && getUnitListeningData(activeUnitId)) {
         renderListeningWorkspace(activeUnitId);
+      }
+      if (activeUnitId && activeUnitSkill === "vocab" && getUnitVocabData(activeUnitId) && typeof renderVocabWorkspace === "function") {
+        renderVocabWorkspace(activeUnitId);
       }
 
       if (state.completed) {
@@ -2585,8 +2693,6 @@
     if (el.btnBackToHub) el.btnBackToHub.addEventListener("click", openHubView);
     if (el.btnBackToHubInline) el.btnBackToHubInline.addEventListener("click", openHubView);
     if (el.btnPlaceholderBackHub) el.btnPlaceholderBackHub.addEventListener("click", openHubView);
-    if (el.btnPlaceholderGoUnit2) el.btnPlaceholderGoUnit2.addEventListener("click", () => openUnitView("unit-2", "grammar"));
-    if (el.btnPlaceholderGoUnit5) el.btnPlaceholderGoUnit5.addEventListener("click", () => openUnitView("unit-5", "listening"));
     if (el.topbarLogoLink) {
       el.topbarLogoLink.addEventListener("click", (e) => {
         e.preventDefault();
@@ -3247,6 +3353,867 @@
       return list.find((u) => u.id === unitId) || null;
     }
 
+    // =========================================================================
+    // VOCABULARY 2-STAGE LAB ENGINE (FLASHCARDS + MATCHING + CLOZE + PAIRS)
+    // =========================================================================
+    let vocabActiveUnitId = null;
+    let vocabStage = 1; // 1 or 2
+    let vocabSub1 = "flashcards"; // 'flashcards' | 'matching' | 'wordlist'
+    let vocabSub2 = "cloze"; // 'cloze' | 'confusing'
+    let vfcFilter = "all"; // 'all' | 'unmastered' | 'mastered'
+    let vfcDeck = [];
+    let vfcIndex = 0;
+    let vmatchRoundId = 1;
+    let vmatchLeftOrder = [];
+    let vmatchRightOrder = [];
+    let vmatchSelectedLeft = null;
+    let vmatchSelectedRight = null;
+    let vmatchMatchedIds = new Set();
+    let vclozeActiveBlank = null;
+    let vocabEventsBound = false;
+
+    function stopVocabSpeech() {
+      try {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      } catch (_) {}
+    }
+
+    function speakVocabWord(text, rate) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt này chưa hỗ trợ đọc phát âm tự động.", "fun");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "en-US";
+        utter.rate = typeof rate === "number" ? rate : 0.95;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const enVoice =
+          voices.find((v) => /^en[-_]US/i.test(v.lang) && /Google|Samantha|Jenny|Natural|Aria/i.test(v.name)) ||
+          voices.find((v) => /^en[-_](US|GB)/i.test(v.lang)) ||
+          voices.find((v) => /^en/i.test(v.lang));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        showToast("Không phát được âm thanh trên thiết bị này.", "fun");
+      }
+    }
+
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function updateVocabSummaryHeader() {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData) return;
+      const vs = computeVocabStats(vocabActiveUnitId);
+      const pctEl = document.getElementById("vocabOverallPct");
+      const detailEl = document.getElementById("vocabOverallDetail");
+      const s1El = document.getElementById("vStage1Status");
+      const s2El = document.getElementById("vStage2Status");
+      if (pctEl) pctEl.textContent = `${vs.pct}%`;
+      if (detailEl) detailEl.textContent = `${vs.masteredCount}/${vs.totalWords} thẻ • ${vs.roundsDone}/${vs.totalRounds} lượt ghép`;
+      if (s1El) s1El.textContent = `Đã thuộc ${vs.masteredCount}/${vs.totalWords} thẻ • Hoàn thành ${vs.roundsDone}/${vs.totalRounds} lượt ghép`;
+      if (s2El) s2El.textContent = `Cloze ${vs.clozeCorrect}/${vs.clozeTotal} đúng • Cặp từ dễ nhầm ${vs.confusingCorrect}/${vs.confusingTotal} đúng`;
+      updatePersonalProfileCard();
+    }
+
+    function rebuildVocabFlashcardDeck(keepCurrentId) {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData) return;
+      const prog = getVocabUnitProgress(vocabActiveUnitId);
+      const masteredSet = new Set(prog.masteredIds);
+      const allWords = vData.words || [];
+
+      let filtered = allWords;
+      if (vfcFilter === "unmastered") {
+        filtered = allWords.filter((w) => !masteredSet.has(w.id));
+      } else if (vfcFilter === "mastered") {
+        filtered = allWords.filter((w) => masteredSet.has(w.id));
+      }
+
+      const prevId = keepCurrentId && vfcDeck[vfcIndex] ? vfcDeck[vfcIndex].id : null;
+      vfcDeck = filtered.slice();
+      if (prevId) {
+        const foundIdx = vfcDeck.findIndex((w) => w.id === prevId);
+        vfcIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else if (vfcIndex >= vfcDeck.length) {
+        vfcIndex = Math.max(0, vfcDeck.length - 1);
+      }
+
+      document.querySelectorAll("[data-vfc-filter]").forEach((btn) => {
+        const f = btn.dataset.vfcFilter;
+        btn.classList.toggle("active", f === vfcFilter);
+        if (f === "all") btn.textContent = `Tất cả (${allWords.length})`;
+        if (f === "unmastered") btn.textContent = `Chưa thuộc (${allWords.length - masteredSet.size})`;
+        if (f === "mastered") btn.textContent = `Đã thuộc (${masteredSet.size})`;
+      });
+    }
+
+    function renderVocabFlashcard() {
+      const cardEl = document.getElementById("vfcCard");
+      const counterEl = document.getElementById("vfcCounter");
+      if (!cardEl) return;
+
+      cardEl.classList.remove("is-flipped");
+
+      if (!vfcDeck.length) {
+        if (counterEl) counterEl.textContent = "0 / 0 thẻ";
+        const wordEl = document.getElementById("vfcWord");
+        const ipaEl = document.getElementById("vfcIpa");
+        const numEl = document.getElementById("vfcFrontNum");
+        const posEl = document.getElementById("vfcFrontPos");
+        const tagEl = document.getElementById("vfcMasteredTag");
+        if (numEl) numEl.textContent = "🎉";
+        if (posEl) posEl.textContent = vfcFilter === "unmastered" ? "Hoàn tất" : "Trống";
+        if (tagEl) tagEl.classList.add("hidden");
+        if (wordEl) {
+          wordEl.textContent =
+            vfcFilter === "unmastered"
+              ? "Em đã thuộc hết 30/30 từ!"
+              : "Chưa có từ nào trong mục này";
+        }
+        if (ipaEl) {
+          ipaEl.textContent =
+            vfcFilter === "unmastered"
+              ? "Chuyển sang Ghép cặp nhanh hoặc Giai đoạn 2 nhé!"
+              : "Bấm 'Tất cả' để xem lại bộ 30 thẻ.";
+        }
+        return;
+      }
+
+      const item = vfcDeck[vfcIndex];
+      const prog = getVocabUnitProgress(vocabActiveUnitId);
+      const isMastered = prog.masteredIds.includes(item.id);
+
+      if (counterEl) counterEl.textContent = `Thẻ ${vfcIndex + 1} / ${vfcDeck.length}`;
+      const numEl = document.getElementById("vfcFrontNum");
+      const posEl = document.getElementById("vfcFrontPos");
+      const tagEl = document.getElementById("vfcMasteredTag");
+      const wordEl = document.getElementById("vfcWord");
+      const ipaEl = document.getElementById("vfcIpa");
+      const backWordEl = document.getElementById("vfcBackWord");
+      const meaningEl = document.getElementById("vfcMeaning");
+      const exEnEl = document.getElementById("vfcExampleEn");
+      const exViEl = document.getElementById("vfcExampleVi");
+
+      if (numEl) numEl.textContent = `#${String(item.num).padStart(2, "0")}`;
+      if (posEl) posEl.textContent = item.pos;
+      if (tagEl) tagEl.classList.toggle("hidden", !isMastered);
+      if (wordEl) wordEl.textContent = item.word;
+      if (ipaEl) ipaEl.textContent = item.ipa;
+      if (backWordEl) backWordEl.textContent = `${item.word} (${item.pos}) ${item.ipa}`;
+      if (meaningEl) meaningEl.textContent = item.vi;
+      if (exEnEl) exEnEl.textContent = `💡 ${item.exampleEn}`;
+      if (exViEl) exViEl.textContent = `→ ${item.exampleVi}`;
+    }
+
+    function renderVocabWordTable() {
+      const tbody = document.getElementById("vocabFullTableBody");
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!tbody || !vData) return;
+
+      tbody.innerHTML = (vData.words || [])
+        .map(
+          (w) => `
+          <tr>
+            <td><strong>${w.num}</strong></td>
+            <td class="vlist-word">${escapeHtml(w.word)}</td>
+            <td><span class="vfc-pos-pill">${escapeHtml(w.pos)}</span></td>
+            <td class="vlist-ipa">${escapeHtml(w.ipa)}</td>
+            <td>${escapeHtml(w.vi)}</td>
+            <td><button type="button" class="vmatch-mini-audio" data-speak-word="${escapeHtml(w.word)}" title="Nghe phát âm ${escapeHtml(w.word)}">🔊</button></td>
+          </tr>`
+        )
+        .join("");
+
+      tbody.querySelectorAll("[data-speak-word]").forEach((btn) => {
+        btn.addEventListener("click", () => speakVocabWord(btn.dataset.speakWord, 0.95));
+      });
+    }
+
+    function initVocabMatchingRound(roundId) {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData) return;
+      vmatchRoundId = roundId;
+      const roundWords = (vData.words || []).filter((w) => w.round === roundId);
+      vmatchLeftOrder = shuffleCopy(roundWords);
+      vmatchRightOrder = shuffleCopy(roundWords);
+      vmatchSelectedLeft = null;
+      vmatchSelectedRight = null;
+      vmatchMatchedIds = new Set();
+      renderVocabMatchingBoard();
+    }
+
+    function renderVocabMatchingBoard() {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData) return;
+      const prog = getVocabUnitProgress(vocabActiveUnitId);
+
+      const tabsEl = document.getElementById("vmatchRoundTabs");
+      const descEl = document.getElementById("vmatchRoundDesc");
+      const leftEl = document.getElementById("vmatchLeftCol");
+      const rightEl = document.getElementById("vmatchRightCol");
+      const scoreEl = document.getElementById("vmatchScorePill");
+      const clearEl = document.getElementById("vmatchClearBanner");
+      if (!tabsEl || !leftEl || !rightEl) return;
+
+      tabsEl.innerHTML = (vData.matchingRounds || [])
+        .map((r) => {
+          const isDone = prog.completedRounds.includes(r.id);
+          const isAct = r.id === vmatchRoundId;
+          return `<button type="button" class="vmatch-round-btn ${isAct ? "active" : ""} ${isDone ? "is-done" : ""}" data-vmround="${r.id}">${isDone ? "✅ " : ""}${escapeHtml(r.title)}</button>`;
+        })
+        .join("");
+
+      tabsEl.querySelectorAll("[data-vmround]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          initVocabMatchingRound(parseInt(btn.dataset.vmround, 10));
+        });
+      });
+
+      const curRound = (vData.matchingRounds || []).find((r) => r.id === vmatchRoundId);
+      if (descEl) {
+        descEl.textContent = curRound ? `Chủ điểm lượt này: ${curRound.desc}` : "";
+      }
+      if (scoreEl) {
+        scoreEl.textContent = `Đã ghép: ${vmatchMatchedIds.size} / ${vmatchLeftOrder.length}`;
+      }
+
+      leftEl.innerHTML = vmatchLeftOrder
+        .map((w) => {
+          const matched = vmatchMatchedIds.has(w.id);
+          const selected = vmatchSelectedLeft === w.id;
+          return `
+            <button type="button" class="vmatch-item ${matched ? "is-matched" : ""} ${selected ? "is-selected" : ""}" data-vm-left="${w.id}" ${matched ? "disabled" : ""}>
+              <span class="vmatch-word-meta">
+                <span>${matched ? "✓ " : ""}${escapeHtml(w.word)} <small style="opacity:.7;">(${escapeHtml(w.pos)})</small></span>
+                <span class="vmatch-word-sub">${escapeHtml(w.ipa)}</span>
+              </span>
+              <span class="vmatch-mini-audio" data-vm-audio="${escapeHtml(w.word)}" role="button" tabindex="0" title="Nghe phát âm">🔊</span>
+            </button>`;
+        })
+        .join("");
+
+      rightEl.innerHTML = vmatchRightOrder
+        .map((w) => {
+          const matched = vmatchMatchedIds.has(w.id);
+          const selected = vmatchSelectedRight === w.id;
+          return `
+            <button type="button" class="vmatch-item ${matched ? "is-matched" : ""} ${selected ? "is-selected" : ""}" data-vm-right="${w.id}" ${matched ? "disabled" : ""}>
+              <span>${matched ? "✓ " : ""}${escapeHtml(w.vi)}</span>
+            </button>`;
+        })
+        .join("");
+
+      leftEl.querySelectorAll("[data-vm-audio]").forEach((audioBtn) => {
+        audioBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakVocabWord(audioBtn.dataset.vmAudio, 0.95);
+        });
+      });
+
+      leftEl.querySelectorAll("[data-vm-left]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.vmLeft;
+          if (vmatchMatchedIds.has(id)) return;
+          vmatchSelectedLeft = vmatchSelectedLeft === id ? null : id;
+          evaluateVocabMatchPair();
+        });
+      });
+
+      rightEl.querySelectorAll("[data-vm-right]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.vmRight;
+          if (vmatchMatchedIds.has(id)) return;
+          vmatchSelectedRight = vmatchSelectedRight === id ? null : id;
+          evaluateVocabMatchPair();
+        });
+      });
+
+      const roundCleared = vmatchLeftOrder.length > 0 && vmatchMatchedIds.size === vmatchLeftOrder.length;
+      if (clearEl) {
+        if (roundCleared) {
+          const totalRounds = (vData.matchingRounds || []).length;
+          const hasNext = vmatchRoundId < totalRounds;
+          clearEl.classList.remove("hidden");
+          clearEl.innerHTML = `
+            <span>🎉 Xuất sắc! Em đã ghép đúng trọn vẹn ${vmatchLeftOrder.length}/${vmatchLeftOrder.length} cặp của Lượt ${vmatchRoundId}!</span>
+            <button type="button" id="btnVmatchNextAction" class="btn btn-primary btn-sm">
+              ${hasNext ? `Sang Lượt ${vmatchRoundId + 1} →` : "🚀 Hoàn tất Giai đoạn 1 — Sang Giai đoạn 2 →"}
+            </button>`;
+          const nextBtn = document.getElementById("btnVmatchNextAction");
+          if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+              if (hasNext) {
+                initVocabMatchingRound(vmatchRoundId + 1);
+              } else {
+                setVocabStage(2);
+              }
+            });
+          }
+        } else {
+          clearEl.classList.add("hidden");
+          clearEl.innerHTML = "";
+        }
+      }
+    }
+
+    function evaluateVocabMatchPair() {
+      if (!vmatchSelectedLeft || !vmatchSelectedRight) {
+        renderVocabMatchingBoard();
+        return;
+      }
+
+      if (vmatchSelectedLeft === vmatchSelectedRight) {
+        const matchedId = vmatchSelectedLeft;
+        vmatchMatchedIds.add(matchedId);
+        vmatchSelectedLeft = null;
+        vmatchSelectedRight = null;
+
+        const vData = getUnitVocabData(vocabActiveUnitId);
+        const wordObj = vData && (vData.words || []).find((w) => w.id === matchedId);
+        if (wordObj) speakVocabWord(wordObj.word, 1.0);
+
+        if (vmatchMatchedIds.size === vmatchLeftOrder.length) {
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          if (!prog.completedRounds.includes(vmatchRoundId)) {
+            prog.completedRounds.push(vmatchRoundId);
+          }
+          vmatchLeftOrder.forEach((w) => {
+            if (!prog.masteredIds.includes(w.id)) prog.masteredIds.push(w.id);
+          });
+          saveState({ skipCloud: true });
+          updateVocabSummaryHeader();
+          showToast(`🎉 Hoàn thành Lượt ${vmatchRoundId} ghép cặp!`, "ok");
+        }
+        renderVocabMatchingBoard();
+      } else {
+        const leftId = vmatchSelectedLeft;
+        const rightId = vmatchSelectedRight;
+        renderVocabMatchingBoard();
+        const lNode = document.querySelector(`[data-vm-left="${leftId}"]`);
+        const rNode = document.querySelector(`[data-vm-right="${rightId}"]`);
+        if (lNode) lNode.classList.add("is-wrong");
+        if (rNode) rNode.classList.add("is-wrong");
+        setTimeout(() => {
+          vmatchSelectedLeft = null;
+          vmatchSelectedRight = null;
+          renderVocabMatchingBoard();
+        }, 420);
+      }
+    }
+
+    function getAllClozeBlanks(vData) {
+      const blanks = [];
+      ((vData && vData.clozeTest && vData.clozeTest.paragraphs) || []).forEach((p) => {
+        p.forEach((seg) => {
+          if (seg.type === "blank") blanks.push(seg);
+        });
+      });
+      return blanks;
+    }
+
+    function renderVocabCloze() {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData || !vData.clozeTest) return;
+      const prog = getVocabUnitProgress(vocabActiveUnitId);
+      const cloze = vData.clozeTest;
+      const blanks = getAllClozeBlanks(vData);
+
+      const titleEl = document.getElementById("vclozeTitle");
+      const instEl = document.getElementById("vclozeInstruction");
+      const bankEl = document.getElementById("vclozeWordBank");
+      const passEl = document.getElementById("vclozePassage");
+      const pillEl = document.getElementById("vclozeScorePill");
+      const resEl = document.getElementById("vclozeResultBanner");
+      const expEl = document.getElementById("vclozeExplainList");
+
+      if (titleEl) titleEl.textContent = `📝 ${cloze.title}`;
+      if (instEl) instEl.textContent = cloze.instruction;
+
+      const usedWords = new Set(
+        Object.values(prog.clozeAnswers || {})
+          .filter(Boolean)
+          .map((w) => w.toLowerCase())
+      );
+
+      if (!vclozeActiveBlank || prog.clozeAnswers[vclozeActiveBlank]) {
+        const firstEmpty = blanks.find((b) => !prog.clozeAnswers[b.id]);
+        vclozeActiveBlank = firstEmpty ? firstEmpty.id : null;
+      }
+
+      if (bankEl) {
+        bankEl.innerHTML = (cloze.wordBank || [])
+          .map((word) => {
+            const isUsed = usedWords.has(word.toLowerCase());
+            return `<button type="button" class="vcloze-chip ${isUsed ? "is-used" : ""}" draggable="${isUsed ? "false" : "true"}" data-vcloze-word="${escapeHtml(word)}" ${isUsed ? "disabled" : ""}>${escapeHtml(word)}</button>`;
+          })
+          .join("");
+
+        bankEl.querySelectorAll("[data-vcloze-word]").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const word = chip.dataset.vclozeWord;
+            const targetId = vclozeActiveBlank || (blanks.find((b) => !prog.clozeAnswers[b.id]) || {}).id;
+            if (!targetId) {
+              showToast("Em đã điền đủ tất cả chỗ trống rồi — hãy bấm Kiểm tra nhé!", "fun");
+              return;
+            }
+            prog.clozeAnswers[targetId] = word;
+            prog.clozeChecked = false;
+            saveState({ skipCloud: true });
+            renderVocabCloze();
+            updateVocabSummaryHeader();
+          });
+
+          chip.addEventListener("dragstart", (e) => {
+            if (e.dataTransfer) {
+              e.dataTransfer.setData("text/plain", chip.dataset.vclozeWord || "");
+              e.dataTransfer.effectAllowed = "move";
+            }
+          });
+        });
+      }
+
+      let blankCounter = 0;
+      if (passEl) {
+        passEl.innerHTML = (cloze.paragraphs || [])
+          .map((para) => {
+            const inner = para
+              .map((seg) => {
+                if (seg.type === "text") return escapeHtml(seg.value);
+                blankCounter++;
+                const val = prog.clozeAnswers[seg.id] || "";
+                const isAct = vclozeActiveBlank === seg.id;
+                let stateCls = val ? "is-filled" : "";
+                if (prog.clozeChecked) {
+                  stateCls =
+                    val.toLowerCase() === seg.answer.toLowerCase() ? "is-correct" : "is-wrong";
+                }
+                const label = val ? val : `(${blankCounter}) ______`;
+                return `<button type="button" class="vcloze-blank ${stateCls} ${isAct && !prog.clozeChecked ? "is-active" : ""}" data-vcloze-blank="${seg.id}" title="${escapeHtml(seg.hint || "")}">${escapeHtml(label)}</button>`;
+              })
+              .join("");
+            return `<p>${inner}</p>`;
+          })
+          .join("");
+
+        passEl.querySelectorAll("[data-vcloze-blank]").forEach((slot) => {
+          slot.addEventListener("click", () => {
+            const bid = slot.dataset.vclozeBlank;
+            if (prog.clozeAnswers[bid]) {
+              delete prog.clozeAnswers[bid];
+              prog.clozeChecked = false;
+              vclozeActiveBlank = bid;
+              saveState({ skipCloud: true });
+              renderVocabCloze();
+              updateVocabSummaryHeader();
+            } else {
+              vclozeActiveBlank = bid;
+              renderVocabCloze();
+            }
+          });
+
+          slot.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            slot.classList.add("is-dragover");
+          });
+          slot.addEventListener("dragleave", () => {
+            slot.classList.remove("is-dragover");
+          });
+          slot.addEventListener("drop", (e) => {
+            e.preventDefault();
+            slot.classList.remove("is-dragover");
+            const droppedWord = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+            if (!droppedWord) return;
+            const bid = slot.dataset.vclozeBlank;
+            Object.keys(prog.clozeAnswers).forEach((k) => {
+              if ((prog.clozeAnswers[k] || "").toLowerCase() === droppedWord.toLowerCase()) {
+                delete prog.clozeAnswers[k];
+              }
+            });
+            prog.clozeAnswers[bid] = droppedWord;
+            prog.clozeChecked = false;
+            saveState({ skipCloud: true });
+            renderVocabCloze();
+            updateVocabSummaryHeader();
+          });
+        });
+      }
+
+      const filledCount = blanks.filter((b) => Boolean(prog.clozeAnswers[b.id])).length;
+      if (pillEl) {
+        if (prog.clozeChecked) {
+          const correctCount = blanks.filter(
+            (b) => (prog.clozeAnswers[b.id] || "").toLowerCase() === b.answer.toLowerCase()
+          ).length;
+          pillEl.textContent = `Đúng: ${correctCount} / ${blanks.length}`;
+        } else {
+          pillEl.textContent = `Đã điền: ${filledCount} / ${blanks.length}`;
+        }
+      }
+
+      if (resEl && expEl) {
+        if (prog.clozeChecked) {
+          const correctCount = blanks.filter(
+            (b) => (prog.clozeAnswers[b.id] || "").toLowerCase() === b.answer.toLowerCase()
+          ).length;
+          resEl.classList.remove("hidden", "is-ok", "is-warn");
+          if (correctCount === blanks.length) {
+            resEl.classList.add("is-ok");
+            resEl.textContent = `🎉 Tuyệt vời! Em đã điền chính xác cả ${blanks.length}/${blanks.length} chỗ trống trong bài Field Trip!`;
+          } else {
+            resEl.classList.add("is-warn");
+            resEl.textContent = `📊 Em đúng ${correctCount}/${blanks.length} chỗ trống. Chạm vào các ô màu đỏ để rút từ ra và thử lại, hoặc xem giải thích bên dưới nhé!`;
+          }
+          expEl.classList.remove("hidden");
+          expEl.innerHTML = blanks
+            .map((b, i) => {
+              const userVal = prog.clozeAnswers[b.id] || "(trống)";
+              const ok = userVal.toLowerCase() === b.answer.toLowerCase();
+              return `
+                <div class="vcloze-explain-item ${ok ? "is-ok" : "is-wrong"}">
+                  <div><strong>Chỗ trống (${i + 1}):</strong> ${ok ? "✅ " + escapeHtml(b.answer) : `❌ Em chọn "${escapeHtml(userVal)}" → Gợi ý: ${escapeHtml(b.hint)}`}</div>
+                  ${ok ? `<div style="margin-top:3px;color:var(--ink-secondary);">${escapeHtml(b.explanation)}</div>` : ""}
+                </div>`;
+            })
+            .join("");
+        } else {
+          resEl.classList.add("hidden");
+          expEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderVocabConfusingQuiz() {
+      const vData = getUnitVocabData(vocabActiveUnitId);
+      if (!vData) return;
+      const prog = getVocabUnitProgress(vocabActiveUnitId);
+      const listEl = document.getElementById("vconfQuizList");
+      const scoreEl = document.getElementById("vconfScorePill");
+      if (!listEl) return;
+
+      const items = vData.confusingQuiz || [];
+      let correctCount = 0;
+      items.forEach((q) => {
+        if (prog.confusingAnswers[q.id] === q.answer) correctCount++;
+      });
+      if (scoreEl) scoreEl.textContent = `Đúng: ${correctCount} / ${items.length}`;
+
+      listEl.innerHTML = items
+        .map((q, idx) => {
+          const picked = prog.confusingAnswers[q.id] || "";
+          const isAnswered = Boolean(picked);
+          const isRight = picked === q.answer;
+          const optsHtml = (q.options || [])
+            .map((opt) => {
+              let cls = "";
+              if (isAnswered) {
+                if (opt === q.answer) cls = "is-correct";
+                else if (opt === picked) cls = "is-wrong";
+              }
+              return `<button type="button" class="vconf-opt-btn ${cls}" data-vconf-q="${q.id}" data-vconf-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+            })
+            .join("");
+
+          const explainHtml = isAnswered
+            ? `<div class="vconf-explain ${isRight ? "" : "is-wrong"}">
+                <strong>${isRight ? "✅ Chính xác!" : `❌ Chưa đúng — Đáp án đúng là "${escapeHtml(q.answer)}".`}</strong>
+                ${escapeHtml(q.explanation)}
+              </div>`
+            : "";
+
+          return `
+            <article class="vconf-card">
+              <div class="vconf-card-head">
+                <span class="vconf-num">Câu ${idx + 1} / ${items.length}</span>
+                <span class="vconf-pair-tag">⚖️ ${escapeHtml(q.pairLabel)}</span>
+              </div>
+              <div class="vconf-sentence">${escapeHtml(q.sentence)}</div>
+              <div class="vconf-options">${optsHtml}</div>
+              ${explainHtml}
+            </article>`;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-vconf-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.vconfQ;
+          const opt = btn.dataset.vconfOpt;
+          prog.confusingAnswers[qid] = opt;
+          saveState({ skipCloud: true });
+          renderVocabConfusingQuiz();
+          updateVocabSummaryHeader();
+        });
+      });
+    }
+
+    function setVocabStage(stageNum) {
+      vocabStage = stageNum === 2 ? 2 : 1;
+      const p1 = document.getElementById("vocabStage1Panel");
+      const p2 = document.getElementById("vocabStage2Panel");
+      const b1 = document.getElementById("btnVocabStage1");
+      const b2 = document.getElementById("btnVocabStage2");
+
+      if (p1) p1.classList.toggle("hidden", vocabStage !== 1);
+      if (p2) p2.classList.toggle("hidden", vocabStage !== 2);
+      if (b1) {
+        b1.classList.toggle("active", vocabStage === 1);
+        b1.setAttribute("aria-selected", String(vocabStage === 1));
+      }
+      if (b2) {
+        b2.classList.toggle("active", vocabStage === 2);
+        b2.setAttribute("aria-selected", String(vocabStage === 2));
+      }
+
+      if (vocabStage === 1) {
+        setVocabSub1(vocabSub1);
+      } else {
+        setVocabSub2(vocabSub2);
+      }
+    }
+
+    function setVocabSub1(subKey) {
+      vocabSub1 = subKey || "flashcards";
+      document.querySelectorAll("[data-vsub1]").forEach((btn) => {
+        const act = btn.dataset.vsub1 === vocabSub1;
+        btn.classList.toggle("active", act);
+        btn.setAttribute("aria-selected", String(act));
+      });
+      const pFc = document.getElementById("vocabFlashcardsPane");
+      const pMt = document.getElementById("vocabMatchingPane");
+      const pWl = document.getElementById("vocabWordlistPane");
+      if (pFc) pFc.classList.toggle("hidden", vocabSub1 !== "flashcards");
+      if (pMt) pMt.classList.toggle("hidden", vocabSub1 !== "matching");
+      if (pWl) pWl.classList.toggle("hidden", vocabSub1 !== "wordlist");
+
+      if (vocabSub1 === "flashcards") {
+        rebuildVocabFlashcardDeck(true);
+        renderVocabFlashcard();
+      } else if (vocabSub1 === "matching") {
+        if (!vmatchLeftOrder.length) initVocabMatchingRound(vmatchRoundId);
+        else renderVocabMatchingBoard();
+      } else if (vocabSub1 === "wordlist") {
+        renderVocabWordTable();
+      }
+    }
+
+    function setVocabSub2(subKey) {
+      vocabSub2 = subKey || "cloze";
+      document.querySelectorAll("[data-vsub2]").forEach((btn) => {
+        const act = btn.dataset.vsub2 === vocabSub2;
+        btn.classList.toggle("active", act);
+        btn.setAttribute("aria-selected", String(act));
+      });
+      const pCl = document.getElementById("vocabClozePane");
+      const pCf = document.getElementById("vocabConfusingPane");
+      if (pCl) pCl.classList.toggle("hidden", vocabSub2 !== "cloze");
+      if (pCf) pCf.classList.toggle("hidden", vocabSub2 !== "confusing");
+
+      if (vocabSub2 === "cloze") renderVocabCloze();
+      else renderVocabConfusingQuiz();
+    }
+
+    function bindVocabEventsOnce() {
+      if (vocabEventsBound) return;
+      vocabEventsBound = true;
+
+      document.querySelectorAll("[data-vstage]").forEach((btn) => {
+        btn.addEventListener("click", () => setVocabStage(parseInt(btn.dataset.vstage, 10)));
+      });
+      document.querySelectorAll("[data-vsub1]").forEach((btn) => {
+        btn.addEventListener("click", () => setVocabSub1(btn.dataset.vsub1));
+      });
+      document.querySelectorAll("[data-vsub2]").forEach((btn) => {
+        btn.addEventListener("click", () => setVocabSub2(btn.dataset.vsub2));
+      });
+
+      const cardEl = document.getElementById("vfcCard");
+      if (cardEl) {
+        cardEl.addEventListener("click", () => {
+          if (!vfcDeck.length) return;
+          cardEl.classList.toggle("is-flipped");
+        });
+        cardEl.addEventListener("keydown", (e) => {
+          if (e.code === "Space" || e.key === "Enter") {
+            e.preventDefault();
+            if (vfcDeck.length) cardEl.classList.toggle("is-flipped");
+          } else if (e.key === "ArrowRight") {
+            const n = document.getElementById("btnVfcNext");
+            if (n) n.click();
+          } else if (e.key === "ArrowLeft") {
+            const p = document.getElementById("btnVfcPrev");
+            if (p) p.click();
+          }
+        });
+      }
+
+      const speakNow = (rate) => (e) => {
+        e.stopPropagation();
+        if (vfcDeck[vfcIndex]) speakVocabWord(vfcDeck[vfcIndex].word, rate);
+      };
+      const btnSpeak = document.getElementById("btnVfcSpeak");
+      const btnSpeakSlow = document.getElementById("btnVfcSpeakSlow");
+      const btnSpeakBack = document.getElementById("btnVfcSpeakBack");
+      if (btnSpeak) btnSpeak.addEventListener("click", speakNow(0.95));
+      if (btnSpeakSlow) btnSpeakSlow.addEventListener("click", speakNow(0.7));
+      if (btnSpeakBack) btnSpeakBack.addEventListener("click", speakNow(0.95));
+
+      document.querySelectorAll("[data-vfc-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          vfcFilter = btn.dataset.vfcFilter || "all";
+          vfcIndex = 0;
+          rebuildVocabFlashcardDeck(false);
+          renderVocabFlashcard();
+        });
+      });
+
+      const btnShuffle = document.getElementById("btnVfcShuffle");
+      if (btnShuffle) {
+        btnShuffle.addEventListener("click", () => {
+          vfcDeck = shuffleCopy(vfcDeck);
+          vfcIndex = 0;
+          renderVocabFlashcard();
+          showToast("🔀 Đã xáo trộn thứ tự thẻ!", "ok");
+        });
+      }
+
+      const btnPrev = document.getElementById("btnVfcPrev");
+      const btnNext = document.getElementById("btnVfcNext");
+      if (btnPrev) {
+        btnPrev.addEventListener("click", () => {
+          if (!vfcDeck.length) return;
+          vfcIndex = (vfcIndex - 1 + vfcDeck.length) % vfcDeck.length;
+          renderVocabFlashcard();
+        });
+      }
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          if (!vfcDeck.length) return;
+          vfcIndex = (vfcIndex + 1) % vfcDeck.length;
+          renderVocabFlashcard();
+        });
+      }
+
+      const btnMastered = document.getElementById("btnVfcMastered");
+      const btnReview = document.getElementById("btnVfcNeedReview");
+      if (btnMastered) {
+        btnMastered.addEventListener("click", () => {
+          if (!vfcDeck.length) return;
+          const item = vfcDeck[vfcIndex];
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          if (!prog.masteredIds.includes(item.id)) prog.masteredIds.push(item.id);
+          saveState({ skipCloud: true });
+          if (vfcFilter === "unmastered") {
+            rebuildVocabFlashcardDeck(false);
+          } else {
+            rebuildVocabFlashcardDeck(true);
+            if (vfcDeck.length > 1) vfcIndex = (vfcIndex + 1) % vfcDeck.length;
+          }
+          renderVocabFlashcard();
+          updateVocabSummaryHeader();
+        });
+      }
+      if (btnReview) {
+        btnReview.addEventListener("click", () => {
+          if (!vfcDeck.length) return;
+          const item = vfcDeck[vfcIndex];
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          prog.masteredIds = prog.masteredIds.filter((id) => id !== item.id);
+          saveState({ skipCloud: true });
+          rebuildVocabFlashcardDeck(vfcFilter !== "mastered");
+          if (vfcDeck.length > 1 && vfcFilter !== "mastered") {
+            vfcIndex = (vfcIndex + 1) % vfcDeck.length;
+          }
+          renderVocabFlashcard();
+          updateVocabSummaryHeader();
+        });
+      }
+
+      const btnGoMatch = document.getElementById("btnGoToMatching");
+      if (btnGoMatch) btnGoMatch.addEventListener("click", () => setVocabSub1("matching"));
+
+      const btnResetRound = document.getElementById("btnVmatchResetRound");
+      if (btnResetRound) btnResetRound.addEventListener("click", () => initVocabMatchingRound(vmatchRoundId));
+
+      const btnClozeCheck = document.getElementById("btnVclozeCheck");
+      if (btnClozeCheck) {
+        btnClozeCheck.addEventListener("click", () => {
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          prog.clozeChecked = true;
+          saveState({ skipCloud: true });
+          renderVocabCloze();
+          updateVocabSummaryHeader();
+        });
+      }
+      const btnClozeReset = document.getElementById("btnVclozeReset");
+      if (btnClozeReset) {
+        btnClozeReset.addEventListener("click", () => {
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          prog.clozeAnswers = {};
+          prog.clozeChecked = false;
+          vclozeActiveBlank = null;
+          saveState({ skipCloud: true });
+          renderVocabCloze();
+          updateVocabSummaryHeader();
+        });
+      }
+      const btnGoConf = document.getElementById("btnGoToConfusing");
+      if (btnGoConf) btnGoConf.addEventListener("click", () => setVocabSub2("confusing"));
+
+      const btnConfReset = document.getElementById("btnVconfReset");
+      if (btnConfReset) {
+        btnConfReset.addEventListener("click", () => {
+          const prog = getVocabUnitProgress(vocabActiveUnitId);
+          prog.confusingAnswers = {};
+          saveState({ skipCloud: true });
+          renderVocabConfusingQuiz();
+          updateVocabSummaryHeader();
+        });
+      }
+    }
+
+    function renderVocabWorkspace(unitId) {
+      const vData = getUnitVocabData(unitId);
+      if (!vData) return;
+      bindVocabEventsOnce();
+
+      const switchedUnit = vocabActiveUnitId !== unitId;
+      vocabActiveUnitId = unitId;
+
+      const badgeEl = document.getElementById("vocabUnitBadge");
+      const titleEl = document.getElementById("vocabTitle");
+      const subEl = document.getElementById("vocabSubtitle");
+      if (badgeEl) badgeEl.textContent = `📚 ${vData.codeLabel} • TỪ VỰNG — 2 GIAI ĐOẠN`;
+      if (titleEl) titleEl.textContent = vData.title;
+      if (subEl) subEl.textContent = vData.subtitle;
+
+      if (switchedUnit) {
+        vocabStage = 1;
+        vocabSub1 = "flashcards";
+        vocabSub2 = "cloze";
+        vfcFilter = "all";
+        vfcIndex = 0;
+        vmatchRoundId = 1;
+        vmatchLeftOrder = [];
+        vmatchRightOrder = [];
+      }
+
+      rebuildVocabFlashcardDeck(!switchedUnit);
+      setVocabStage(vocabStage);
+      updateVocabSummaryHeader();
+    }
+
     function updateUnitSkillBadges(unitId) {
       const setBadge = (node, text) => {
         if (!node) return;
@@ -3258,7 +4225,9 @@
           node.classList.add("hidden");
         }
       };
-      setBadge(el.skillBadgeVocab, "");
+      const vData = getUnitVocabData(unitId);
+      const vocabCount = vData && Array.isArray(vData.words) ? vData.words.length : 0;
+      setBadge(el.skillBadgeVocab, vocabCount > 0 ? `${vocabCount} từ` : "");
       setBadge(el.skillBadgeReading, "");
       const listeningCount = getAllListeningSentences(unitId).length;
       setBadge(el.skillBadgeListening, listeningCount > 0 ? `${listeningCount} câu` : "");
@@ -3274,6 +4243,9 @@
           try { el.dictFullAudioPlayer.pause(); } catch (_) {}
         }
       }
+      if (skillKey !== "vocab") {
+        stopVocabSpeech();
+      }
       activeUnitSkill = skillKey || "vocab";
 
       if (el.unitSkillTabs) {
@@ -3286,23 +4258,34 @@
 
       const hasUnit2Grammar = activeUnitId === "unit-2" && activeUnitSkill === "grammar";
       const hasListening = activeUnitSkill === "listening" && Boolean(getUnitListeningData(activeUnitId));
+      const hasVocab = activeUnitSkill === "vocab" && Boolean(getUnitVocabData(activeUnitId));
 
       if (hasUnit2Grammar) {
         document.body.classList.add("in-unit-2");
         if (el.unit2Workspace) el.unit2Workspace.classList.remove("hidden");
         if (el.listeningWorkspace) el.listeningWorkspace.classList.add("hidden");
+        if (el.vocabWorkspace) el.vocabWorkspace.classList.add("hidden");
         if (el.unitPlaceholderView) el.unitPlaceholderView.classList.add("hidden");
         setFilter(state.activeFilter || "gerund");
       } else if (hasListening) {
         document.body.classList.remove("in-unit-2");
         if (el.unit2Workspace) el.unit2Workspace.classList.add("hidden");
         if (el.listeningWorkspace) el.listeningWorkspace.classList.remove("hidden");
+        if (el.vocabWorkspace) el.vocabWorkspace.classList.add("hidden");
         if (el.unitPlaceholderView) el.unitPlaceholderView.classList.add("hidden");
         renderListeningWorkspace(activeUnitId, false);
+      } else if (hasVocab) {
+        document.body.classList.remove("in-unit-2");
+        if (el.unit2Workspace) el.unit2Workspace.classList.add("hidden");
+        if (el.listeningWorkspace) el.listeningWorkspace.classList.add("hidden");
+        if (el.vocabWorkspace) el.vocabWorkspace.classList.remove("hidden");
+        if (el.unitPlaceholderView) el.unitPlaceholderView.classList.add("hidden");
+        renderVocabWorkspace(activeUnitId);
       } else {
         document.body.classList.remove("in-unit-2");
         if (el.unit2Workspace) el.unit2Workspace.classList.add("hidden");
         if (el.listeningWorkspace) el.listeningWorkspace.classList.add("hidden");
+        if (el.vocabWorkspace) el.vocabWorkspace.classList.add("hidden");
         if (el.unitPlaceholderView) el.unitPlaceholderView.classList.remove("hidden");
 
         const sMeta = SKILL_META[activeUnitSkill] || SKILL_META.vocab;

@@ -25,11 +25,12 @@
       "binding": "DB"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA_BUCKET"
-    }
-  ],
+  // Enable after R2 is activated in Cloudflare Dashboard -> R2 Object Storage:
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MEDIA_BUCKET"
+  //   }
+  // ],
   "migrations": [
     {
       "tag": "v1",

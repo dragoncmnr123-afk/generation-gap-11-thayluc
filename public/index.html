@@ -14,88 +14,149 @@
   <meta name="apple-mobile-web-app-title" content="English 11" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/icons/tet-fox.png?v=tet1" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=tet1" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/icons/tet-fox-body.png?v=tet2" fetchpriority="high" />
+  <link rel="preload" as="image" href="/icons/tet-fox-arm.png?v=tet2" fetchpriority="high" />
+  <link rel="preload" as="image" href="/icons/tet-fox-blink.png?v=tet2" fetchpriority="high" />
+  <link rel="stylesheet" href="/styles.css?v=tet2" />
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-enabled");</script>
 </head>
 <body class="mode-hub">
-  <!-- FESTIVE LUNAR NEW YEAR IN VIETNAM (TẾT NGUYÊN ĐÁN) WELCOME SCREEN -->
-  <section id="noelWelcomeScreen" class="noel-welcome tet-welcome" style="background:linear-gradient(180deg,#590810 0%,#8f111d 46%,#b51722 80%,#4c070e 100%);" aria-label="Chào mừng Tết Nguyên Đán — Global Success 11">
-    <!-- Hanging Vietnamese Silk Lanterns (Đèn Lồng Tết) & Golden Fairy Cord -->
-    <svg class="xmas-lights-svg tet-lanterns-svg" viewBox="0 0 1200 105" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="tetLanternRed" cx="50%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#FEF08A"/>
-          <stop offset="45%" stop-color="#EF4444"/>
-          <stop offset="100%" stop-color="#991B1B"/>
-        </radialGradient>
-        <radialGradient id="tetLanternGold" cx="50%" cy="42%" r="55%">
-          <stop offset="0%" stop-color="#FFFBEB"/>
-          <stop offset="50%" stop-color="#FACC15"/>
-          <stop offset="100%" stop-color="#B45309"/>
-        </radialGradient>
-      </defs>
-      <!-- Golden draped silk cord -->
-      <path d="M0 10 Q150 44 300 14 T600 16 T900 14 T1200 10" stroke="#FDE047" stroke-width="2.4" fill="none" opacity="0.72"/>
-      <!-- Twinkling golden starlights along cord -->
-      <circle class="bulb b1" cx="75" cy="22" r="4.5" fill="#FEF08A"/>
-      <circle class="bulb b2" cx="225" cy="24" r="4.5" fill="#FBBF24"/>
-      <circle class="bulb b3" cx="375" cy="23" r="4.5" fill="#FEF08A"/>
-      <circle class="bulb b1" cx="525" cy="24" r="4.5" fill="#FBBF24"/>
-      <circle class="bulb b2" cx="675" cy="23" r="4.5" fill="#FEF08A"/>
-      <circle class="bulb b3" cx="825" cy="24" r="4.5" fill="#FBBF24"/>
-      <circle class="bulb b1" cx="975" cy="22" r="4.5" fill="#FEF08A"/>
-      <circle class="bulb b2" cx="1125" cy="20" r="4.5" fill="#FBBF24"/>
+  <!-- FESTIVE LUNAR NEW YEAR IN VIETNAM (TẾT ĐINH MÙI 2027) WELCOME SCREEN -->
+  <section id="noelWelcomeScreen" class="noel-welcome tet-welcome" style="background:linear-gradient(180deg,#52060c 0%,#8d0f1b 45%,#b51722 80%,#46050b 100%);" aria-label="Chào mừng Tết Đinh Mùi 2027 — Global Success 11">
+    <!-- Ornate Golden Corner Frame Accent -->
+    <div class="tet-gold-frame" aria-hidden="true"></div>
 
-      <!-- Hanging Vietnamese Lanterns (Red & Gold alternating, clear of top-left logo) -->
-      <g class="tet-lantern l1" transform="translate(260 19)">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
-        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
-        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
-        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
-        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <g class="tet-lantern l2" transform="translate(410 26)">
-        <line x1="0" y1="0" x2="0" y2="11" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-7" y="10" width="14" height="4" rx="2" fill="#DC2626"/>
-        <ellipse cx="0" cy="26" rx="14" ry="15" fill="url(#tetLanternGold)" stroke="#FEF08A" stroke-width="1.3"/>
-        <rect x="-6" y="39" width="12" height="4" rx="2" fill="#DC2626"/>
-        <line x1="0" y1="43" x2="0" y2="57" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <g class="tet-lantern l3" transform="translate(560 19)">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
-        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
-        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
-        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
-        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <g class="tet-lantern l1" transform="translate(760 27)">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
-        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
-        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
-        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
-        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <g class="tet-lantern l2" transform="translate(920 15)">
-        <line x1="0" y1="0" x2="0" y2="12" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-7" y="11" width="14" height="4" rx="2" fill="#DC2626"/>
-        <ellipse cx="0" cy="27" rx="14" ry="15" fill="url(#tetLanternGold)" stroke="#FEF08A" stroke-width="1.3"/>
-        <rect x="-6" y="40" width="12" height="4" rx="2" fill="#DC2626"/>
-        <line x1="0" y1="44" x2="0" y2="58" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <g class="tet-lantern l3" transform="translate(1075 26)">
-        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
-        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
-        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
-        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
-        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
-        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-    </svg>
+    <!-- Big Proportional Red-Gold Lanterns + Center "ĐINH MÙI 2027" Golden Medallion (Inspired by Traditional Tết Banner) -->
+    <div class="tet-canopy" aria-hidden="true">
+      <!-- Left Big Lantern Cluster -->
+      <svg class="tet-canopy-side tet-canopy-left" viewBox="0 0 235 235" preserveAspectRatio="xMidYMin meet">
+        <defs>
+          <radialGradient id="bigLanternRedL" cx="42%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="30%" stop-color="#F59E0B"/>
+            <stop offset="62%" stop-color="#DC2626"/>
+            <stop offset="100%" stop-color="#7F1D1D"/>
+          </radialGradient>
+          <linearGradient id="lanternGoldCapL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="35%" stop-color="#FEF08A"/>
+            <stop offset="65%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer Big Plump Lantern -->
+        <g class="tet-lantern-sway l1" transform="translate(82 0)">
+          <line x1="0" y1="0" x2="0" y2="34" stroke="#FDE047" stroke-width="2.4"/>
+          <rect x="-18" y="32" width="36" height="10" rx="3" fill="url(#lanternGoldCapL)" stroke="#78350F" stroke-width="0.8"/>
+          <ellipse cx="0" cy="78" rx="45" ry="37" fill="url(#bigLanternRedL)" stroke="#F59E0B" stroke-width="1.4"/>
+          <ellipse cx="0" cy="78" rx="29" ry="36" fill="none" stroke="#FDE047" stroke-width="1.2" opacity="0.55"/>
+          <ellipse cx="0" cy="78" rx="13" ry="36" fill="none" stroke="#FDE047" stroke-width="1.1" opacity="0.45"/>
+          <rect x="-16" y="113" width="32" height="10" rx="3" fill="url(#lanternGoldCapL)" stroke="#78350F" stroke-width="0.8"/>
+          <rect x="-12" y="123" width="24" height="11" rx="2" fill="#991B1B" stroke="#FDE047" stroke-width="0.9"/>
+          <circle cx="0" cy="143" r="8" fill="#DC2626" stroke="#FDE047" stroke-width="1.3"/>
+          <circle cx="0" cy="143" r="3" fill="#FEF08A"/>
+          <path d="M-4 151 L-5 188 M0 151 L0 194 M4 151 L5 188" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-2 153 L-2 186 M2 153 L2 186" stroke="#FDE047" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+        </g>
+        <!-- Inner Medium Plump Lantern (staggered lower) -->
+        <g class="tet-lantern-sway l2" transform="translate(172 0)">
+          <line x1="0" y1="0" x2="0" y2="74" stroke="#FDE047" stroke-width="2"/>
+          <rect x="-14" y="72" width="28" height="8" rx="2.5" fill="url(#lanternGoldCapL)" stroke="#78350F" stroke-width="0.7"/>
+          <ellipse cx="0" cy="107" rx="34" ry="29" fill="url(#bigLanternRedL)" stroke="#F59E0B" stroke-width="1.2"/>
+          <ellipse cx="0" cy="107" rx="21" ry="28" fill="none" stroke="#FDE047" stroke-width="1.1" opacity="0.52"/>
+          <ellipse cx="0" cy="107" rx="9" ry="28" fill="none" stroke="#FDE047" stroke-width="1" opacity="0.42"/>
+          <rect x="-12" y="134" width="24" height="8" rx="2.5" fill="url(#lanternGoldCapL)" stroke="#78350F" stroke-width="0.7"/>
+          <circle cx="0" cy="151" r="6.5" fill="#DC2626" stroke="#FDE047" stroke-width="1.1"/>
+          <path d="M-3 158 L-3.5 188 M0 158 L0 192 M3 158 L3.5 188" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- Center Ornate Golden Tết Plaque: ĐINH MÙI 2027 -->
+      <svg class="tet-center-plaque" viewBox="0 0 380 202" preserveAspectRatio="xMidYMin meet">
+        <defs>
+          <linearGradient id="plaqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFBEB"/>
+            <stop offset="28%" stop-color="#FDE047"/>
+            <stop offset="64%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+          <radialGradient id="plaqueCrimson" cx="50%" cy="44%" r="64%">
+            <stop offset="0%" stop-color="#DC2626"/>
+            <stop offset="68%" stop-color="#991B1B"/>
+            <stop offset="100%" stop-color="#590810"/>
+          </radialGradient>
+          <filter id="plaqueShadow" x="-12%" y="-12%" width="124%" height="128%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2A0407" flood-opacity="0.55"/>
+          </filter>
+        </defs>
+        <line x1="190" y1="0" x2="190" y2="14" stroke="#FDE047" stroke-width="2.6"/>
+        <g filter="url(#plaqueShadow)">
+          <!-- Ornate Golden Scalloped Cartouche Frame (wide & balanced for crisp Vietnamese text) -->
+          <path d="M190 10 L232 28 L334 44 Q358 50 356 86 Q358 122 334 128 L232 144 L190 160 L148 144 L46 128 Q22 122 24 86 Q22 50 46 44 L148 28 Z" fill="url(#plaqueGold)"/>
+          <!-- Inner Deep Lacquer Red Frame -->
+          <path d="M190 20 L228 36 L324 51 Q344 56 342 86 Q344 116 324 121 L228 136 L190 150 L152 136 L56 121 Q36 116 38 86 Q36 56 56 51 L152 36 Z" fill="url(#plaqueCrimson)" stroke="#FEF08A" stroke-width="1.5"/>
+          <!-- Lucky Coin & Corner Filigree Accents -->
+          <circle cx="190" cy="30" r="5.5" fill="none" stroke="#FDE047" stroke-width="1.7"/>
+          <rect x="187.8" y="27.8" width="4.4" height="4.4" fill="none" stroke="#FDE047" stroke-width="1.1"/>
+          <circle cx="52" cy="86" r="4.2" fill="#FDE047"/>
+          <circle cx="328" cy="86" r="4.2" fill="#FDE047"/>
+          <!-- Crisp Vietnamese Tết Typography comfortably inside frame -->
+          <text x="190" y="64" text-anchor="middle" fill="#FEF9C3" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.6">CHÚC MỪNG NĂM MỚI</text>
+          <text x="190" y="96" text-anchor="middle" fill="url(#plaqueGold)" font-family="Be Vietnam Pro, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="0.8">ĐINH MÙI 2027</text>
+          <text x="190" y="117" text-anchor="middle" fill="#FDE68A" font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.8">XUÂN AN KHANG • THỊNH VƯỢNG</text>
+          <!-- Golden Endless Knot & Tassel at Bottom -->
+          <g transform="translate(190 160)">
+            <rect x="-7" y="2" width="14" height="14" rx="3" transform="rotate(45 0 9)" fill="none" stroke="url(#plaqueGold)" stroke-width="2.6"/>
+            <circle cx="0" cy="9" r="3.2" fill="#FEF08A"/>
+            <path d="M-3 20 L-4 37 M0 20 L0 40 M3 20 L4 37" stroke="url(#plaqueGold)" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Right Big Lantern Cluster (Mirrored) -->
+      <svg class="tet-canopy-side tet-canopy-right" viewBox="0 0 235 235" preserveAspectRatio="xMidYMin meet">
+        <defs>
+          <radialGradient id="bigLanternRedR" cx="58%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="30%" stop-color="#F59E0B"/>
+            <stop offset="62%" stop-color="#DC2626"/>
+            <stop offset="100%" stop-color="#7F1D1D"/>
+          </radialGradient>
+          <linearGradient id="lanternGoldCapR" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="35%" stop-color="#FEF08A"/>
+            <stop offset="65%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+        </defs>
+        <!-- Inner Medium Plump Lantern -->
+        <g class="tet-lantern-sway l3" transform="translate(63 0)">
+          <line x1="0" y1="0" x2="0" y2="74" stroke="#FDE047" stroke-width="2"/>
+          <rect x="-14" y="72" width="28" height="8" rx="2.5" fill="url(#lanternGoldCapR)" stroke="#78350F" stroke-width="0.7"/>
+          <ellipse cx="0" cy="107" rx="34" ry="29" fill="url(#bigLanternRedR)" stroke="#F59E0B" stroke-width="1.2"/>
+          <ellipse cx="0" cy="107" rx="21" ry="28" fill="none" stroke="#FDE047" stroke-width="1.1" opacity="0.52"/>
+          <ellipse cx="0" cy="107" rx="9" ry="28" fill="none" stroke="#FDE047" stroke-width="1" opacity="0.42"/>
+          <rect x="-12" y="134" width="24" height="8" rx="2.5" fill="url(#lanternGoldCapR)" stroke="#78350F" stroke-width="0.7"/>
+          <circle cx="0" cy="151" r="6.5" fill="#DC2626" stroke="#FDE047" stroke-width="1.1"/>
+          <path d="M-3 158 L-3.5 188 M0 158 L0 192 M3 158 L3.5 188" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Outer Big Plump Lantern -->
+        <g class="tet-lantern-sway l1" transform="translate(153 0)">
+          <line x1="0" y1="0" x2="0" y2="34" stroke="#FDE047" stroke-width="2.4"/>
+          <rect x="-18" y="32" width="36" height="10" rx="3" fill="url(#lanternGoldCapR)" stroke="#78350F" stroke-width="0.8"/>
+          <ellipse cx="0" cy="78" rx="45" ry="37" fill="url(#bigLanternRedR)" stroke="#F59E0B" stroke-width="1.4"/>
+          <ellipse cx="0" cy="78" rx="29" ry="36" fill="none" stroke="#FDE047" stroke-width="1.2" opacity="0.55"/>
+          <ellipse cx="0" cy="78" rx="13" ry="36" fill="none" stroke="#FDE047" stroke-width="1.1" opacity="0.45"/>
+          <rect x="-16" y="113" width="32" height="10" rx="3" fill="url(#lanternGoldCapR)" stroke="#78350F" stroke-width="0.8"/>
+          <rect x="-12" y="123" width="24" height="11" rx="2" fill="#991B1B" stroke="#FDE047" stroke-width="0.9"/>
+          <circle cx="0" cy="143" r="8" fill="#DC2626" stroke="#FDE047" stroke-width="1.3"/>
+          <circle cx="0" cy="143" r="3" fill="#FEF08A"/>
+          <path d="M-4 151 L-5 188 M0 151 L0 194 M4 151 L5 188" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M-2 153 L-2 186 M2 153 L2 186" stroke="#FDE047" stroke-width="1" opacity="0.7" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
 
     <!-- Gently Drifting Hoa Mai (Golden Apricot) & Hoa Đào (Pink Peach) Blossoms -->
     <div class="xmas-snow-layer tet-blossom-layer" aria-hidden="true">
@@ -111,7 +172,7 @@
       <span class="snowflake petal-dao" style="left:93%; animation-duration:9.4s; animation-delay:-3.5s; font-size:16px;">❀</span>
     </div>
 
-    <!-- Giant Background "GLOBAL SUCCESS 11" Typography + Warm Golden Tết Aura -->
+    <!-- Giant Bold & Clear Background "GLOBAL SUCCESS 11" Typography + Warm Golden Tết Aura -->
     <div class="noel-bg-layer" aria-hidden="true">
       <div class="noel-gs-stack">
         <span class="noel-gs-line">GLOBAL</span>
@@ -122,15 +183,12 @@
 
     <!-- Vietnamese Hoa Mai & Hoa Đào Blossom Branches + Traditional Golden Clouds at Bottom Corners -->
     <svg class="xmas-trees-svg tet-branches-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Warm auspicious Vietnamese cloud wave -->
       <path d="M0 192 Q240 164 480 186 T960 182 T1440 176 L1440 220 L0 220 Z" fill="rgba(253,224,71,0.12)"/>
       <path d="M0 204 Q360 180 720 200 T1440 192 L1440 220 L0 220 Z" fill="rgba(69,10,10,0.42)"/>
-
-      <!-- Left Southern Hoa Mai (Golden Apricot) Branch -->
+      <!-- Left Southern Hoa Mai Branch -->
       <path d="M-10 218 Q75 142 185 118 Q242 106 286 80" stroke="#451A03" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.72"/>
       <path d="M88 156 Q116 112 152 84" stroke="#451A03" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
       <path d="M168 122 Q205 144 252 136" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.62"/>
-      <!-- Golden Hoa Mai clusters (left) -->
       <circle cx="152" cy="84" r="11" fill="#FDE047" opacity="0.92"/><circle cx="152" cy="84" r="4" fill="#DC2626"/>
       <circle cx="195" cy="112" r="13" fill="#FACC15" opacity="0.94"/><circle cx="195" cy="112" r="4.5" fill="#B91C1C"/>
       <circle cx="244" cy="96" r="10" fill="#FEF08A" opacity="0.9"/><circle cx="244" cy="96" r="3.5" fill="#DC2626"/>
@@ -138,12 +196,10 @@
       <circle cx="248" cy="136" r="9.5" fill="#FACC15" opacity="0.88"/><circle cx="248" cy="136" r="3" fill="#B91C1C"/>
       <circle cx="104" cy="128" r="10" fill="#FEF08A" opacity="0.88"/><circle cx="104" cy="128" r="3.5" fill="#DC2626"/>
       <circle cx="62" cy="166" r="11" fill="#FDE047" opacity="0.86"/><circle cx="62" cy="166" r="3.8" fill="#B91C1C"/>
-
-      <!-- Right Northern Hoa Đào (Pink Peach) Branch -->
+      <!-- Right Northern Hoa Đào Branch -->
       <path d="M1450 218 Q1365 142 1255 118 Q1198 106 1154 80" stroke="#451A03" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.72"/>
       <path d="M1352 156 Q1324 112 1288 84" stroke="#451A03" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
       <path d="M1272 122 Q1235 144 1188 136" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.62"/>
-      <!-- Pink Hoa Đào clusters (right) -->
       <circle cx="1288" cy="84" r="11" fill="#F9A8D4" opacity="0.92"/><circle cx="1288" cy="84" r="4" fill="#FDE047"/>
       <circle cx="1245" cy="112" r="13" fill="#F472B6" opacity="0.94"/><circle cx="1245" cy="112" r="4.5" fill="#FEF08A"/>
       <circle cx="1196" cy="96" r="10" fill="#FBCFE8" opacity="0.92"/><circle cx="1196" cy="96" r="3.5" fill="#FACC15"/>
@@ -164,24 +220,43 @@
       </a>
     </header>
 
-    <!-- Center 3D Vietnamese Tết Fox Mascot -->
-    <div class="noel-fox-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:16;margin-top:calc(-10vh - 22px);" aria-hidden="true">
-      <img
-        src="/icons/tet-fox.png?v=tet1"
-        alt="Chú cáo 3D mặc áo dài Tết Việt Nam cầm điện thoại và bao lì xì"
-        width="480"
-        height="480"
-        loading="eager"
-        decoding="sync"
-        fetchpriority="high"
-        class="noel-fox-img"
-        style="height:min(49vh,415px);width:auto;max-width:82vw;object-fit:contain;opacity:1;display:block;"
-      />
+    <!-- Center Animated 3D Vietnamese Tết Fox Mascot (Waving Paw + Blinking Eyes!) -->
+    <div class="noel-fox-stage" aria-hidden="true">
+      <div class="tet-fox-rig">
+        <img
+          src="/icons/tet-fox-body.png?v=tet2"
+          alt="Chú cáo 3D mặc áo dài Tết Đinh Mùi 2027 cầm bao lì xì và vẫy tay chào"
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          class="tet-fox-layer tet-fox-body"
+        />
+        <img
+          src="/icons/tet-fox-arm.png?v=tet2"
+          alt=""
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="sync"
+          class="tet-fox-layer tet-fox-arm"
+        />
+        <img
+          src="/icons/tet-fox-blink.png?v=tet2"
+          alt=""
+          width="640"
+          height="640"
+          loading="eager"
+          decoding="sync"
+          class="tet-fox-layer tet-fox-blink"
+        />
+      </div>
     </div>
 
     <!-- Bottom Welcome CTA + Student Code Input directly on Start Slide -->
     <div class="noel-bottom">
-      <p class="noel-heading">🏮 Chúc Mừng Năm Mới — English 11 | Thầy Lực! 🌸</p>
+      <p class="noel-heading">🏮 Chúc Mừng Năm Mới Đinh Mùi 2027 — English 11 | Thầy Lực! 🌸</p>
       <form id="welcomeCodeForm" class="noel-code-form" autocomplete="off">
         <input
           id="welcomeCodeInput"
@@ -306,36 +381,44 @@
 
   <!-- FULL-SCREEN 10-UNIT EXPANDING PILL HUB + VIETNAMESE TẾT LANTERNS & BLOSSOMS -->
   <section id="unitHubScreen" class="unit-hub-fullscreen js-only no-print" aria-label="Màn hình chính — 10 Unit Global Success 11">
-    <!-- Hanging Vietnamese Silk Lanterns & Golden Garland on Main Hub -->
-    <svg class="hub-xmas-lights tet-hub-lanterns" viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 8 Q150 38 300 12 T600 14 T900 12 T1200 10" stroke="rgba(253,224,71,0.52)" stroke-width="2" fill="none"/>
-      <circle class="bulb b1" cx="75" cy="19" r="4" fill="#FEF08A"/>
-      <circle class="bulb b2" cx="225" cy="21" r="4" fill="#FBBF24"/>
-      <circle class="bulb b3" cx="385" cy="21" r="4" fill="#FEF08A"/>
-      <circle class="bulb b1" cx="585" cy="16" r="4" fill="#FBBF24"/>
-      <circle class="bulb b2" cx="785" cy="21" r="4" fill="#FEF08A"/>
-      <circle class="bulb b3" cx="985" cy="20" r="4" fill="#FBBF24"/>
-      <circle class="bulb b1" cx="1125" cy="19" r="4" fill="#FEF08A"/>
-      <!-- Mini glowing Tết lanterns (clear of top-left logo) -->
-      <g class="tet-lantern l1" transform="translate(275 16)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
-        <ellipse cx="0" cy="19" rx="11" ry="12" fill="#DC2626" stroke="#FDE047" stroke-width="1.2"/>
-        <line x1="0" y1="31" x2="0" y2="42" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+    <!-- Proportional Hanging Red-Gold Silk Lanterns on Main Hub (Never squished on mobile!) -->
+    <svg class="hub-xmas-lights tet-hub-lanterns" viewBox="0 0 1200 100" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="hubLanternRed" cx="44%" cy="38%" r="58%">
+          <stop offset="0%" stop-color="#FEF08A"/>
+          <stop offset="35%" stop-color="#F59E0B"/>
+          <stop offset="68%" stop-color="#DC2626"/>
+          <stop offset="100%" stop-color="#7F1D1D"/>
+        </radialGradient>
+      </defs>
+      <path d="M0 8 Q150 34 300 12 T600 14 T900 12 T1200 10" stroke="rgba(253,224,71,0.52)" stroke-width="2" fill="none"/>
+      <g class="tet-lantern l1" transform="translate(310 12)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#FDE047" stroke-width="1.8"/>
+        <rect x="-10" y="8" width="20" height="5" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="29" rx="22" ry="18" fill="url(#hubLanternRed)" stroke="#FDE047" stroke-width="1.2"/>
+        <rect x="-9" y="46" width="18" height="5" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="51" x2="0" y2="70" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
       </g>
-      <g class="tet-lantern l2" transform="translate(475 23)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
-        <ellipse cx="0" cy="19" rx="10" ry="11" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.2"/>
-        <line x1="0" y1="30" x2="0" y2="41" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+      <g class="tet-lantern l2" transform="translate(530 14)">
+        <line x1="0" y1="0" x2="0" y2="11" stroke="#FDE047" stroke-width="1.8"/>
+        <rect x="-9" y="10" width="18" height="4.5" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="28" rx="19" ry="16" fill="url(#hubLanternRed)" stroke="#FDE047" stroke-width="1.1"/>
+        <rect x="-8" y="43" width="16" height="4.5" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="48" x2="0" y2="65" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"/>
       </g>
-      <g class="tet-lantern l3" transform="translate(705 22)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
-        <ellipse cx="0" cy="19" rx="11" ry="12" fill="#DC2626" stroke="#FDE047" stroke-width="1.2"/>
-        <line x1="0" y1="31" x2="0" y2="42" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+      <g class="tet-lantern l3" transform="translate(690 14)">
+        <line x1="0" y1="0" x2="0" y2="11" stroke="#FDE047" stroke-width="1.8"/>
+        <rect x="-9" y="10" width="18" height="4.5" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="28" rx="19" ry="16" fill="url(#hubLanternRed)" stroke="#FDE047" stroke-width="1.1"/>
+        <rect x="-8" y="43" width="16" height="4.5" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="48" x2="0" y2="65" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"/>
       </g>
-      <g class="tet-lantern l1" transform="translate(1045 23)">
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
-        <ellipse cx="0" cy="19" rx="10" ry="11" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.2"/>
-        <line x1="0" y1="30" x2="0" y2="41" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+      <g class="tet-lantern l1" transform="translate(910 12)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#FDE047" stroke-width="1.8"/>
+        <rect x="-10" y="8" width="20" height="5" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="29" rx="22" ry="18" fill="url(#hubLanternRed)" stroke="#FDE047" stroke-width="1.2"/>
+        <rect x="-9" y="46" width="18" height="5" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="51" x2="0" y2="70" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </svg>
 
@@ -1222,10 +1305,10 @@
     <button type="button" class="mnav-btn" data-mnav="finish"><span>🏁</span><small>Nộp bài</small></button>
   </nav>
 
-  <script src="/units.js?v=tet1"></script>
-  <script src="/listening-data.js?v=tet1"></script>
-  <script src="/vocab-data.js?v=tet1"></script>
-  <script src="/data.js?v=tet1"></script>
-  <script src="/app.js?v=tet1"></script>
+  <script src="/units.js?v=tet2"></script>
+  <script src="/listening-data.js?v=tet2"></script>
+  <script src="/vocab-data.js?v=tet2"></script>
+  <script src="/data.js?v=tet2"></script>
+  <script src="/app.js?v=tet2"></script>
 </body>
 </html>

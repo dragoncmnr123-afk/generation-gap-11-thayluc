@@ -1,19 +1,21 @@
 /* Service Worker for English 11 — Offline-Ready Standalone App (iOS & Android) */
-const CACHE_NAME = "english11-app-tet3";
+const CACHE_NAME = "english11-app-tet4";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css?v=tet3",
-  "/units.js?v=tet3",
-  "/listening-data.js?v=tet3",
-  "/vocab-data.js?v=tet3",
-  "/data.js?v=tet3",
-  "/app.js?v=tet3",
+  "/styles.css?v=tet4",
+  "/units.js?v=tet4",
+  "/listening-data.js?v=tet4",
+  "/vocab-data.js?v=tet4",
+  "/data.js?v=tet4",
+  "/app.js?v=tet4",
   "/manifest.json",
   "/tet-hat.svg",
-  "/icons/tet-fox-body.png?v=tet3",
-  "/icons/tet-fox-arm.png?v=tet3",
-  "/icons/tet-fox-blink.png?v=tet3",
+  "/icons/tet-fox-body.png?v=tet4",
+  "/icons/tet-fox-arm.png?v=tet4",
+  "/icons/tet-fox-blink.png?v=tet4",
+  "/icons/tet-mai-branch.png?v=tet4",
+  "/icons/tet-dao-branch.png?v=tet4",
   "/icons/apple-touch-icon.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png"

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#0a2d24" />
+  <meta name="theme-color" content="#7c0c16" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,45 +15,103 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/icons/xmas-fox.png?v=xmas18" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=xmas19" />
+  <link rel="preload" as="image" href="/icons/tet-fox.png?v=tet1" fetchpriority="high" />
+  <link rel="stylesheet" href="/styles.css?v=tet1" />
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-enabled");</script>
 </head>
 <body class="mode-hub">
-  <!-- FESTIVE XMAS WELCOME SCREEN (Entry Page -> Tap "Bắt đầu ngay" to enter exercises!) -->
-  <section id="noelWelcomeScreen" class="noel-welcome" style="background:linear-gradient(180deg,#0a2d24 0%,#114737 46%,#185c45 80%,#0b2920 100%);" aria-label="Chào mừng đến với Global Success 11">
-    <!-- Hanging Twinkling Christmas Fairy String Lights -->
-    <svg class="xmas-lights-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 10 Q150 48 300 14 T600 16 T900 14 T1200 12" stroke="#1e293b" stroke-width="2.5" fill="none" opacity="0.7"/>
-      <circle class="bulb b1" cx="75" cy="24" r="6" fill="#FDE047"/>
-      <circle class="bulb b2" cx="165" cy="31" r="6" fill="#EF4444"/>
-      <circle class="bulb b3" cx="255" cy="21" r="6" fill="#7DD3FC"/>
-      <circle class="bulb b1" cx="375" cy="25" r="6" fill="#4ADE80"/>
-      <circle class="bulb b2" cx="465" cy="32" r="6" fill="#FDE047"/>
-      <circle class="bulb b3" cx="555" cy="22" r="6" fill="#F87171"/>
-      <circle class="bulb b1" cx="675" cy="25" r="6" fill="#FDE047"/>
-      <circle class="bulb b2" cx="765" cy="31" r="6" fill="#7DD3FC"/>
-      <circle class="bulb b3" cx="855" cy="20" r="6" fill="#EF4444"/>
-      <circle class="bulb b1" cx="975" cy="25" r="6" fill="#4ADE80"/>
-      <circle class="bulb b2" cx="1065" cy="30" r="6" fill="#FDE047"/>
-      <circle class="bulb b3" cx="1145" cy="19" r="6" fill="#F87171"/>
+  <!-- FESTIVE LUNAR NEW YEAR IN VIETNAM (TẾT NGUYÊN ĐÁN) WELCOME SCREEN -->
+  <section id="noelWelcomeScreen" class="noel-welcome tet-welcome" style="background:linear-gradient(180deg,#590810 0%,#8f111d 46%,#b51722 80%,#4c070e 100%);" aria-label="Chào mừng Tết Nguyên Đán — Global Success 11">
+    <!-- Hanging Vietnamese Silk Lanterns (Đèn Lồng Tết) & Golden Fairy Cord -->
+    <svg class="xmas-lights-svg tet-lanterns-svg" viewBox="0 0 1200 105" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="tetLanternRed" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#FEF08A"/>
+          <stop offset="45%" stop-color="#EF4444"/>
+          <stop offset="100%" stop-color="#991B1B"/>
+        </radialGradient>
+        <radialGradient id="tetLanternGold" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#FFFBEB"/>
+          <stop offset="50%" stop-color="#FACC15"/>
+          <stop offset="100%" stop-color="#B45309"/>
+        </radialGradient>
+      </defs>
+      <!-- Golden draped silk cord -->
+      <path d="M0 10 Q150 44 300 14 T600 16 T900 14 T1200 10" stroke="#FDE047" stroke-width="2.4" fill="none" opacity="0.72"/>
+      <!-- Twinkling golden starlights along cord -->
+      <circle class="bulb b1" cx="75" cy="22" r="4.5" fill="#FEF08A"/>
+      <circle class="bulb b2" cx="225" cy="24" r="4.5" fill="#FBBF24"/>
+      <circle class="bulb b3" cx="375" cy="23" r="4.5" fill="#FEF08A"/>
+      <circle class="bulb b1" cx="525" cy="24" r="4.5" fill="#FBBF24"/>
+      <circle class="bulb b2" cx="675" cy="23" r="4.5" fill="#FEF08A"/>
+      <circle class="bulb b3" cx="825" cy="24" r="4.5" fill="#FBBF24"/>
+      <circle class="bulb b1" cx="975" cy="22" r="4.5" fill="#FEF08A"/>
+      <circle class="bulb b2" cx="1125" cy="20" r="4.5" fill="#FBBF24"/>
+
+      <!-- Hanging Vietnamese Lanterns (Red & Gold alternating, clear of top-left logo) -->
+      <g class="tet-lantern l1" transform="translate(260 19)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
+        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
+        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l2" transform="translate(410 26)">
+        <line x1="0" y1="0" x2="0" y2="11" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-7" y="10" width="14" height="4" rx="2" fill="#DC2626"/>
+        <ellipse cx="0" cy="26" rx="14" ry="15" fill="url(#tetLanternGold)" stroke="#FEF08A" stroke-width="1.3"/>
+        <rect x="-6" y="39" width="12" height="4" rx="2" fill="#DC2626"/>
+        <line x1="0" y1="43" x2="0" y2="57" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l3" transform="translate(560 19)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
+        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
+        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l1" transform="translate(760 27)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
+        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
+        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l2" transform="translate(920 15)">
+        <line x1="0" y1="0" x2="0" y2="12" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-7" y="11" width="14" height="4" rx="2" fill="#DC2626"/>
+        <ellipse cx="0" cy="27" rx="14" ry="15" fill="url(#tetLanternGold)" stroke="#FEF08A" stroke-width="1.3"/>
+        <rect x="-6" y="40" width="12" height="4" rx="2" fill="#DC2626"/>
+        <line x1="0" y1="44" x2="0" y2="58" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l3" transform="translate(1075 26)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#FDE047" stroke-width="2"/>
+        <rect x="-8" y="9" width="16" height="4" rx="2" fill="#FACC15"/>
+        <ellipse cx="0" cy="27" rx="16" ry="17" fill="url(#tetLanternRed)" stroke="#FDE047" stroke-width="1.4"/>
+        <path d="M-7 11 Q-10 27 -7 43 M7 11 Q10 27 7 43" stroke="#FDE047" stroke-width="1" opacity="0.55" fill="none"/>
+        <rect x="-7" y="42" width="14" height="4" rx="2" fill="#FACC15"/>
+        <line x1="0" y1="46" x2="0" y2="62" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
     </svg>
 
-    <!-- Gentle Falling Snowflakes -->
-    <div class="xmas-snow-layer" aria-hidden="true">
-      <span class="snowflake" style="left:6%; animation-duration:8s; animation-delay:0s; font-size:14px;">❄</span>
-      <span class="snowflake" style="left:15%; animation-duration:11s; animation-delay:-3s; font-size:18px;">❄</span>
-      <span class="snowflake" style="left:24%; animation-duration:9s; animation-delay:-5s; font-size:12px;">•</span>
-      <span class="snowflake" style="left:33%; animation-duration:12s; animation-delay:-2s; font-size:16px;">❄</span>
-      <span class="snowflake" style="left:43%; animation-duration:10s; animation-delay:-6s; font-size:11px;">•</span>
-      <span class="snowflake" style="left:54%; animation-duration:9.5s; animation-delay:-1s; font-size:17px;">❄</span>
-      <span class="snowflake" style="left:64%; animation-duration:13s; animation-delay:-4s; font-size:13px;">•</span>
-      <span class="snowflake" style="left:74%; animation-duration:8.5s; animation-delay:-2.5s; font-size:19px;">❄</span>
-      <span class="snowflake" style="left:84%; animation-duration:11.5s; animation-delay:-7s; font-size:15px;">❄</span>
-      <span class="snowflake" style="left:93%; animation-duration:9.2s; animation-delay:-3.5s; font-size:12px;">•</span>
+    <!-- Gently Drifting Hoa Mai (Golden Apricot) & Hoa Đào (Pink Peach) Blossoms -->
+    <div class="xmas-snow-layer tet-blossom-layer" aria-hidden="true">
+      <span class="snowflake petal-mai" style="left:6%; animation-duration:9s; animation-delay:0s; font-size:17px;">❀</span>
+      <span class="snowflake petal-dao" style="left:15%; animation-duration:11.5s; animation-delay:-3s; font-size:19px;">✿</span>
+      <span class="snowflake petal-gold" style="left:24%; animation-duration:8.8s; animation-delay:-5s; font-size:13px;">✦</span>
+      <span class="snowflake petal-mai" style="left:33%; animation-duration:12s; animation-delay:-2s; font-size:18px;">✿</span>
+      <span class="snowflake petal-dao" style="left:43%; animation-duration:10.2s; animation-delay:-6s; font-size:15px;">❀</span>
+      <span class="snowflake petal-mai" style="left:54%; animation-duration:9.5s; animation-delay:-1s; font-size:19px;">✿</span>
+      <span class="snowflake petal-gold" style="left:64%; animation-duration:13s; animation-delay:-4s; font-size:14px;">✦</span>
+      <span class="snowflake petal-dao" style="left:74%; animation-duration:8.6s; animation-delay:-2.5s; font-size:20px;">❀</span>
+      <span class="snowflake petal-mai" style="left:84%; animation-duration:11.5s; animation-delay:-7s; font-size:17px;">✿</span>
+      <span class="snowflake petal-dao" style="left:93%; animation-duration:9.4s; animation-delay:-3.5s; font-size:16px;">❀</span>
     </div>
 
-    <!-- Giant Background "GLOBAL SUCCESS 11" Typography + Warm Holiday Glow -->
+    <!-- Giant Background "GLOBAL SUCCESS 11" Typography + Warm Golden Tết Aura -->
     <div class="noel-bg-layer" aria-hidden="true">
       <div class="noel-gs-stack">
         <span class="noel-gs-line">GLOBAL</span>
@@ -62,38 +120,55 @@
       <div class="noel-xmas-halo"></div>
     </div>
 
-    <!-- Snow-Dusted Pine Tree Silhouettes at Bottom Corners -->
-    <svg class="xmas-trees-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Snowy ground curve -->
-      <path d="M0 190 Q360 155 720 185 T1440 175 L1440 220 L0 220 Z" fill="rgba(255,255,255,0.14)"/>
-      <!-- Left Pine Cluster -->
-      <polygon points="70,40 15,195 125,195" fill="rgba(7,36,28,0.68)"/>
-      <polygon points="70,40 48,100 92,100" fill="rgba(255,255,255,0.22)"/>
-      <polygon points="155,85 110,200 200,200" fill="rgba(10,48,37,0.58)"/>
-      <polygon points="155,85 138,128 172,128" fill="rgba(255,255,255,0.2)"/>
-      <!-- Right Pine Cluster -->
-      <polygon points="1365,35 1305,195 1425,195" fill="rgba(7,36,28,0.68)"/>
-      <polygon points="1365,35 1342,96 1388,96" fill="rgba(255,255,255,0.22)"/>
-      <polygon points="1275,90 1230,200 1320,200" fill="rgba(10,48,37,0.58)"/>
-      <polygon points="1275,90 1258,132 1292,132" fill="rgba(255,255,255,0.2)"/>
+    <!-- Vietnamese Hoa Mai & Hoa Đào Blossom Branches + Traditional Golden Clouds at Bottom Corners -->
+    <svg class="xmas-trees-svg tet-branches-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Warm auspicious Vietnamese cloud wave -->
+      <path d="M0 192 Q240 164 480 186 T960 182 T1440 176 L1440 220 L0 220 Z" fill="rgba(253,224,71,0.12)"/>
+      <path d="M0 204 Q360 180 720 200 T1440 192 L1440 220 L0 220 Z" fill="rgba(69,10,10,0.42)"/>
+
+      <!-- Left Southern Hoa Mai (Golden Apricot) Branch -->
+      <path d="M-10 218 Q75 142 185 118 Q242 106 286 80" stroke="#451A03" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.72"/>
+      <path d="M88 156 Q116 112 152 84" stroke="#451A03" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+      <path d="M168 122 Q205 144 252 136" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.62"/>
+      <!-- Golden Hoa Mai clusters (left) -->
+      <circle cx="152" cy="84" r="11" fill="#FDE047" opacity="0.92"/><circle cx="152" cy="84" r="4" fill="#DC2626"/>
+      <circle cx="195" cy="112" r="13" fill="#FACC15" opacity="0.94"/><circle cx="195" cy="112" r="4.5" fill="#B91C1C"/>
+      <circle cx="244" cy="96" r="10" fill="#FEF08A" opacity="0.9"/><circle cx="244" cy="96" r="3.5" fill="#DC2626"/>
+      <circle cx="286" cy="80" r="12" fill="#FDE047" opacity="0.95"/><circle cx="286" cy="80" r="4" fill="#DC2626"/>
+      <circle cx="248" cy="136" r="9.5" fill="#FACC15" opacity="0.88"/><circle cx="248" cy="136" r="3" fill="#B91C1C"/>
+      <circle cx="104" cy="128" r="10" fill="#FEF08A" opacity="0.88"/><circle cx="104" cy="128" r="3.5" fill="#DC2626"/>
+      <circle cx="62" cy="166" r="11" fill="#FDE047" opacity="0.86"/><circle cx="62" cy="166" r="3.8" fill="#B91C1C"/>
+
+      <!-- Right Northern Hoa Đào (Pink Peach) Branch -->
+      <path d="M1450 218 Q1365 142 1255 118 Q1198 106 1154 80" stroke="#451A03" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.72"/>
+      <path d="M1352 156 Q1324 112 1288 84" stroke="#451A03" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+      <path d="M1272 122 Q1235 144 1188 136" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.62"/>
+      <!-- Pink Hoa Đào clusters (right) -->
+      <circle cx="1288" cy="84" r="11" fill="#F9A8D4" opacity="0.92"/><circle cx="1288" cy="84" r="4" fill="#FDE047"/>
+      <circle cx="1245" cy="112" r="13" fill="#F472B6" opacity="0.94"/><circle cx="1245" cy="112" r="4.5" fill="#FEF08A"/>
+      <circle cx="1196" cy="96" r="10" fill="#FBCFE8" opacity="0.92"/><circle cx="1196" cy="96" r="3.5" fill="#FACC15"/>
+      <circle cx="1154" cy="80" r="12" fill="#F9A8D4" opacity="0.95"/><circle cx="1154" cy="80" r="4" fill="#FDE047"/>
+      <circle cx="1192" cy="136" r="9.5" fill="#F472B6" opacity="0.88"/><circle cx="1192" cy="136" r="3" fill="#FEF08A"/>
+      <circle cx="1336" cy="128" r="10" fill="#FBCFE8" opacity="0.88"/><circle cx="1336" cy="128" r="3.5" fill="#FACC15"/>
+      <circle cx="1378" cy="166" r="11" fill="#F9A8D4" opacity="0.86"/><circle cx="1378" cy="166" r="3.8" fill="#FDE047"/>
     </svg>
 
-    <!-- Welcome Top Bar: ONLY Logo English 11 (NO Part 1, NO Part 2, NO Menu!) -->
+    <!-- Welcome Top Bar: ONLY Logo English 11 -->
     <header class="noel-topbar">
       <a href="/" class="e11-logo">
         <span class="e11-dots-wrap">
-          <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+          <img src="/tet-hat.svg" alt="Nón lá Tết Việt Nam" class="e11-santa-hat" />
           <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
         </span>
         <span>English 11</span>
       </a>
     </header>
 
-    <!-- Center 3D Santa Fox Mascot -->
+    <!-- Center 3D Vietnamese Tết Fox Mascot -->
     <div class="noel-fox-stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:16;margin-top:calc(-10vh - 22px);" aria-hidden="true">
       <img
-        src="/icons/xmas-fox.png?v=xmas18"
-        alt="Chú cáo 3D mặc trang phục ông già Noel cầm điện thoại"
+        src="/icons/tet-fox.png?v=tet1"
+        alt="Chú cáo 3D mặc áo dài Tết Việt Nam cầm điện thoại và bao lì xì"
         width="480"
         height="480"
         loading="eager"
@@ -106,7 +181,7 @@
 
     <!-- Bottom Welcome CTA + Student Code Input directly on Start Slide -->
     <div class="noel-bottom">
-      <p class="noel-heading">🎄 Chào mừng đến với English 11 — Thầy Lực! ❄️</p>
+      <p class="noel-heading">🏮 Chúc Mừng Năm Mới — English 11 | Thầy Lực! 🌸</p>
       <form id="welcomeCodeForm" class="noel-code-form" autocomplete="off">
         <input
           id="welcomeCodeInput"
@@ -167,7 +242,7 @@
   <!-- Toast Notification -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- ENGLISH 11 SANTA HAT NAVIGATION BAR -->
+  <!-- ENGLISH 11 TẾT VIỆT NAM NAVIGATION BAR -->
   <nav class="brand-topbar no-print" aria-label="Điều hướng chính English 11">
     <div class="topbar-left">
       <button type="button" id="btnBackToHub" class="topbar-back-btn hidden js-only" aria-label="Quay về Màn hình chính" title="Quay về Màn hình chính">
@@ -175,7 +250,7 @@
       </button>
       <a href="#hub" id="topbarLogoLink" class="e11-logo">
         <span class="e11-dots-wrap">
-          <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+          <img src="/tet-hat.svg" alt="Nón lá Tết Việt Nam" class="e11-santa-hat" />
           <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
         </span>
         <span>English 11</span>
@@ -201,7 +276,7 @@
       <div class="drawer-head">
         <a href="#hub" id="drawerLogoLink" class="e11-logo">
           <span class="e11-dots-wrap">
-            <img src="/santa-hat.svg" alt="Nón ông già Noel" class="e11-santa-hat" />
+            <img src="/tet-hat.svg" alt="Nón lá Tết Việt Nam" class="e11-santa-hat" />
             <span class="e11-dots"><span></span><span></span><span></span><span></span></span>
           </span>
           <span>English 11</span>
@@ -229,54 +304,75 @@
     </aside>
   </div>
 
-  <!-- FULL-SCREEN 10-UNIT EXPANDING PILL HUB + CHRISTMAS SNOW & FAIRY LIGHTS -->
+  <!-- FULL-SCREEN 10-UNIT EXPANDING PILL HUB + VIETNAMESE TẾT LANTERNS & BLOSSOMS -->
   <section id="unitHubScreen" class="unit-hub-fullscreen js-only no-print" aria-label="Màn hình chính — 10 Unit Global Success 11">
-    <!-- Twinkling Christmas Fairy String Lights on Main Hub -->
-    <svg class="hub-xmas-lights" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 8 Q150 42 300 12 T600 14 T900 12 T1200 10" stroke="rgba(255,255,255,0.28)" stroke-width="2" fill="none"/>
-      <circle class="bulb b1" cx="75" cy="21" r="5" fill="#FDE047"/>
-      <circle class="bulb b2" cx="170" cy="28" r="5" fill="#F87171"/>
-      <circle class="bulb b3" cx="265" cy="18" r="5" fill="#7DD3FC"/>
-      <circle class="bulb b1" cx="385" cy="22" r="5" fill="#4ADE80"/>
-      <circle class="bulb b2" cx="485" cy="27" r="5" fill="#FDE047"/>
-      <circle class="bulb b3" cx="585" cy="18" r="5" fill="#FCA5A5"/>
-      <circle class="bulb b1" cx="705" cy="22" r="5" fill="#FDE047"/>
-      <circle class="bulb b2" cx="805" cy="27" r="5" fill="#7DD3FC"/>
-      <circle class="bulb b3" cx="905" cy="17" r="5" fill="#EF4444"/>
-      <circle class="bulb b1" cx="1015" cy="22" r="5" fill="#4ADE80"/>
-      <circle class="bulb b2" cx="1120" cy="24" r="5" fill="#FDE047"/>
+    <!-- Hanging Vietnamese Silk Lanterns & Golden Garland on Main Hub -->
+    <svg class="hub-xmas-lights tet-hub-lanterns" viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8 Q150 38 300 12 T600 14 T900 12 T1200 10" stroke="rgba(253,224,71,0.52)" stroke-width="2" fill="none"/>
+      <circle class="bulb b1" cx="75" cy="19" r="4" fill="#FEF08A"/>
+      <circle class="bulb b2" cx="225" cy="21" r="4" fill="#FBBF24"/>
+      <circle class="bulb b3" cx="385" cy="21" r="4" fill="#FEF08A"/>
+      <circle class="bulb b1" cx="585" cy="16" r="4" fill="#FBBF24"/>
+      <circle class="bulb b2" cx="785" cy="21" r="4" fill="#FEF08A"/>
+      <circle class="bulb b3" cx="985" cy="20" r="4" fill="#FBBF24"/>
+      <circle class="bulb b1" cx="1125" cy="19" r="4" fill="#FEF08A"/>
+      <!-- Mini glowing Tết lanterns (clear of top-left logo) -->
+      <g class="tet-lantern l1" transform="translate(275 16)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
+        <ellipse cx="0" cy="19" rx="11" ry="12" fill="#DC2626" stroke="#FDE047" stroke-width="1.2"/>
+        <line x1="0" y1="31" x2="0" y2="42" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l2" transform="translate(475 23)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
+        <ellipse cx="0" cy="19" rx="10" ry="11" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.2"/>
+        <line x1="0" y1="30" x2="0" y2="41" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l3" transform="translate(705 22)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
+        <ellipse cx="0" cy="19" rx="11" ry="12" fill="#DC2626" stroke="#FDE047" stroke-width="1.2"/>
+        <line x1="0" y1="31" x2="0" y2="42" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="tet-lantern l1" transform="translate(1045 23)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#FDE047" stroke-width="1.6"/>
+        <ellipse cx="0" cy="19" rx="10" ry="11" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.2"/>
+        <line x1="0" y1="30" x2="0" y2="41" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+      </g>
     </svg>
 
-    <!-- Gentle Falling Snowflakes & Christmas Sparkles across Full-Screen Hub -->
-    <div class="hub-snow-layer" aria-hidden="true">
-      <span class="snowflake" style="left:4%; animation-duration:9s; animation-delay:0s; font-size:15px;">❄</span>
-      <span class="snowflake" style="left:11%; animation-duration:12s; animation-delay:-4s; font-size:11px;">•</span>
-      <span class="snowflake" style="left:19%; animation-duration:10.5s; animation-delay:-2s; font-size:18px;">❄</span>
-      <span class="snowflake" style="left:27%; animation-duration:13s; animation-delay:-6s; font-size:13px;">✦</span>
-      <span class="snowflake" style="left:36%; animation-duration:9.5s; animation-delay:-1.5s; font-size:16px;">❄</span>
-      <span class="snowflake" style="left:45%; animation-duration:11.5s; animation-delay:-5s; font-size:12px;">•</span>
-      <span class="snowflake" style="left:53%; animation-duration:8.8s; animation-delay:-3s; font-size:19px;">❄</span>
-      <span class="snowflake" style="left:62%; animation-duration:12.5s; animation-delay:-7s; font-size:14px;">❄</span>
-      <span class="snowflake" style="left:70%; animation-duration:10s; animation-delay:-2.5s; font-size:11px;">✦</span>
-      <span class="snowflake" style="left:78%; animation-duration:9.2s; animation-delay:-4.5s; font-size:17px;">❄</span>
-      <span class="snowflake" style="left:86%; animation-duration:11.8s; animation-delay:-1s; font-size:13px;">•</span>
-      <span class="snowflake" style="left:94%; animation-duration:8.6s; animation-delay:-3.8s; font-size:16px;">❄</span>
+    <!-- Gentle Falling Hoa Mai & Hoa Đào Petals across Full-Screen Hub -->
+    <div class="hub-snow-layer tet-blossom-layer" aria-hidden="true">
+      <span class="snowflake petal-mai" style="left:4%; animation-duration:9.5s; animation-delay:0s; font-size:16px;">❀</span>
+      <span class="snowflake petal-gold" style="left:11%; animation-duration:12s; animation-delay:-4s; font-size:12px;">✦</span>
+      <span class="snowflake petal-dao" style="left:19%; animation-duration:10.5s; animation-delay:-2s; font-size:18px;">✿</span>
+      <span class="snowflake petal-mai" style="left:27%; animation-duration:13s; animation-delay:-6s; font-size:15px;">❀</span>
+      <span class="snowflake petal-dao" style="left:36%; animation-duration:9.5s; animation-delay:-1.5s; font-size:17px;">✿</span>
+      <span class="snowflake petal-gold" style="left:45%; animation-duration:11.5s; animation-delay:-5s; font-size:13px;">✦</span>
+      <span class="snowflake petal-mai" style="left:53%; animation-duration:8.8s; animation-delay:-3s; font-size:19px;">✿</span>
+      <span class="snowflake petal-dao" style="left:62%; animation-duration:12.5s; animation-delay:-7s; font-size:15px;">❀</span>
+      <span class="snowflake petal-gold" style="left:70%; animation-duration:10s; animation-delay:-2.5s; font-size:12px;">✦</span>
+      <span class="snowflake petal-mai" style="left:78%; animation-duration:9.2s; animation-delay:-4.5s; font-size:18px;">✿</span>
+      <span class="snowflake petal-dao" style="left:86%; animation-duration:11.8s; animation-delay:-1s; font-size:15px;">❀</span>
+      <span class="snowflake petal-mai" style="left:94%; animation-duration:8.6s; animation-delay:-3.8s; font-size:17px;">✿</span>
     </div>
 
-    <!-- Subtle Snow-Dusted Christmas Pine Corners -->
+    <!-- Subtle Golden Tết Blossom Branches & Clouds at Bottom Corners -->
     <svg class="hub-xmas-pines" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 142 Q360 116 720 138 T1440 130 L1440 160 L0 160 Z" fill="rgba(255,255,255,0.08)"/>
-      <polygon points="55,28 10,148 100,148" fill="rgba(255,255,255,0.09)"/>
-      <polygon points="122,68 88,150 156,150" fill="rgba(255,255,255,0.06)"/>
-      <polygon points="1385,26 1338,148 1432,148" fill="rgba(255,255,255,0.09)"/>
-      <polygon points="1312,68 1278,150 1346,150" fill="rgba(255,255,255,0.06)"/>
+      <path d="M0 144 Q360 118 720 140 T1440 132 L1440 160 L0 160 Z" fill="rgba(253,224,71,0.09)"/>
+      <path d="M-10 158 Q68 96 168 78" stroke="rgba(253,224,71,0.22)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="95" cy="100" r="8" fill="rgba(253,224,71,0.28)"/>
+      <circle cx="140" cy="84" r="9" fill="rgba(250,204,21,0.32)"/>
+      <circle cx="172" cy="76" r="7" fill="rgba(254,240,138,0.28)"/>
+      <path d="M1450 158 Q1372 96 1272 78" stroke="rgba(249,168,212,0.22)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="1345" cy="100" r="8" fill="rgba(249,168,212,0.28)"/>
+      <circle cx="1300" cy="84" r="9" fill="rgba(244,114,182,0.3)"/>
+      <circle cx="1268" cy="76" r="7" fill="rgba(251,207,232,0.28)"/>
     </svg>
 
     <div id="unitCarouselSection" class="unit-stage">
       <div class="unit-stage-top">
         <div id="unitStageNav" class="unit-stage-nav" role="tablist" aria-label="Chọn 1 trong 10 Unit học tập"></div>
         <div class="unit-stage-top-right">
-          <span class="unit-stage-pill">🎄 10 UNITS • GLOBAL SUCCESS 11 ❄️</span>
+          <span class="unit-stage-pill">🏮 10 UNITS • TẾT VIỆT NAM • GLOBAL SUCCESS 11 🌸</span>
           <div class="unit-stage-arrows">
             <button type="button" id="btnUnitPrev" class="unit-arrow-btn" aria-label="Unit trước">←</button>
             <button type="button" id="btnUnitNext" class="unit-arrow-btn" aria-label="Unit tiếp theo">→</button>
@@ -288,7 +384,7 @@
     </div>
   </section>
 
-  <!-- UNIT DETAIL SHELL (Botanical Sage #E5E8CE & #789575 Theme — Opened ONLY when entering a Unit!) -->
+  <!-- UNIT DETAIL SHELL (Lunar New Year Silk Ivory & Lacquer Crimson Theme — Opened ONLY when entering a Unit!) -->
   <div id="unitDetailShell" class="app-shell unit-detail-shell hidden">
     <div class="unit-breadcrumb-bar no-print js-only">
       <button type="button" id="btnBackToHubInline" class="btn-back-hub" aria-label="Quay về Màn hình chính" title="Quay về Màn hình chính">
@@ -1112,7 +1208,7 @@
 
     <footer class="app-footer no-print">
       <p>
-        🌿 <strong>English 11 — Global Success 11</strong> • Bài tập trực tiếp dành cho học sinh khối 11 • GV: <strong>Thầy Lực</strong>
+        🏮 <strong>English 11 — Global Success 11</strong> • Chúc Mừng Năm Mới • Bài tập trực tiếp khối 11 • GV: <strong>Thầy Lực</strong> 🌸
       </p>
     </footer>
     </div><!-- /#unit2Workspace -->
@@ -1126,10 +1222,10 @@
     <button type="button" class="mnav-btn" data-mnav="finish"><span>🏁</span><small>Nộp bài</small></button>
   </nav>
 
-  <script src="/units.js?v=xmas19"></script>
-  <script src="/listening-data.js?v=xmas19"></script>
-  <script src="/vocab-data.js?v=xmas19"></script>
-  <script src="/data.js?v=xmas19"></script>
-  <script src="/app.js?v=xmas19"></script>
+  <script src="/units.js?v=tet1"></script>
+  <script src="/listening-data.js?v=tet1"></script>
+  <script src="/vocab-data.js?v=tet1"></script>
+  <script src="/data.js?v=tet1"></script>
+  <script src="/app.js?v=tet1"></script>
 </body>
 </html>

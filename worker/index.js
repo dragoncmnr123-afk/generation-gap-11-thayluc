@@ -40,6 +40,7 @@ function isMediaPathname(pathname) {
     return true;
   }
   return (
+    pathname === "/tet-hat.svg" ||
     pathname === "/santa-hat.svg" ||
     pathname === "/icon.svg" ||
     pathname === "/404/santa-hat.svg"

@@ -4,38 +4,38 @@
    ========================================================================== */
 
 :root {
-  /* Vibrant Orange Christmas Palette (#FF8233 -> #FDAC55 & #F16524 Accent) */
-  --bg-page: #fff3e8;
+  /* Lunar New Year in Vietnam (Tết Nguyên Đán) — Imperial Crimson, Apricot Gold & Warm Silk Ivory */
+  --bg-page: #fdf5e6;
   --bg-card: #ffffff;
-  --bg-subtle: #fff4ea;
-  --bg-input: #fffaf5;
-  --ink-primary: #231915;
-  --ink-secondary: #5c463b;
-  --ink-muted: #8a7062;
-  --border-soft: #fde2cc;
-  --border-strong: #f8c69d;
+  --bg-subtle: #fff8eb;
+  --bg-input: #fffdf7;
+  --ink-primary: #2a1215;
+  --ink-secondary: #5e3438;
+  --ink-muted: #8c625e;
+  --border-soft: #f5d8a8;
+  --border-strong: #e8b566;
 
-  /* Prompt Orange Signature Tokens */
-  --sky-light: #fdac55;
-  --sky-mid: #ff9642;
-  --sky-main: #ff8233;
-  --sky-dark: #f16524;
-  --sky-soft: #fff1e5;
-  --dock-dark: #2d1e17;
+  /* Tết Crimson & Apricot Gold Signature Tokens */
+  --sky-light: #f59e0b;
+  --sky-mid: #dc2626;
+  --sky-main: #c81e2b;
+  --sky-dark: #991b1b;
+  --sky-soft: #fef2f2;
+  --dock-dark: #450a0a;
 
-  /* Part 1 (Gerund) — Signature Tangerine */
-  --retro-main: #f16524;
-  --retro-dark: #c94b12;
-  --retro-soft: #fff0e5;
-  --retro-ochre: #f59e0b;
-  --retro-ochre-soft: #fff8e6;
+  /* Part 1 (Gerund) — Lacquer Vermilion */
+  --retro-main: #c81e2b;
+  --retro-dark: #991b1b;
+  --retro-soft: #fef2f2;
+  --retro-ochre: #d97706;
+  --retro-ochre-soft: #fffbeb;
 
-  /* Part 2 (Modal Verbs) — Warm Sunset Coral / Amber */
-  --modern-main: #ff8233;
-  --modern-dark: #d95214;
-  --modern-soft: #fff3e6;
-  --bridge-teal: #f16524;
-  --bridge-teal-soft: #fff0e5;
+  /* Part 2 (Modal Verbs) — Imperial Apricot Gold / Crimson */
+  --modern-main: #b91c1c;
+  --modern-dark: #7f1d1d;
+  --modern-soft: #fff7ed;
+  --bridge-teal: #b91c1c;
+  --bridge-teal-soft: #fef3c7;
 
   /* Semantic Status */
   --ok-main: #15996c;
@@ -57,9 +57,9 @@
   --radius-sm: 14px;
   --radius-md: 22px;
   --radius-lg: 30px;
-  --shadow-sm: 0 4px 14px rgba(241, 101, 36, 0.08);
-  --shadow-md: 0 12px 32px rgba(241, 101, 36, 0.14);
-  --shadow-lg: 0 20px 48px rgba(241, 101, 36, 0.18);
+  --shadow-sm: 0 4px 14px rgba(153, 27, 27, 0.09);
+  --shadow-md: 0 12px 32px rgba(153, 27, 27, 0.14);
+  --shadow-lg: 0 20px 48px rgba(127, 29, 29, 0.2);
 }
 
 *,
@@ -79,9 +79,9 @@ body {
   color: var(--ink-primary);
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(255, 130, 51, 0.22) 0%, transparent 38%),
-    radial-gradient(circle at 88% 10%, rgba(253, 172, 85, 0.26) 0%, transparent 40%),
-    linear-gradient(180deg, #ffdfb8 0%, #fff2e4 32%, #fffaf5 100%);
+    radial-gradient(circle at 12% 6%, rgba(220, 38, 38, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 88% 10%, rgba(245, 158, 11, 0.22) 0%, transparent 40%),
+    linear-gradient(180deg, #fce8c5 0%, #fdf5e6 34%, #fffbf2 100%);
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: clip;
@@ -267,7 +267,7 @@ html.no-js #completionSection.hidden {
   }
 }
 
-/* Top Era Ribbon & English 11 Santa Hat Navbar */
+/* Top Era Ribbon & English 11 Vietnamese Tết Navbar */
 .era-ribbon {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -275,8 +275,8 @@ html.no-js #completionSection.hidden {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #ffffff;
-  background: linear-gradient(90deg, #f16524 0%, #ff8233 50%, #fdac55 100%);
+  color: #fffbeb;
+  background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 50%, #d97706 100%);
   padding: 7px 18px;
   gap: 12px;
 }
@@ -284,13 +284,14 @@ html.no-js #completionSection.hidden {
 .brand-topbar {
   position: relative;
   z-index: 30;
-  background: linear-gradient(90deg, #ff8233 0%, #ff9743 100%);
+  background: linear-gradient(90deg, #8b0e18 0%, #c81e2b 58%, #b91c1c 100%);
+  border-bottom: 2px solid rgba(253, 224, 71, 0.38);
   padding: 14px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 4px 16px rgba(241, 101, 36, 0.18);
+  box-shadow: 0 4px 18px rgba(127, 29, 29, 0.24);
 }
 
 .e11-logo {
@@ -315,13 +316,13 @@ html.no-js #completionSection.hidden {
 .e11-santa-hat {
   position: absolute;
   top: -15px;
-  left: -10px;
-  width: 30px;
-  height: 25px;
+  left: -8px;
+  width: 32px;
+  height: 26px;
   object-fit: contain;
-  transform: rotate(-12deg);
+  transform: rotate(-10deg);
   pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(124, 45, 18, 0.25));
+  filter: drop-shadow(0 2px 4px rgba(69, 10, 10, 0.35));
 }
 
 .e11-dots {
@@ -334,7 +335,7 @@ html.no-js #completionSection.hidden {
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: #ffffff;
+  background: #fef08a;
   display: block;
 }
 
@@ -353,31 +354,32 @@ html.no-js #completionSection.hidden {
 .topbar-pill {
   padding: 7px 15px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #f16524;
+  background: #fffbeb;
+  color: #991b1b;
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
+  border: 1px solid rgba(253, 224, 71, 0.55);
   transition: opacity 0.18s, transform 0.15s;
   white-space: nowrap;
 }
 
 .topbar-pill:hover {
-  opacity: 0.92;
+  opacity: 0.94;
   transform: translateY(-1px);
 }
 
 .topbar-pill.active {
-  background: #2d1e17;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(45, 30, 23, 0.25);
+  background: #450a0a;
+  color: #fef08a;
+  box-shadow: 0 4px 12px rgba(69, 10, 10, 0.3);
 }
 
 .topbar-menu-btn {
   appearance: none;
-  border: none;
-  background: #f16524;
-  color: #ffffff;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  background: #991b1b;
+  color: #fffbeb;
   border-radius: 999px;
   padding: 9px 18px;
   font-family: var(--font-sans);
@@ -387,7 +389,7 @@ html.no-js #completionSection.hidden {
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(180, 58, 10, 0.24);
+  box-shadow: 0 4px 12px rgba(69, 10, 10, 0.28);
   transition: opacity 0.18s, transform 0.15s;
 }
 
@@ -2195,7 +2197,8 @@ html.no-js #completionSection.hidden {
 }
 
 /* ==========================================================================
-   FESTIVE XMAS WELCOME SCREEN ("GLOBAL SUCCESS 11" + 3D SANTA FOX + SNOW!)
+   FESTIVE LUNAR NEW YEAR IN VIETNAM (TẾT NGUYÊN ĐÁN) WELCOME SCREEN
+   ("GLOBAL SUCCESS 11" + 3D TẾT FOX + HỘI AN LANTERNS + HOA MAI & HOA ĐÀO!)
    ========================================================================== */
 html.no-js .noel-welcome {
   display: none !important;
@@ -2212,10 +2215,10 @@ html.no-js .noel-welcome {
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(circle at 50% 42%, rgba(220, 38, 38, 0.34) 0%, transparent 48%),
-    radial-gradient(circle at 18% 22%, rgba(253, 224, 71, 0.14) 0%, transparent 36%),
-    radial-gradient(circle at 84% 24%, rgba(253, 224, 71, 0.12) 0%, transparent 36%),
-    linear-gradient(180deg, #0a2d24 0%, #114737 46%, #185c45 80%, #0b2920 100%);
+    radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 18% 20%, rgba(254, 240, 138, 0.16) 0%, transparent 36%),
+    radial-gradient(circle at 84% 22%, rgba(244, 114, 182, 0.14) 0%, transparent 36%),
+    linear-gradient(180deg, #590810 0%, #8f111d 46%, #b51722 80%, #4c070e 100%);
   opacity: 1;
   transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2226,19 +2229,19 @@ html.no-js .noel-welcome {
   pointer-events: none;
 }
 
-/* Twinkling Fairy String Lights */
+/* Hanging Vietnamese Silk Lanterns & Golden Garland */
 .xmas-lights-svg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 62px;
+  height: 92px;
   pointer-events: none;
   z-index: 15;
 }
 
 .xmas-lights-svg .bulb {
-  filter: drop-shadow(0 0 7px currentColor);
+  filter: drop-shadow(0 0 7px rgba(254, 240, 138, 0.9));
   animation: xmasTwinkle 2.2s ease-in-out infinite alternate;
 }
 
@@ -2250,12 +2253,36 @@ html.no-js .noel-welcome {
   animation-delay: 1.4s;
 }
 
+.tet-lantern {
+  filter: drop-shadow(0 6px 12px rgba(250, 204, 21, 0.35));
+  animation: tetLanternGlow 3.2s ease-in-out infinite alternate;
+}
+
+.tet-lantern.l2 {
+  animation-delay: 0.9s;
+}
+
+.tet-lantern.l3 {
+  animation-delay: 1.7s;
+}
+
+@keyframes tetLanternGlow {
+  0% {
+    opacity: 0.86;
+    filter: drop-shadow(0 4px 8px rgba(250, 204, 21, 0.25));
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 8px 18px rgba(254, 240, 138, 0.62));
+  }
+}
+
 @keyframes xmasTwinkle {
   0% { opacity: 0.45; transform: scale(0.92); }
   100% { opacity: 1; transform: scale(1.08); }
 }
 
-/* Falling Snowflakes */
+/* Gently Drifting Hoa Mai & Hoa Đào Blossom Petals */
 .xmas-snow-layer {
   position: absolute;
   inset: 0;
@@ -2267,10 +2294,25 @@ html.no-js .noel-welcome {
 .snowflake {
   position: absolute;
   top: -10%;
-  color: rgba(255, 255, 255, 0.82);
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  color: rgba(254, 240, 138, 0.9);
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
   animation: snowFall linear infinite;
   user-select: none;
+}
+
+.snowflake.petal-mai {
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.72);
+}
+
+.snowflake.petal-dao {
+  color: #fbcfe8;
+  text-shadow: 0 0 10px rgba(244, 114, 182, 0.68);
+}
+
+.snowflake.petal-gold {
+  color: #fef9c3;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
 }
 
 @keyframes snowFall {
@@ -2279,13 +2321,17 @@ html.no-js .noel-welcome {
     opacity: 0;
   }
   10% {
-    opacity: 0.85;
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(55vh) translateX(-18px) rotate(180deg);
+    opacity: 0.88;
   }
   90% {
-    opacity: 0.75;
+    opacity: 0.78;
   }
   100% {
-    transform: translateY(112vh) translateX(26px) rotate(360deg);
+    transform: translateY(112vh) translateX(28px) rotate(360deg);
     opacity: 0;
   }
 }
@@ -2310,14 +2356,14 @@ html.no-js .noel-welcome {
   text-align: center;
   width: 100%;
   margin-top: -10vh;
-  opacity: 0.33;
+  opacity: 0.28;
   mask-image: linear-gradient(to bottom, black 58%, transparent 98%);
   -webkit-mask-image: linear-gradient(to bottom, black 58%, transparent 98%);
 }
 
 .noel-gs-line {
   display: block;
-  color: #ffffff;
+  color: #fef08a;
   font-family: "Inter", var(--font-sans);
   font-weight: 900;
   line-height: 0.94;
@@ -2326,7 +2372,7 @@ html.no-js .noel-welcome {
   white-space: nowrap;
   user-select: none;
   font-size: clamp(46px, 13.6vw, 220px);
-  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.18);
+  text-shadow: 0 6px 30px rgba(69, 10, 10, 0.35);
 }
 
 .noel-xmas-halo {
@@ -2334,18 +2380,18 @@ html.no-js .noel-welcome {
   width: clamp(280px, 46vw, 520px);
   height: clamp(300px, 56vh, 540px);
   border-radius: 9999px;
-  background: radial-gradient(ellipse closest-side, rgba(255, 248, 225, 0.34) 0%, rgba(253, 224, 71, 0.14) 52%, transparent 100%);
+  background: radial-gradient(ellipse closest-side, rgba(254, 240, 138, 0.42) 0%, rgba(251, 191, 36, 0.18) 52%, transparent 100%);
   margin-top: -5vh;
 }
 
-/* Snow-Dusted Pine Trees */
+/* Vietnamese Hoa Mai & Hoa Đào Blossom Branches Silhouette */
 .xmas-trees-svg {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 22vh;
-  max-height: 210px;
+  max-height: 215px;
   pointer-events: none;
   z-index: 8;
 }
@@ -2366,7 +2412,7 @@ html.no-js .noel-welcome {
   }
 }
 
-/* Center 3D Santa Fox Mascot */
+/* Center 3D Vietnamese Tết Fox Mascot */
 .noel-fox-stage {
   position: absolute;
   inset: 0;
@@ -2386,7 +2432,7 @@ html.no-js .noel-welcome {
   opacity: 1;
   will-change: transform;
   transform-origin: center bottom;
-  filter: drop-shadow(0 20px 28px rgba(4, 24, 18, 0.45));
+  filter: drop-shadow(0 22px 30px rgba(69, 10, 10, 0.5));
   animation: xmasFoxEnter 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, xmasFoxFloat 3.6s 0.65s ease-in-out infinite;
 }
 
@@ -2439,10 +2485,10 @@ html.no-js .noel-welcome {
 
 .noel-heading {
   margin: 0 0 12px;
-  color: #ffffff;
+  color: #fef9c3;
   font-size: clamp(0.92rem, 2.2vw, 1.4rem);
-  font-weight: 700;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  font-weight: 800;
+  text-shadow: 0 2px 14px rgba(69, 10, 10, 0.55);
 }
 
 .noel-code-form {
@@ -2452,13 +2498,13 @@ html.no-js .noel-welcome {
   gap: 10px;
   width: 100%;
   max-width: 500px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(69, 10, 10, 0.42);
+  border: 1.5px solid rgba(253, 224, 71, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 7px;
   border-radius: 9999px;
-  box-shadow: 0 14px 36px rgba(4, 24, 18, 0.36);
+  box-shadow: 0 14px 36px rgba(69, 10, 10, 0.45), 0 0 22px rgba(250, 204, 21, 0.16);
 }
 
 .noel-code-input {
@@ -2466,8 +2512,8 @@ html.no-js .noel-welcome {
   min-width: 0;
   appearance: none;
   border: none;
-  background: rgba(255, 255, 255, 0.96);
-  color: #1e293b;
+  background: rgba(255, 251, 235, 0.98);
+  color: #2a1215;
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 800;
@@ -2485,45 +2531,45 @@ html.no-js .noel-welcome {
   letter-spacing: 0;
   font-weight: 600;
   font-size: 0.88rem;
-  color: #64748b;
+  color: #7c544b;
 }
 
 .noel-code-input:focus {
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55);
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65);
 }
 
 .noel-code-error {
   margin: 10px 0 0;
   padding: 7px 14px;
   border-radius: 9999px;
-  background: rgba(153, 27, 27, 0.92);
-  border: 1px solid rgba(254, 202, 202, 0.55);
-  color: #ffffff;
+  background: rgba(69, 10, 10, 0.94);
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  color: #fef9c3;
   font-size: 0.82rem;
   font-weight: 700;
   max-width: 520px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 .noel-start-btn {
   appearance: none;
-  border: 2px solid rgba(254, 240, 138, 0.72);
+  border: 2px solid #fef9c3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 13px 26px;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #7c0c16;
   font-family: var(--font-sans);
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 900;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.45), 0 0 18px rgba(253, 224, 71, 0.2);
+  box-shadow: 0 8px 24px rgba(180, 83, 9, 0.45), 0 0 20px rgba(253, 224, 71, 0.36);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
@@ -2550,8 +2596,8 @@ html.no-js .noel-welcome {
 
 .noel-start-btn:hover {
   transform: scale(1.06);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 34px rgba(185, 28, 28, 0.55), 0 0 28px rgba(253, 224, 71, 0.35);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px rgba(180, 83, 9, 0.55), 0 0 30px rgba(254, 240, 138, 0.55);
 }
 
 .noel-start-btn:active {
@@ -4269,7 +4315,7 @@ html.no-js .chibi-splash {
 }
 
 /* ==========================================================================
-   FULL-SCREEN 5-UNIT HUB MODE & BOTANICAL SAGE UNIT MODE (#E5E8CE & #789575)
+   FULL-SCREEN 10-UNIT HUB MODE & TẾT VIỆT NAM SILK-AND-CRIMSON UNIT MODE
    ========================================================================== */
 .topbar-left {
   display: flex;
@@ -4280,9 +4326,9 @@ html.no-js .chibi-splash {
 
 .topbar-back-btn {
   appearance: none;
-  border: 1.5px solid rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  border: 1.5px solid rgba(254, 240, 138, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fffbeb;
   border-radius: 999px;
   padding: 7px 13px;
   font-family: var(--font-sans);
@@ -4297,55 +4343,58 @@ html.no-js .chibi-splash {
 }
 
 .topbar-back-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.28);
   transform: translateX(-1px);
 }
 
-/* Menu Drawer Theme (Sage Forest for Units 6–10) */
+/* Menu Drawer Theme (Imperial Tết Crimson & Gold) */
 .drawer-panel {
-  background: linear-gradient(155deg, #4b6848 0%, #789575 100%);
+  background: linear-gradient(155deg, #6e0b14 0%, #a51420 55%, #88101a 100%);
+  border-left: 2px solid rgba(253, 224, 71, 0.35);
 }
 
 .drawer-cta {
-  color: #415d3e;
+  color: #7c0c16;
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
 }
 
 .drawer-switch-btn {
   margin-top: 8px;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px dashed rgba(253, 224, 71, 0.45);
 }
 
-/* MODE A: FULL-SCREEN 5-UNIT HUB (Silky smooth background-color shift per Unit!) */
+/* MODE A: FULL-SCREEN 10-UNIT HUB (Silky smooth background-color shift per Unit!) */
 body.mode-hub {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: #122b34;
+  background-color: #7c0e19;
   background-image:
-    radial-gradient(circle at 50% 16%, rgba(255, 255, 255, 0.14) 0%, transparent 56%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.34) 100%);
+    radial-gradient(circle at 50% 16%, rgba(254, 240, 138, 0.16) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(45, 4, 8, 0.38) 100%);
   transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   padding-bottom: 0 !important;
 }
 
 body.mode-hub .brand-topbar {
   background: transparent;
+  border-bottom: none;
   box-shadow: none;
   padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 8px;
 }
 
 body.mode-hub .topbar-menu-btn {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(69, 10, 10, 0.32);
+  border: 1px solid rgba(253, 224, 71, 0.42);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: none;
 }
 
 body.mode-hub .topbar-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(153, 27, 27, 0.48);
 }
 
 body.mode-hub .mobile-app-nav {
@@ -4370,11 +4419,11 @@ body.mode-hub .unit-stage {
   justify-content: space-between;
   margin: 0;
   max-height: 690px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 251, 235, 0.065);
+  border: 1px solid rgba(253, 224, 71, 0.24);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 30px 64px -20px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 64px -20px rgba(45, 4, 8, 0.5), inset 0 1px 0 rgba(254, 240, 138, 0.22);
 }
 
 body.mode-hub .unit-pill-track {
@@ -4432,55 +4481,56 @@ body.mode-hub .unit-pill-track {
   }
 }
 
-/* MODE B: INSIDE ANY UNIT — BOTANICAL SAGE & CREAM (#E5E8CE & #789575) */
+/* MODE B: INSIDE ANY UNIT — VIETNAMESE TẾT SILK PAPER, LACQUER CRIMSON & GOLD */
 body.mode-unit {
-  --bg-page: #e5e8ce;
-  --bg-subtle: #eff2df;
-  --bg-input: #f7f9ef;
-  --ink-primary: #1f2b1e;
-  --ink-secondary: #435441;
-  --ink-muted: #657863;
-  --border-soft: rgba(120, 149, 117, 0.28);
-  --border-strong: rgba(120, 149, 117, 0.5);
-  --sky-light: #e5e8ce;
-  --sky-mid: #9bb397;
-  --sky-main: #789575;
-  --sky-dark: #587455;
-  --sky-soft: #eef2df;
-  --dock-dark: #334731;
-  --retro-main: #789575;
-  --retro-dark: #4c6949;
-  --retro-soft: #edf1de;
-  --modern-main: #789575;
-  --modern-dark: #4c6949;
-  --modern-soft: #edf1de;
-  --bridge-teal: #587455;
-  --bridge-teal-soft: #e5e8ce;
-  --shadow-sm: 0 4px 14px rgba(61, 86, 59, 0.1);
-  --shadow-md: 0 12px 30px rgba(61, 86, 59, 0.15);
-  --shadow-lg: 0 20px 44px rgba(61, 86, 59, 0.2);
+  --bg-page: #fbf2e1;
+  --bg-subtle: #fff8eb;
+  --bg-input: #fffdf7;
+  --ink-primary: #2a1215;
+  --ink-secondary: #5c3135;
+  --ink-muted: #8a5e5a;
+  --border-soft: rgba(185, 28, 28, 0.22);
+  --border-strong: rgba(217, 119, 6, 0.48);
+  --sky-light: #fef3c7;
+  --sky-mid: #dc2626;
+  --sky-main: #b91c1c;
+  --sky-dark: #88131a;
+  --sky-soft: #fff7ed;
+  --dock-dark: #5c0b13;
+  --retro-main: #b91c1c;
+  --retro-dark: #7f1d1d;
+  --retro-soft: #fef2f2;
+  --modern-main: #b91c1c;
+  --modern-dark: #7f1d1d;
+  --modern-soft: #fffbeb;
+  --bridge-teal: #b45309;
+  --bridge-teal-soft: #fef3c7;
+  --shadow-sm: 0 4px 14px rgba(136, 19, 26, 0.09);
+  --shadow-md: 0 12px 30px rgba(136, 19, 26, 0.14);
+  --shadow-lg: 0 20px 44px rgba(127, 29, 29, 0.19);
 
-  background-color: #e5e8ce;
+  background-color: #fbf2e1;
   background-image:
-    radial-gradient(circle at 14% 6%, rgba(120, 149, 117, 0.25) 0%, transparent 40%),
-    radial-gradient(circle at 88% 12%, rgba(229, 232, 206, 0.9) 0%, transparent 44%),
-    linear-gradient(180deg, #e5e8ce 0%, #dce3c6 52%, #789575 100%);
+    radial-gradient(circle at 12% 6%, rgba(220, 38, 38, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 10%, rgba(250, 204, 21, 0.22) 0%, transparent 44%),
+    linear-gradient(180deg, #fdf3de 0%, #fae8c8 56%, #f5d8a8 100%);
   background-attachment: fixed;
 }
 
 body.mode-unit .brand-topbar {
-  background: linear-gradient(90deg, #5f7b5c 0%, #789575 100%);
-  box-shadow: 0 4px 16px rgba(55, 79, 53, 0.22);
+  background: linear-gradient(90deg, #7c0c16 0%, #b91c1c 56%, #991b1b 100%);
+  border-bottom: 2px solid rgba(253, 224, 71, 0.48);
+  box-shadow: 0 4px 18px rgba(124, 12, 22, 0.25);
 }
 
 body.mode-unit .topbar-menu-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(254, 240, 138, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.45);
   box-shadow: none;
 }
 
 body.mode-unit .topbar-menu-btn:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(254, 240, 138, 0.28);
 }
 
 body.mode-unit:not(.in-unit-2) .mobile-app-nav {
@@ -4488,112 +4538,113 @@ body.mode-unit:not(.in-unit-2) .mobile-app-nav {
 }
 
 body.mode-unit .mobile-app-nav {
-  background: #2f442d;
-  box-shadow: 0 12px 30px rgba(34, 52, 32, 0.35);
+  background: #5c0b13;
+  border: 1px solid rgba(253, 224, 71, 0.28);
+  box-shadow: 0 12px 30px rgba(69, 10, 10, 0.38);
 }
 
 body.mode-unit .mnav-btn.mnav-active,
 body.mode-unit .mnav-btn:active {
-  background: rgba(229, 232, 206, 0.22);
-  color: #e5e8ce;
+  background: rgba(253, 224, 71, 0.22);
+  color: #fef08a;
 }
 
 body.mode-unit .hero-card {
-  background: linear-gradient(180deg, #789575 0%, #98b194 58%, #ffffff 58%);
-  border-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #991b1b 0%, #c81e2b 58%, #ffffff 58%);
+  border-color: rgba(253, 224, 71, 0.55);
 }
 
 body.mode-unit .hero-card .pill-retro,
 body.mode-unit .hero-card .pill-bridge,
 body.mode-unit .hero-card .pill-modern {
-  color: #466143;
+  color: #88131a;
 }
 
 body.mode-unit .student-profile-card {
-  border-color: rgba(120, 149, 117, 0.42);
-  border-top: 5px solid #789575;
-  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(217, 119, 6, 0.38);
+  border-top: 5px solid #b91c1c;
+  background: rgba(255, 253, 247, 0.96);
 }
 
 body.mode-unit .profile-avatar {
-  background: linear-gradient(135deg, #567353 0%, #789575 100%);
-  box-shadow: 0 8px 18px rgba(86, 115, 83, 0.28);
+  background: linear-gradient(135deg, #88131a 0%, #c81e2b 100%);
+  box-shadow: 0 8px 18px rgba(153, 27, 27, 0.28);
 }
 
 body.mode-unit .profile-eyebrow {
-  color: #537050;
+  color: #991b1b;
 }
 
 body.mode-unit .profile-chip-class {
-  background: #edf1de;
-  color: #425c3f;
-  border-color: rgba(120, 149, 117, 0.42);
+  background: #fef3c7;
+  color: #92400e;
+  border-color: rgba(217, 119, 6, 0.42);
 }
 
 body.mode-unit .profile-chip-code {
-  background: #f5f7ea;
-  color: #425c3f;
-  border-color: rgba(120, 149, 117, 0.42);
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: rgba(185, 28, 28, 0.35);
 }
 
 body.mode-unit .profile-progress-track {
-  background: #e5e8ce;
+  background: #fde68a;
 }
 
 body.mode-unit .profile-progress-fill {
-  background: linear-gradient(90deg, #789575 0%, #4b6d48 100%);
+  background: linear-gradient(90deg, #b91c1c 0%, #f59e0b 100%);
 }
 
 body.mode-unit .section-gerund .section-header,
 body.mode-unit .section-modal .section-header {
-  background: linear-gradient(135deg, #ffffff 0%, #f4f6e8 100%);
-  border-left: 6px solid #789575;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border-left: 6px solid #b91c1c;
 }
 
 body.mode-unit .btn-primary,
 body.mode-unit .btn-accent {
-  background: linear-gradient(135deg, #62805f 0%, #789575 100%);
-  box-shadow: 0 6px 16px rgba(98, 128, 95, 0.3);
+  background: linear-gradient(135deg, #991b1b 0%, #c81e2b 100%);
+  box-shadow: 0 6px 16px rgba(153, 27, 27, 0.3);
 }
 
 body.mode-unit .btn-primary:hover,
 body.mode-unit .btn-accent:hover {
-  background: #526f4f;
+  background: #7f1d1d;
 }
 
 body.mode-unit .btn-ghost {
   background: #ffffff;
-  color: #4b6948;
-  border-color: rgba(120, 149, 117, 0.55);
+  color: #88131a;
+  border-color: rgba(185, 28, 28, 0.4);
 }
 
 body.mode-unit .btn-ghost:hover {
-  background: #eef2df;
-  border-color: #5e7c5b;
-  color: #364e34;
+  background: #fffbeb;
+  border-color: #b91c1c;
+  color: #7f1d1d;
 }
 
 body.mode-unit .btn-teal {
-  background: #334731;
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
 }
 
 body.mode-unit .u044-it.open .u044-n,
 body.mode-unit .u044-next-link,
 body.mode-unit .u044-cue-tag {
-  color: #4b6948;
+  color: #991b1b;
 }
 
 body.mode-unit .u044-cue-tag {
-  background: #e5e8ce;
+  background: #fef3c7;
 }
 
-/* Profile inline score pill (clean replacement after removing Gerund/Modal boxes) */
+/* Profile inline score pill */
 .profile-score-inline {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #f4f6e9;
-  border: 1px solid rgba(120, 149, 117, 0.36);
+  background: #fffbeb;
+  border: 1px solid rgba(217, 119, 6, 0.38);
   padding: 6px 13px;
   border-radius: 999px;
 }
@@ -4614,9 +4665,9 @@ body.mode-unit .u044-cue-tag {
 
 .btn-back-hub {
   appearance: none;
-  border: 1.5px solid rgba(120, 149, 117, 0.48);
-  background: rgba(255, 255, 255, 0.9);
-  color: #3d563b;
+  border: 1.5px solid rgba(185, 28, 28, 0.38);
+  background: rgba(255, 253, 247, 0.92);
+  color: #88131a;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 800;
@@ -4626,7 +4677,7 @@ body.mode-unit .u044-cue-tag {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(61, 86, 59, 0.1);
+  box-shadow: 0 4px 12px rgba(136, 19, 26, 0.1);
   transition: transform 0.16s, background 0.16s;
 }
 
@@ -4640,22 +4691,22 @@ body.mode-unit .u044-cue-tag {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #3d563b;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(120, 149, 117, 0.35);
+  color: #88131a;
+  background: rgba(255, 251, 235, 0.88);
+  border: 1px solid rgba(217, 119, 6, 0.38);
   padding: 6px 13px;
   border-radius: 999px;
 }
 
-/* Unit Placeholder Card (Units 1, 3, 4, 5, 6–10) */
+/* Unit Placeholder Card (Units 1, 3, 4, 5, 7–10) */
 .unit-placeholder-card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1.5px solid rgba(120, 149, 117, 0.38);
-  border-top: 5px solid #789575;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  border-top: 5px solid #b91c1c;
   border-radius: 26px;
   padding: 40px 26px;
   text-align: center;
-  box-shadow: 0 18px 42px rgba(55, 79, 53, 0.14);
+  box-shadow: 0 18px 42px rgba(127, 29, 29, 0.13);
   margin-bottom: 28px;
 }
 
@@ -4671,8 +4722,8 @@ body.mode-unit .u044-cue-tag {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #466143;
-  background: #e5e8ce;
+  color: #991b1b;
+  background: #fef3c7;
   padding: 5px 14px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -4682,14 +4733,14 @@ body.mode-unit .u044-cue-tag {
   margin: 0 0 10px;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   font-weight: 900;
-  color: #243322;
+  color: #2a1215;
 }
 
 .placeholder-desc {
   max-width: 540px;
   margin: 0 auto 22px;
   font-size: 0.94rem;
-  color: #4b5e49;
+  color: #5c3135;
   line-height: 1.6;
 }
 
@@ -4701,7 +4752,7 @@ body.mode-unit .u044-cue-tag {
 }
 
 /* ==========================================================================
-   10-UNIT FULL-SCREEN HUB + SCROLLABLE 10-UNIT MENU + CHRISTMAS SNOW & LIGHTS
+   10-UNIT FULL-SCREEN HUB + SCROLLABLE 10-UNIT MENU + TẾT LANTERNS & BLOSSOMS
    ========================================================================== */
 .drawer-nav-10 {
   flex: 1;
@@ -4722,21 +4773,21 @@ body.mode-unit .u044-cue-tag {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(254, 240, 138, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.42);
 }
 
 .drawer-ready-tag {
   font-size: 0.72rem;
   font-weight: 800;
-  background: #ffffff;
-  color: #3f5c3c;
+  background: #fef08a;
+  color: #7c0c16;
   padding: 2px 8px;
   border-radius: 999px;
   flex-shrink: 0;
 }
 
-/* Christmas Decorations Layer on Full-Screen Main Hub */
+/* Vietnamese Tết Decorations Layer on Full-Screen Main Hub */
 .unit-hub-fullscreen {
   position: relative;
   max-width: 1200px;
@@ -4747,14 +4798,14 @@ body.mode-unit .u044-cue-tag {
   top: 0;
   left: 0;
   width: 100%;
-  height: 54px;
+  height: 70px;
   pointer-events: none;
   z-index: 6;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .hub-xmas-lights .bulb {
-  filter: drop-shadow(0 0 7px currentColor);
+  filter: drop-shadow(0 0 7px rgba(254, 240, 138, 0.9));
   animation: xmasTwinkle 2.2s ease-in-out infinite alternate;
 }
 
@@ -4772,7 +4823,7 @@ body.mode-unit .u044-cue-tag {
   pointer-events: none;
   overflow: hidden;
   z-index: 15;
-  opacity: 0.75;
+  opacity: 0.82;
 }
 
 .hub-xmas-pines {
@@ -4780,7 +4831,7 @@ body.mode-unit .u044-cue-tag {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 120px;
+  height: 128px;
   pointer-events: none;
   z-index: 3;
 }
@@ -5045,9 +5096,9 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 
 .unit-skill-tab {
   appearance: none;
-  border: 1.5px solid rgba(120, 149, 117, 0.36);
-  background: rgba(255, 255, 255, 0.92);
-  color: #364b34;
+  border: 1.5px solid rgba(185, 28, 28, 0.25);
+  background: rgba(255, 253, 247, 0.94);
+  color: #6b1d24;
   border-radius: 18px;
   padding: 12px 12px;
   font-family: var(--font-sans);
@@ -5058,7 +5109,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   justify-content: center;
   gap: 7px;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(55, 79, 53, 0.08);
+  box-shadow: 0 6px 16px rgba(136, 19, 26, 0.08);
   transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
   position: relative;
   min-width: 0;
@@ -5067,14 +5118,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .unit-skill-tab:hover {
   transform: translateY(-2px);
   background: #ffffff;
-  border-color: #789575;
+  border-color: #b91c1c;
 }
 
 .unit-skill-tab.active {
-  background: linear-gradient(135deg, #567353 0%, #789575 100%);
-  color: #ffffff;
-  border-color: #4b6848;
-  box-shadow: 0 12px 24px -8px rgba(64, 92, 61, 0.45);
+  background: linear-gradient(135deg, #88131a 0%, #c81e2b 100%);
+  color: #fffbeb;
+  border-color: #f59e0b;
+  box-shadow: 0 12px 24px -8px rgba(153, 27, 27, 0.45);
 }
 
 .uskill-icon {
@@ -5094,14 +5145,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
-  background: #e5e8ce;
-  color: #3a5238;
+  background: #fef3c7;
+  color: #991b1b;
   flex-shrink: 0;
 }
 
 .unit-skill-tab.active .uskill-badge {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: rgba(254, 240, 138, 0.24);
+  color: #fef9c3;
 }
 
 @media (max-width: 700px) {
@@ -5130,12 +5181,12 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 }
 
 .dict-hero-card {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1.5px solid rgba(120, 149, 117, 0.4);
-  border-top: 5px solid #789575;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  border-top: 5px solid #b91c1c;
   border-radius: 24px;
   padding: 22px 22px 18px;
-  box-shadow: 0 14px 34px rgba(55, 79, 53, 0.12);
+  box-shadow: 0 14px 34px rgba(136, 19, 26, 0.11);
 }
 
 .dict-hero-top {
@@ -5152,8 +5203,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #496646;
-  background: #e5e8ce;
+  color: #991b1b;
+  background: #fef3c7;
   padding: 4px 12px;
   border-radius: 999px;
   margin-bottom: 8px;
@@ -5163,14 +5214,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   margin: 0 0 6px;
   font-size: clamp(1.25rem, 2.8vw, 1.65rem);
   font-weight: 900;
-  color: #213020;
+  color: #2a1215;
   line-height: 1.25;
 }
 
 .dict-subtitle {
   margin: 0;
   font-size: 0.88rem;
-  color: #4d604b;
+  color: #5c3135;
   line-height: 1.55;
   max-width: 660px;
 }
@@ -5179,8 +5230,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  background: #f3f5e6;
-  border: 1.5px solid rgba(120, 149, 117, 0.38);
+  background: #fffbeb;
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
   border-radius: 16px;
   padding: 10px 16px;
   flex-shrink: 0;
@@ -5191,13 +5242,13 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #5c725a;
+  color: #92400e;
 }
 
 .dict-hero-score-val {
   font-size: 1.18rem;
   font-weight: 900;
-  color: #365234;
+  color: #991b1b;
 }
 
 .dict-track-tabs {
@@ -5206,14 +5257,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   flex-wrap: wrap;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px dashed rgba(120, 149, 117, 0.34);
+  border-top: 1px dashed rgba(217, 119, 6, 0.34);
 }
 
 .dict-track-btn {
   appearance: none;
-  border: 1.5px solid rgba(120, 149, 117, 0.42);
-  background: #f7f9ee;
-  color: #3a5038;
+  border: 1.5px solid rgba(185, 28, 28, 0.32);
+  background: #fffbeb;
+  color: #7f1d1d;
   border-radius: 14px;
   padding: 9px 14px;
   font-family: var(--font-sans);
@@ -5227,14 +5278,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 }
 
 .dict-track-btn:hover {
-  background: #eef2df;
+  background: #fef3c7;
 }
 
 .dict-track-btn.active {
-  background: #4b6848;
-  color: #ffffff;
-  border-color: #3b5539;
-  box-shadow: 0 8px 18px -6px rgba(59, 85, 57, 0.45);
+  background: #991b1b;
+  color: #fffbeb;
+  border-color: #7f1d1d;
+  box-shadow: 0 8px 18px -6px rgba(153, 27, 27, 0.45);
 }
 
 .dict-track-done-pill {
@@ -5242,13 +5293,13 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(120, 149, 117, 0.18);
-  color: #375135;
+  background: rgba(185, 28, 28, 0.14);
+  color: #88131a;
 }
 
 .dict-track-btn.active .dict-track-done-pill {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: rgba(254, 240, 138, 0.24);
+  color: #fef9c3;
 }
 
 .dict-track-info-row {
@@ -5263,25 +5314,25 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-track-desc {
   margin: 0;
   font-size: 0.82rem;
-  color: #546852;
+  color: #6b3b3f;
   font-weight: 600;
 }
 
 .dict-full-audio-wrap {
   margin-top: 10px;
   padding: 10px 12px;
-  background: #f4f6e8;
+  background: #fffbeb;
   border-radius: 14px;
-  border: 1px solid rgba(120, 149, 117, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.3);
 }
 
 /* Sentence Jump Strip */
 .dict-nav-card {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1.5px solid rgba(120, 149, 117, 0.34);
+  background: rgba(255, 253, 247, 0.94);
+  border: 1.5px solid rgba(217, 119, 6, 0.3);
   border-radius: 20px;
   padding: 14px 16px;
-  box-shadow: 0 8px 20px rgba(55, 79, 53, 0.08);
+  box-shadow: 0 8px 20px rgba(136, 19, 26, 0.08);
 }
 
 .dict-nav-head {
@@ -5296,7 +5347,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-nav-title {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #4f634d;
+  color: #6b3b3f;
 }
 
 .dict-nav-progress {
@@ -5320,9 +5371,9 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   height: 34px;
   padding: 0 8px;
   border-radius: 10px;
-  border: 1.5px solid rgba(120, 149, 117, 0.34);
-  background: #f9faf3;
-  color: #3f543d;
+  border: 1.5px solid rgba(185, 28, 28, 0.25);
+  background: #fffdf7;
+  color: #6b1d24;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 800;
@@ -5336,8 +5387,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 
 .dict-sent-pill:hover {
   transform: translateY(-1px);
-  border-color: #789575;
-  background: #edf1de;
+  border-color: #b91c1c;
+  background: #fef3c7;
 }
 
 .dict-sent-pill.is-partial {
@@ -5353,20 +5404,20 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 }
 
 .dict-sent-pill.is-active {
-  background: #4b6848;
-  border-color: #2f472d;
-  color: #ffffff;
-  box-shadow: 0 5px 12px rgba(59, 85, 57, 0.36);
+  background: #991b1b;
+  border-color: #7f1d1d;
+  color: #fffbeb;
+  box-shadow: 0 5px 12px rgba(153, 27, 27, 0.36);
   transform: scale(1.06);
 }
 
 /* Active Sentence Dictation Card */
 .dict-sentence-card {
   background: #ffffff;
-  border: 1.5px solid rgba(120, 149, 117, 0.42);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
   border-radius: 24px;
   padding: 20px;
-  box-shadow: 0 18px 40px -14px rgba(48, 72, 46, 0.18);
+  box-shadow: 0 18px 40px -14px rgba(127, 29, 29, 0.16);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -5396,8 +5447,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-num-badge {
   font-size: 0.82rem;
   font-weight: 900;
-  color: #ffffff;
-  background: linear-gradient(135deg, #4b6848 0%, #789575 100%);
+  color: #fffbeb;
+  background: linear-gradient(135deg, #88131a 0%, #c81e2b 100%);
   padding: 5px 12px;
   border-radius: 999px;
 }
@@ -5405,9 +5456,9 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-blank-badge {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #364e34;
-  background: #e5e8ce;
-  border: 1px solid rgba(120, 149, 117, 0.4);
+  color: #88131a;
+  background: #fef3c7;
+  border: 1px solid rgba(217, 119, 6, 0.4);
   padding: 5px 12px;
   border-radius: 999px;
 }
@@ -5424,8 +5475,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 
 /* Audio Player Dock */
 .dict-player-dock {
-  background: linear-gradient(135deg, #f3f5e7 0%, #e7ebd3 100%);
-  border: 1.5px solid rgba(120, 149, 117, 0.36);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
   border-radius: 18px;
   padding: 14px 16px;
   display: flex;
@@ -5443,7 +5494,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-play-btn {
   appearance: none;
   border: none;
-  background: linear-gradient(135deg, #3c5939 0%, #61805e 100%);
+  background: linear-gradient(135deg, #88131a 0%, #c81e2b 100%);
   color: #ffffff;
   border-radius: 999px;
   padding: 11px 20px;
@@ -5454,7 +5505,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(56, 84, 53, 0.32);
+  box-shadow: 0 8px 20px rgba(153, 27, 27, 0.32);
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
@@ -5470,9 +5521,9 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 
 .dict-replay-btn {
   appearance: none;
-  border: 1.5px solid rgba(120, 149, 117, 0.52);
+  border: 1.5px solid rgba(185, 28, 28, 0.38);
   background: #ffffff;
-  color: #365034;
+  color: #88131a;
   border-radius: 999px;
   padding: 10px 16px;
   font-family: var(--font-sans);
@@ -5486,7 +5537,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 }
 
 .dict-replay-btn:hover {
-  background: #f5f7ea;
+  background: #fef2f2;
   transform: translateY(-1px);
 }
 
@@ -5494,8 +5545,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(120, 149, 117, 0.35);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(217, 119, 6, 0.35);
   border-radius: 999px;
   padding: 3px;
   margin-left: auto;
@@ -5505,7 +5556,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   appearance: none;
   border: none;
   background: transparent;
-  color: #465d44;
+  color: #7f1d1d;
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 800;
@@ -5516,8 +5567,8 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 }
 
 .dict-speed-btn.active {
-  background: #4b6848;
-  color: #ffffff;
+  background: #991b1b;
+  color: #fffbeb;
 }
 
 .dict-progress-row {
@@ -5539,12 +5590,12 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   width: 3px;
   height: 5px;
   border-radius: 3px;
-  background: #789575;
+  background: #d97706;
   transition: height 0.2s ease;
 }
 
 .dict-wave-bars.is-playing span {
-  background: #3d5d3a;
+  background: #b91c1c;
   animation: dictWaveAnim 0.75s ease-in-out infinite alternate;
 }
 
@@ -5561,14 +5612,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   flex: 1;
   height: 8px;
   border-radius: 999px;
-  background: rgba(120, 149, 117, 0.25);
+  background: rgba(185, 28, 28, 0.18);
   overflow: hidden;
 }
 
 .dict-audio-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #4b6848 0%, #789575 100%);
+  background: linear-gradient(90deg, #991b1b 0%, #f59e0b 100%);
   transition: width 0.08s linear;
 }
 
@@ -5576,14 +5627,14 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #465d44;
+  color: #7f1d1d;
   white-space: nowrap;
 }
 
 /* Blank Slots Display Grid */
 .dict-blanks-section {
-  background: #f9faf3;
-  border: 1.5px solid rgba(120, 149, 117, 0.32);
+  background: #fffdf7;
+  border: 1.5px solid rgba(217, 119, 6, 0.3);
   border-radius: 18px;
   padding: 15px 16px;
 }
@@ -5591,7 +5642,7 @@ body.mode-hub .unit-pill-card.active .unit-art-watermark {
 .dict-blanks-label {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #4b6049;
+  color: #6b3b3f;
   margin-bottom: 12px;
 }
 

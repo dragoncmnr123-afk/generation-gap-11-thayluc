@@ -1889,7 +1889,7 @@
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ["#ff8233", "#f16524", "#fdac55", "#dc2626", "#15996c", "#ffffff"];
+    const colors = ["#dc2626", "#facc15", "#f59e0b", "#f472b6", "#fde047", "#ffffff"];
     const pieces = Array.from({ length: 85 }, () => ({
       x: Math.random() * canvas.width,
       y: -20 - Math.random() * 160,
@@ -3348,7 +3348,7 @@
       const u = units[currentHubUnitIdx] || units[0];
       if (!u) return;
       if (document.body.classList.contains("mode-hub")) {
-        document.body.style.backgroundColor = u.themeColor || "#122b34";
+        document.body.style.backgroundColor = u.themeColor || "#7c0e19";
         if (themeColorMeta && u.themeColor) themeColorMeta.setAttribute("content", u.themeColor);
       }
     }
@@ -4339,7 +4339,7 @@
       document.body.classList.remove("mode-hub");
       document.body.classList.add("mode-unit");
       document.body.style.backgroundColor = "";
-      if (themeColorMeta) themeColorMeta.setAttribute("content", "#789575");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", "#991b1b");
 
       if (el.unitHubScreen) el.unitHubScreen.classList.add("hidden");
       if (el.unitDetailShell) el.unitDetailShell.classList.remove("hidden");

@@ -3349,7 +3349,6 @@
       if (!u) return;
       if (document.body.classList.contains("mode-hub")) {
         document.body.style.backgroundColor = u.themeColor || "#7c0e19";
-        document.body.classList.toggle("hub-unit-6", u.id === "unit-6");
         if (themeColorMeta && u.themeColor) themeColorMeta.setAttribute("content", u.themeColor);
       }
     }
@@ -3360,7 +3359,7 @@
         try { el.dictFullAudioPlayer.pause(); } catch (_) {}
       }
       activeUnitId = null;
-      document.body.classList.remove("mode-unit", "in-unit-2", "in-unit-6");
+      document.body.classList.remove("mode-unit", "in-unit-2");
       document.body.classList.add("mode-hub");
       if (el.unitHubScreen) el.unitHubScreen.classList.remove("hidden");
       if (el.unitDetailShell) el.unitDetailShell.classList.add("hidden");
@@ -4337,9 +4336,8 @@
       const unit = findUnitMetaById(unitId);
       if (!unit) return;
       activeUnitId = unit.id;
-      document.body.classList.remove("mode-hub", "hub-unit-6");
+      document.body.classList.remove("mode-hub");
       document.body.classList.add("mode-unit");
-      document.body.classList.toggle("in-unit-6", unit.id === "unit-6");
       document.body.style.backgroundColor = "";
       if (themeColorMeta) themeColorMeta.setAttribute("content", "#991b1b");
 

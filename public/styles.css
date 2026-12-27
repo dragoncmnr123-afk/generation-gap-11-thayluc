@@ -2240,7 +2240,7 @@ html.no-js .noel-welcome {
   box-shadow: inset 0 0 0 4px rgba(127, 29, 29, 0.25), inset 0 0 0 5px rgba(253, 224, 71, 0.16);
 }
 
-/* Big Proportional Red-Gold Lantern Canopy + Center "ĐINH MÙI 2027" Golden Medallion */
+/* Big Symmetrical Glowing Red-Gold Lantern Canopy + Center "ĐINH MÙI 2027" Golden Medallion */
 .tet-canopy {
   position: absolute;
   top: 0;
@@ -2251,18 +2251,14 @@ html.no-js .noel-welcome {
   justify-content: space-between;
   pointer-events: none;
   z-index: 15;
-  padding: 0 clamp(6px, 2vw, 34px);
+  padding: 0 clamp(140px, 15vw, 230px);
 }
 
 .tet-canopy-side {
-  width: clamp(118px, 21vw, 250px);
+  width: clamp(135px, 21vw, 275px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 10px 20px rgba(45, 4, 8, 0.45));
-}
-
-.tet-canopy-left {
-  margin-top: 34px;
+  filter: drop-shadow(0 8px 22px rgba(254, 240, 138, 0.32)) drop-shadow(0 12px 24px rgba(45, 4, 8, 0.48));
 }
 
 .tet-center-plaque {
@@ -2289,14 +2285,23 @@ html.no-js .noel-welcome {
   animation-delay: -2.2s;
 }
 
+.tet-lantern-aura {
+  animation: tetAuraPulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes tetAuraPulse {
+  0% { opacity: 0.68; }
+  100% { opacity: 1; }
+}
+
 @keyframes tetLanternSway {
   0%, 100% {
-    transform: rotate(-2.8deg);
-    filter: drop-shadow(0 6px 14px rgba(250, 204, 21, 0.3));
+    transform: rotate(-2.4deg);
+    filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.45)) drop-shadow(0 8px 18px rgba(245, 158, 11, 0.35));
   }
   50% {
-    transform: rotate(2.8deg);
-    filter: drop-shadow(0 10px 20px rgba(254, 240, 138, 0.58));
+    transform: rotate(2.4deg);
+    filter: drop-shadow(0 0 24px rgba(254, 249, 195, 0.82)) drop-shadow(0 10px 26px rgba(250, 204, 21, 0.58));
   }
 }
 
@@ -2311,17 +2316,14 @@ html.no-js .noel-welcome {
     border-radius: 14px;
   }
   .tet-canopy {
-    padding: 0 8px;
+    padding: 0 6px;
   }
   .tet-canopy-side {
-    width: clamp(84px, 23vw, 124px);
-    margin-top: calc(36px + env(safe-area-inset-top, 0px));
-  }
-  .tet-canopy-left {
-    margin-top: calc(44px + env(safe-area-inset-top, 0px));
+    width: clamp(94px, 24vw, 130px);
+    margin-top: calc(40px + env(safe-area-inset-top, 0px));
   }
   .tet-center-plaque {
-    width: clamp(174px, 48vw, 230px);
+    width: clamp(174px, 47vw, 228px);
     margin-top: calc(42px + env(safe-area-inset-top, 0px));
   }
 }
@@ -4997,10 +4999,11 @@ body.mode-unit .u044-cue-tag {
   top: 0;
   left: 0;
   width: 100%;
-  height: 70px;
+  height: 112px;
+  overflow: visible;
   pointer-events: none;
   z-index: 6;
-  opacity: 0.95;
+  opacity: 0.98;
 }
 
 .hub-xmas-lights .bulb {
@@ -7218,187 +7221,5 @@ body.mode-unit .topbar-student-chip {
     padding: 15px 14px;
     font-size: 0.93rem;
   }
-}
-
-/* ==========================================================================
-   UNIT 6 — VIETNAMESE TẾT CUSTOM BACKDROP (CRISP ON HUB -> FROSTED MIRROR BLUR IN EXERCISES!)
-   ========================================================================== */
-body.mode-hub.hub-unit-6 {
-  background-color: #8b111a;
-  background-image:
-    linear-gradient(180deg, rgba(69, 10, 10, 0.24) 0%, rgba(69, 10, 10, 0.36) 100%),
-    url("/icons/unit6-tet-bg.jpg?v=tet2");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-}
-
-body.mode-hub .unit-card-cover-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body.mode-hub .unit-pill-card.active .unit-card-cover-img {
-  transform: scale(1.03);
-}
-
-/* Inside Unit 6 (Doing Exercises): Fixed Background Image + Frosted Mirror Blur Effect! */
-body.mode-unit.in-unit-6 {
-  position: relative;
-  background-color: #7c0c16;
-  background-image: none;
-}
-
-body.mode-unit.in-unit-6::before {
-  content: "";
-  position: fixed;
-  inset: -24px;
-  z-index: -2;
-  background-image: url("/icons/unit6-tet-bg.jpg?v=tet2");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  filter: blur(12px) saturate(1.18) brightness(0.92);
-  transform: scale(1.06);
-  pointer-events: none;
-}
-
-/* Subtle glossy mirror frost overlay over the blurred Unit 6 background */
-body.mode-unit.in-unit-6::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 20% 12%, rgba(255, 250, 235, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 82% 84%, rgba(253, 224, 71, 0.16) 0%, transparent 48%),
-    linear-gradient(155deg, rgba(255, 248, 236, 0.22) 0%, rgba(124, 12, 22, 0.26) 100%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  pointer-events: none;
-}
-
-/* Frosted-Glass Mirror Cards inside Unit 6 Exercise Workspace */
-body.mode-unit.in-unit-6 .brand-topbar {
-  background: linear-gradient(90deg, rgba(114, 11, 20, 0.82) 0%, rgba(185, 28, 28, 0.78) 55%, rgba(145, 16, 24, 0.84) 100%);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border-bottom: 1.5px solid rgba(254, 240, 138, 0.48);
-}
-
-body.mode-unit.in-unit-6 .btn-back-hub,
-body.mode-unit.in-unit-6 .unit-crumb-pill {
-  background: rgba(255, 252, 245, 0.78);
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  border: 1.5px solid rgba(255, 235, 190, 0.72);
-  box-shadow: 0 8px 20px rgba(69, 10, 10, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-}
-
-body.mode-unit.in-unit-6 .student-profile-card,
-body.mode-unit.in-unit-6 .vocab-stage-panel,
-body.mode-unit.in-unit-6 .unit-placeholder-card,
-body.mode-unit.in-unit-6 .dict-hero-card,
-body.mode-unit.in-unit-6 .dict-nav-card,
-body.mode-unit.in-unit-6 .dict-sentence-card {
-  background: rgba(255, 252, 246, 0.82);
-  backdrop-filter: blur(20px) saturate(155%);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  border: 1.5px solid rgba(255, 236, 196, 0.78);
-  box-shadow:
-    0 20px 44px -10px rgba(69, 10, 10, 0.28),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.88);
-}
-
-/* Frosted Imperial Crimson Glass for Unit 6 Vocab Hero Banner (high-contrast white & gold text!) */
-body.mode-unit.in-unit-6 .vocab-hero-card {
-  background: linear-gradient(135deg, rgba(114, 11, 20, 0.84) 0%, rgba(168, 22, 34, 0.78) 100%);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  border: 1.5px solid rgba(253, 224, 71, 0.52);
-  box-shadow:
-    0 20px 44px -10px rgba(45, 4, 8, 0.42),
-    inset 0 1.5px 0 rgba(254, 240, 138, 0.35);
-}
-
-body.mode-unit.in-unit-6 .vocab-eyebrow {
-  background: rgba(254, 240, 138, 0.22);
-  color: #fef08a;
-  border-color: rgba(253, 224, 71, 0.45);
-}
-
-body.mode-unit.in-unit-6 .vocab-hero-score {
-  background: rgba(69, 10, 10, 0.48);
-  border: 1px solid rgba(253, 224, 71, 0.42);
-}
-
-body.mode-unit.in-unit-6 .vocab-hero-score-label {
-  color: #fde68a;
-}
-
-body.mode-unit.in-unit-6 .vocab-hero-score-val {
-  color: #ffffff;
-}
-
-body.mode-unit.in-unit-6 .vocab-hero-score-sub {
-  color: #fef3c7;
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn {
-  background: rgba(69, 10, 10, 0.42);
-  border-color: rgba(253, 224, 71, 0.34);
-  color: #fffbeb;
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn .vstage-num {
-  color: #fde047;
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn .vstage-sub {
-  color: rgba(255, 251, 235, 0.86);
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn.active {
-  background: rgba(255, 253, 248, 0.96);
-  border-color: #fde047;
-  color: #2a1215;
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn.active .vstage-num {
-  color: #991b1b;
-}
-
-body.mode-unit.in-unit-6 .vocab-stage-btn.active .vstage-sub {
-  color: #5c3135;
-}
-
-body.mode-unit.in-unit-6 .unit-skill-tab {
-  background: rgba(255, 252, 246, 0.76);
-  backdrop-filter: blur(16px) saturate(145%);
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  border: 1.5px solid rgba(255, 235, 192, 0.72);
-  box-shadow: 0 10px 24px rgba(69, 10, 10, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-}
-
-body.mode-unit.in-unit-6 .unit-skill-tab.active {
-  background: linear-gradient(135deg, rgba(136, 19, 26, 0.92) 0%, rgba(200, 30, 43, 0.92) 100%);
-  border-color: rgba(253, 224, 71, 0.85);
-}
-
-body.mode-unit.in-unit-6 .vfc-face,
-body.mode-unit.in-unit-6 .vcloze-bank-box,
-body.mode-unit.in-unit-6 .vcloze-passage,
-body.mode-unit.in-unit-6 .vconf-card,
-body.mode-unit.in-unit-6 .vlist-table-wrap,
-body.mode-unit.in-unit-6 .vmatch-col {
-  background: rgba(255, 253, 249, 0.86);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border-color: rgba(232, 181, 102, 0.55);
 }
 

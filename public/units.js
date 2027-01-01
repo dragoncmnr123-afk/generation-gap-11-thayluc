@@ -13,7 +13,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#53132b",
     cardArtBg: "radial-gradient(circle at 50% 30%, #fb7185 0%, #be123c 48%, #4c0519 100%)",
     icon: "🌿",
-    coverImage: "/icons/unit01-bg.webp?v=tet4",
+    coverImage: "/icons/unit01-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -28,7 +28,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#5b2416",
     cardArtBg: "radial-gradient(circle at 50% 24%, #fde047 0%, #dc2626 44%, #4c0710 95%)",
     icon: "🌉",
-    coverImage: "/icons/unit02-bg.webp?v=tet4",
+    coverImage: "/icons/unit02-bg.webp?v=tet5",
     ready: true,
     defaultSkill: "grammar",
     questionCount: 20,
@@ -44,7 +44,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#14223b",
     cardArtBg: "radial-gradient(circle at 50% 28%, #93c5fd 0%, #1d4ed8 56%, #0f172a 100%)",
     icon: "🏙️",
-    coverImage: "/icons/unit03-bg.webp?v=tet4",
+    coverImage: "/icons/unit03-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -59,7 +59,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#2f0f54",
     cardArtBg: "radial-gradient(circle at 50% 22%, #e9d5ff 0%, #7e22ce 48%, #2e0634 100%)",
     icon: "🌏",
-    coverImage: "/icons/unit04-bg.webp?v=tet4",
+    coverImage: "/icons/unit04-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -74,7 +74,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#592408",
     cardArtBg: "radial-gradient(circle at 50% 26%, #fde68a 0%, #b45309 50%, #451a03 100%)",
     icon: "🌍",
-    coverImage: "/icons/unit05-bg.webp?v=tet4",
+    coverImage: "/icons/unit05-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -89,7 +89,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#5e0d14",
     cardArtBg: "radial-gradient(circle at 50% 26%, #f87171 0%, #991b1b 48%, #450a0a 100%)",
     icon: "🏛️",
-    coverImage: "/icons/unit06-bg.webp?v=tet4",
+    coverImage: "/icons/unit06-bg.webp?v=tet5",
     ready: true,
     defaultSkill: "vocab",
     questionCount: 30,
@@ -105,7 +105,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#0f2b5c",
     cardArtBg: "radial-gradient(circle at 50% 26%, #93c5fd 0%, #1d4ed8 48%, #0f1738 100%)",
     icon: "🎓",
-    coverImage: "/icons/unit07-bg.webp?v=tet4",
+    coverImage: "/icons/unit07-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -120,7 +120,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#4d2c42",
     cardArtBg: "radial-gradient(circle at 50% 26%, #f9a8d4 0%, #9d174d 50%, #3a0b26 100%)",
     icon: "🧭",
-    coverImage: "/icons/unit08-bg.webp?v=tet4",
+    coverImage: "/icons/unit08-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -135,7 +135,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#0c2f3f",
     cardArtBg: "radial-gradient(circle at 50% 26%, #7dd3fc 0%, #0369a1 50%, #0b1d2e 100%)",
     icon: "🤝",
-    coverImage: "/icons/unit09-bg.webp?v=tet4",
+    coverImage: "/icons/unit09-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"
@@ -150,7 +150,7 @@ window.UNIT_CAROUSEL_DATA = [
     themeColor: "#103319",
     cardArtBg: "radial-gradient(circle at 50% 26%, #bef264 0%, #15803d 50%, #0a2415 100%)",
     icon: "🌳",
-    coverImage: "/icons/unit10-bg.webp?v=tet4",
+    coverImage: "/icons/unit10-bg.webp?v=tet5",
     ready: false,
     questionCount: 0,
     badgeText: "Sắp cập nhật"

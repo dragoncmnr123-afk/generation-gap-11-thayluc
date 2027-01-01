@@ -1,9 +1,9 @@
 /* Service Worker for English 11 — Offline-Ready Standalone App (iOS & Android) */
-const CACHE_NAME = "english11-app-tet6";
+const CACHE_NAME = "english11-app-tet7";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/styles.css?v=tet6",
+  "/styles.css?v=tet7",
   "/units.js?v=tet5",
   "/listening-data.js?v=tet4",
   "/vocab-data.js?v=tet4",

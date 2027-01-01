@@ -2606,13 +2606,14 @@ html:not(.tet-rings-js) .tet-motif-spin {
 }
 
 .tet-arc-top-text {
-  font-size: 55px;
-  letter-spacing: 12px;
+  font-size: 58px;
+  letter-spacing: 46px;
 }
 
 .tet-arc-bottom-text {
-  font-size: 50px;
-  letter-spacing: 6.5px;
+  font-size: 53px;
+  letter-spacing: 22px;
+  word-spacing: 10px;
 }
 
 .tet-fox-rig {
@@ -2701,14 +2702,6 @@ html:not(.tet-rings-js) .tet-motif-spin {
   }
   .tet-emblem-wrap {
     width: min(50vh, 356px, 90vw);
-  }
-  .tet-arc-top-text {
-    font-size: 56px;
-    letter-spacing: 11px;
-  }
-  .tet-arc-bottom-text {
-    font-size: 50px;
-    letter-spacing: 5.5px;
   }
 }
 

@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="/icons/tet-fox-body.png?v=tet4" fetchpriority="high" />
-  <link rel="preload" as="image" href="/icons/tet-fox-arm.png?v=tet4" fetchpriority="high" />
-  <link rel="preload" as="image" href="/icons/tet-fox-blink.png?v=tet4" fetchpriority="high" />
+  <link rel="preload" as="image" href="/icons/tet-goat-body.png?v=tet6" fetchpriority="high" />
+  <link rel="preload" as="image" href="/icons/tet-goat-arm.png?v=tet6" fetchpriority="high" />
+  <link rel="preload" as="image" href="/icons/tet-goat-blink.png?v=tet6" fetchpriority="high" />
   <link rel="preload" as="image" href="/icons/tet-mai-branch.png?v=tet4" />
   <link rel="preload" as="image" href="/icons/tet-dao-branch.png?v=tet4" />
-  <link rel="stylesheet" href="/styles.css?v=tet4" />
+  <link rel="stylesheet" href="/styles.css?v=tet6" />
   <script>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("js-enabled");</script>
 </head>
 <body class="mode-hub">
@@ -213,12 +213,12 @@
       </a>
     </header>
 
-    <!-- Center Tết Circular Emblem: Arched "GLOBAL" (top) + "SUCCESS 11" (bottom) + Ornate Gold Border + Waving & Blinking 3D Fox -->
+    <!-- Center Tết Circular Emblem: Arched "GLOBAL" (top) + "SUCCESS 11" (bottom) + Randomly Rotating Ornate Gold Rings & Patterns + Waving & Blinking 3D Đinh Mùi Baby Goat -->
     <div class="noel-fox-stage tet-emblem-stage" aria-hidden="true">
       <div class="tet-emblem-wrap">
         <div class="noel-xmas-halo"></div>
-        <!-- Ornate Tết Circular Crest + Curved Arc Text ("GLOBAL" above fox, "SUCCESS 11" below fox) -->
-        <svg class="tet-arc-svg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <!-- Ornate Tết Circular Crest with Multi-Layer Randomly Rotating Rings & Vietnamese Motifs -->
+        <svg id="tetEmblemSvg" class="tet-arc-svg" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="tetArcGold" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#FFFDF0"/>
@@ -231,78 +231,159 @@
               <stop offset="70%" stop-color="#F59E0B"/>
               <stop offset="100%" stop-color="#FEF08A"/>
             </linearGradient>
+            <radialGradient id="tetInnerGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FDE047" stop-opacity="0.18"/>
+              <stop offset="68%" stop-color="#F59E0B" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#7C0C16" stop-opacity="0"/>
+            </radialGradient>
             <filter id="tetArcGlow" x="-16%" y="-16%" width="132%" height="132%">
               <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#450A0A" flood-opacity="0.72"/>
-              <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FDE047" flood-opacity="0.38"/>
+              <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FDE047" flood-opacity="0.42"/>
             </filter>
-            <!-- Top Arc (clockwise over fox head -> GLOBAL) -->
+            <!-- Top Arc (clockwise over goat head -> GLOBAL) -->
             <path id="tetArcTop" d="M 88,320 A 232,232 0 1,1 552,320" />
-            <!-- Bottom Arc (counter-clockwise under fox shoes -> SUCCESS 11 left-to-right) -->
+            <!-- Bottom Arc (counter-clockwise under goat shoes -> SUCCESS 11 left-to-right) -->
             <path id="tetArcBottom" d="M 52,320 A 268,268 0 1,0 588,320" />
+            <!-- Reusable Vietnamese Tết Petal & Cloud Motif -->
+            <g id="tetFiligreeUnit">
+              <path d="M 0,-252 C 7,-244 7,-236 0,-230 C -7,-236 -7,-244 0,-252 Z" fill="none" stroke="#FEF08A" stroke-width="1.2"/>
+              <circle cx="0" cy="-241" r="1.8" fill="#FDE047"/>
+              <path d="M -14,-245 Q -7,-252 0,-252 Q 7,-252 14,-245" fill="none" stroke="#FACC15" stroke-width="0.95" opacity="0.8"/>
+            </g>
+            <!-- Reusable Inner Sunburst Lotus Ray -->
+            <g id="tetLotusRay">
+              <path d="M 0,-188 Q 10,-168 0,-152 Q -10,-168 0,-188 Z" fill="none" stroke="#FEF08A" stroke-width="1.15"/>
+              <circle cx="0" cy="-170" r="2" fill="#FDE047"/>
+            </g>
           </defs>
 
-          <!-- Outer Vietnamese Tết Ornate Double Gold Ring Frame -->
-          <circle cx="320" cy="320" r="304" fill="none" stroke="url(#tetRingGold)" stroke-width="3.2" opacity="0.88"/>
-          <circle cx="320" cy="320" r="293" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.72"/>
-          <!-- Inner Subtle Golden Halo Ring Framing the Fox -->
-          <circle cx="320" cy="320" r="206" fill="rgba(254, 240, 138, 0.05)" stroke="url(#tetRingGold)" stroke-width="1.8" opacity="0.62"/>
-          <circle cx="320" cy="320" r="198" fill="none" stroke="#FDE047" stroke-width="1" stroke-dasharray="6 8" opacity="0.45"/>
+          <!-- Centered Coordinate Space (0,0) = (320,320) so every rotating ring pivots cleanly in all browsers -->
+          <g transform="translate(320 320)">
+            <!-- Layer 1: Subtle Inner Tết Lotus-Sunburst Mandala Pattern (rotates randomly behind goat) -->
+            <g class="tet-spin-layer tet-spin-mandala" data-spin-role="inner-mandala">
+              <circle cx="0" cy="0" r="192" fill="url(#tetInnerGlow)"/>
+              <g opacity="0.22">
+                <use href="#tetLotusRay" transform="rotate(0)"/>
+                <use href="#tetLotusRay" transform="rotate(30)"/>
+                <use href="#tetLotusRay" transform="rotate(60)"/>
+                <use href="#tetLotusRay" transform="rotate(90)"/>
+                <use href="#tetLotusRay" transform="rotate(120)"/>
+                <use href="#tetLotusRay" transform="rotate(150)"/>
+                <use href="#tetLotusRay" transform="rotate(180)"/>
+                <use href="#tetLotusRay" transform="rotate(210)"/>
+                <use href="#tetLotusRay" transform="rotate(240)"/>
+                <use href="#tetLotusRay" transform="rotate(270)"/>
+                <use href="#tetLotusRay" transform="rotate(300)"/>
+                <use href="#tetLotusRay" transform="rotate(330)"/>
+              </g>
+            </g>
 
-          <!-- Traditional Vietnamese Tết Corner & Side Ornaments (Top/Bottom Cloud Medallions + Left/Right Hoa Mai Dividers) -->
-          <!-- Top Ornate Gold Diamond Accent -->
-          <g transform="translate(320 16)">
-            <polygon points="0,-10 10,0 0,10 -10,0" fill="#991B1B" stroke="#FEF08A" stroke-width="2"/>
-            <circle cx="0" cy="0" r="3.2" fill="#FEF08A"/>
-          </g>
-          <!-- Bottom Ornate Gold Diamond Accent -->
-          <g transform="translate(320 624)">
-            <polygon points="0,-10 10,0 0,10 -10,0" fill="#991B1B" stroke="#FEF08A" stroke-width="2"/>
-            <circle cx="0" cy="0" r="3.2" fill="#FEF08A"/>
-          </g>
-          <!-- Left Hoa Mai Blossom & Lucky Coin Divider -->
-          <g transform="translate(46 320)">
-            <circle cx="0" cy="0" r="18" fill="#7C0C16" stroke="url(#tetRingGold)" stroke-width="2.2"/>
-            <circle cx="0" cy="-6" r="4.2" fill="#FDE047"/>
-            <circle cx="5.7" cy="-1.9" r="4.2" fill="#FDE047"/>
-            <circle cx="3.5" cy="4.9" r="4.2" fill="#FDE047"/>
-            <circle cx="-3.5" cy="4.9" r="4.2" fill="#FDE047"/>
-            <circle cx="-5.7" cy="-1.9" r="4.2" fill="#FDE047"/>
-            <circle cx="0" cy="0" r="2.8" fill="#DC2626"/>
-          </g>
-          <!-- Right Hoa Mai Blossom & Lucky Coin Divider -->
-          <g transform="translate(594 320)">
-            <circle cx="0" cy="0" r="18" fill="#7C0C16" stroke="url(#tetRingGold)" stroke-width="2.2"/>
-            <circle cx="0" cy="-6" r="4.2" fill="#FDE047"/>
-            <circle cx="5.7" cy="-1.9" r="4.2" fill="#FDE047"/>
-            <circle cx="3.5" cy="4.9" r="4.2" fill="#FDE047"/>
-            <circle cx="-3.5" cy="4.9" r="4.2" fill="#FDE047"/>
-            <circle cx="-5.7" cy="-1.9" r="4.2" fill="#FDE047"/>
-            <circle cx="0" cy="0" r="2.8" fill="#DC2626"/>
+            <!-- Layer 2: Traditional Tết Floral & Cloud Filigree Halo Band (rotates randomly behind text band) -->
+            <g class="tet-spin-layer tet-spin-filigree" data-spin-role="tet-filigree">
+              <g opacity="0.26">
+                <use href="#tetFiligreeUnit" transform="rotate(0)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(30)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(60)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(90)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(120)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(150)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(180)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(210)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(240)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(270)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(300)"/>
+                <use href="#tetFiligreeUnit" transform="rotate(330)"/>
+              </g>
+            </g>
+
+            <!-- Layer 3: Outer Grand Golden Circle + Diamonds + 4-Point Tết Stars (rotates randomly) -->
+            <g class="tet-spin-layer tet-spin-outer" data-spin-role="outer-ring">
+              <circle cx="0" cy="0" r="304" fill="none" stroke="url(#tetRingGold)" stroke-width="3.4" opacity="0.92"/>
+              <!-- Top & Bottom Ornate Gold Diamond Medallions -->
+              <g transform="translate(0 -304)">
+                <polygon points="0,-11 11,0 0,11 -11,0" fill="#991B1B" stroke="#FEF08A" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="3.4" fill="#FEF08A"/>
+              </g>
+              <g transform="translate(0 304)">
+                <polygon points="0,-11 11,0 0,11 -11,0" fill="#991B1B" stroke="#FEF08A" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="3.4" fill="#FEF08A"/>
+              </g>
+              <!-- 4 Diagonal Golden Tết Sparkle Stars -->
+              <g fill="#FEF08A" opacity="0.94">
+                <path d="M215 -215 l3.2 -10 3.2 10 10 3.2 -10 3.2 -3.2 10 -3.2 -10 -10 -3.2 z"/>
+                <path d="M-215 -215 l3.2 -10 3.2 10 10 3.2 -10 3.2 -3.2 10 -3.2 -10 -10 -3.2 z"/>
+                <path d="M215 215 l3.2 -10 3.2 10 10 3.2 -10 3.2 -3.2 10 -3.2 -10 -10 -3.2 z"/>
+                <path d="M-215 215 l3.2 -10 3.2 10 10 3.2 -10 3.2 -3.2 10 -3.2 -10 -10 -3.2 z"/>
+              </g>
+            </g>
+
+            <!-- Layer 4: Outer Dotted Gold Pearl Ring (counter-rotates randomly) -->
+            <g class="tet-spin-layer tet-spin-pearl" data-spin-role="pearl-ring">
+              <circle cx="0" cy="0" r="293" fill="none" stroke="#FEF08A" stroke-width="2" stroke-dasharray="2.5 9.5" stroke-linecap="round" opacity="0.78"/>
+            </g>
+
+            <!-- Layer 5: Inner Solid Gold Halo Ring + 8 Golden Lotus Beads Framing the Baby Goat (rotates randomly) -->
+            <g class="tet-spin-layer tet-spin-inner" data-spin-role="inner-ring">
+              <circle cx="0" cy="0" r="206" fill="rgba(254, 240, 138, 0.04)" stroke="url(#tetRingGold)" stroke-width="2" opacity="0.72"/>
+              <g fill="#FEF08A" opacity="0.86">
+                <circle cx="0" cy="-206" r="3"/>
+                <circle cx="145.7" cy="-145.7" r="2.6"/>
+                <circle cx="206" cy="0" r="3"/>
+                <circle cx="145.7" cy="145.7" r="2.6"/>
+                <circle cx="0" cy="206" r="3"/>
+                <circle cx="-145.7" cy="145.7" r="2.6"/>
+                <circle cx="-206" cy="0" r="3"/>
+                <circle cx="-145.7" cy="-145.7" r="2.6"/>
+              </g>
+            </g>
+
+            <!-- Layer 6: Inner Dashed Gold Shimmer Ring (counter-rotates randomly) -->
+            <g class="tet-spin-layer tet-spin-dash" data-spin-role="inner-dash">
+              <circle cx="0" cy="0" r="198" fill="none" stroke="#FDE047" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.54"/>
+            </g>
+
+            <!-- Left Hoa Mai Blossom Lucky Coin Medallion (blossom spins randomly inside!) -->
+            <g transform="translate(-274 0)">
+              <circle cx="0" cy="0" r="19" fill="#7C0C16" stroke="url(#tetRingGold)" stroke-width="2.4"/>
+              <g class="tet-motif-spin" data-spin-role="mai-left">
+                <circle cx="0" cy="-6.2" r="4.3" fill="#FDE047"/>
+                <circle cx="5.9" cy="-1.9" r="4.3" fill="#FDE047"/>
+                <circle cx="3.6" cy="5.0" r="4.3" fill="#FDE047"/>
+                <circle cx="-3.6" cy="5.0" r="4.3" fill="#FDE047"/>
+                <circle cx="-5.9" cy="-1.9" r="4.3" fill="#FDE047"/>
+                <circle cx="0" cy="0" r="2.9" fill="#DC2626"/>
+              </g>
+            </g>
+
+            <!-- Right Hoa Mai Blossom Lucky Coin Medallion (blossom spins randomly inside!) -->
+            <g transform="translate(274 0)">
+              <circle cx="0" cy="0" r="19" fill="#7C0C16" stroke="url(#tetRingGold)" stroke-width="2.4"/>
+              <g class="tet-motif-spin" data-spin-role="mai-right">
+                <circle cx="0" cy="-6.2" r="4.3" fill="#FDE047"/>
+                <circle cx="5.9" cy="-1.9" r="4.3" fill="#FDE047"/>
+                <circle cx="3.6" cy="5.0" r="4.3" fill="#FDE047"/>
+                <circle cx="-3.6" cy="5.0" r="4.3" fill="#FDE047"/>
+                <circle cx="-5.9" cy="-1.9" r="4.3" fill="#FDE047"/>
+                <circle cx="0" cy="0" r="2.9" fill="#DC2626"/>
+              </g>
+            </g>
           </g>
 
-          <!-- Diagonal Golden Tết Blossom Sparkles on the Outer Crest -->
-          <g fill="#FEF08A" opacity="0.88">
-            <path d="M535 105 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 z"/>
-            <path d="M105 105 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 z"/>
-            <path d="M535 535 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 z"/>
-            <path d="M105 535 l3 -9 3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 z"/>
-          </g>
-
-          <!-- Arched Top Text: GLOBAL -->
+          <!-- Arched Top Text: GLOBAL (Always Crisp & Readable) -->
           <text class="tet-arc-text tet-arc-top-text" filter="url(#tetArcGlow)">
             <textPath href="#tetArcTop" startOffset="50%" text-anchor="middle">GLOBAL</textPath>
           </text>
-          <!-- Arched Bottom Text: SUCCESS 11 -->
+          <!-- Arched Bottom Text: SUCCESS 11 (Always Crisp & Readable) -->
           <text class="tet-arc-text tet-arc-bottom-text" filter="url(#tetArcGlow)">
             <textPath href="#tetArcBottom" startOffset="50%" text-anchor="middle">SUCCESS 11</textPath>
           </text>
         </svg>
 
-        <!-- Center Animated 3D Vietnamese Tết Fox (Inside the Circular Crest!) -->
+        <!-- Center Animated 3D Vietnamese Tết Đinh Mùi 2027 Baby Goat (Waving & Blinking!) -->
         <div class="tet-fox-rig">
           <img
-            src="/icons/tet-fox-body.png?v=tet4"
-            alt="Chú cáo 3D mặc áo dài Tết Đinh Mùi 2027 cầm bao lì xì và vẫy tay chào"
+            src="/icons/tet-goat-body.png?v=tet6"
+            alt="Chú dê con 3D mặc áo dài Tết Đinh Mùi 2027 cầm bao lì xì và vẫy tay chào"
             width="640"
             height="640"
             loading="eager"
@@ -311,7 +392,7 @@
             class="tet-fox-layer tet-fox-body"
           />
           <img
-            src="/icons/tet-fox-arm.png?v=tet4"
+            src="/icons/tet-goat-arm.png?v=tet6"
             alt=""
             width="640"
             height="640"
@@ -320,7 +401,7 @@
             class="tet-fox-layer tet-fox-arm"
           />
           <img
-            src="/icons/tet-fox-blink.png?v=tet4"
+            src="/icons/tet-goat-blink.png?v=tet6"
             alt=""
             width="640"
             height="640"
@@ -1404,6 +1485,6 @@
   <script src="/listening-data.js?v=tet4"></script>
   <script src="/vocab-data.js?v=tet4"></script>
   <script src="/data.js?v=tet4"></script>
-  <script src="/app.js?v=tet4"></script>
+  <script src="/app.js?v=tet6"></script>
 </body>
 </html>

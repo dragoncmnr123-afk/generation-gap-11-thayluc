@@ -4548,6 +4548,65 @@
       });
     });
 
+    function initTetRandomRingMotion() {
+      const welcomeEl = document.getElementById("noelWelcomeScreen");
+      const svgEl = document.getElementById("tetEmblemSvg");
+      if (!welcomeEl || !svgEl) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const specs = [
+        { role: "outer-ring", minDeg: 36, maxDeg: 135, minSec: 6.5, maxSec: 13.5 },
+        { role: "pearl-ring", minDeg: 55, maxDeg: 185, minSec: 5.5, maxSec: 11.5 },
+        { role: "tet-filigree", minDeg: 45, maxDeg: 160, minSec: 7.0, maxSec: 14.5 },
+        { role: "inner-ring", minDeg: 50, maxDeg: 175, minSec: 5.8, maxSec: 12.0 },
+        { role: "inner-dash", minDeg: 75, maxDeg: 230, minSec: 4.8, maxSec: 10.0 },
+        { role: "inner-mandala", minDeg: 42, maxDeg: 155, minSec: 6.8, maxSec: 13.8 },
+        { role: "mai-left", minDeg: 90, maxDeg: 290, minSec: 3.6, maxSec: 7.8 },
+        { role: "mai-right", minDeg: 90, maxDeg: 290, minSec: 3.6, maxSec: 7.8 }
+      ];
+      const easings = [
+        "cubic-bezier(0.45, 0.05, 0.55, 0.95)",
+        "cubic-bezier(0.37, 0, 0.63, 1)",
+        "cubic-bezier(0.42, 0, 0.28, 1)",
+        "cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+      ];
+
+      document.documentElement.classList.add("tet-rings-js");
+
+      specs.forEach((spec, idx) => {
+        const node = svgEl.querySelector(`[data-spin-role="${spec.role}"]`);
+        if (!node) return;
+        let currentAngle = Math.round((Math.random() - 0.5) * 40);
+        let lastDir = idx % 2 === 0 ? 1 : -1;
+        node.style.transform = `rotate(${currentAngle}deg)`;
+
+        function scheduleNextTurn(initialDelayMs) {
+          setTimeout(() => {
+            if (!document.body.contains(welcomeEl) || welcomeEl.classList.contains("hidden")) {
+              return;
+            }
+            // Random direction with higher chance to alternate for organic swirling feel
+            const dir = Math.random() < 0.62 ? -lastDir : lastDir;
+            lastDir = dir;
+            const delta = spec.minDeg + Math.random() * (spec.maxDeg - spec.minDeg);
+            const durSec = spec.minSec + Math.random() * (spec.maxSec - spec.minSec);
+            const pauseMs = 150 + Math.random() * 650;
+            const ease = easings[Math.floor(Math.random() * easings.length)];
+
+            currentAngle += dir * delta;
+            node.style.transition = `transform ${durSec.toFixed(2)}s ${ease}`;
+            node.style.transform = `rotate(${currentAngle.toFixed(1)}deg)`;
+
+            scheduleNextTurn(Math.round(durSec * 1000 + pauseMs));
+          }, initialDelayMs);
+        }
+
+        scheduleNextTurn(80 + idx * 110);
+      });
+    }
+
+    initTetRandomRingMotion();
+
     window.addEventListener("online", updateOnlineStatus);
     window.addEventListener("offline", updateOnlineStatus);
     updateOnlineStatus();

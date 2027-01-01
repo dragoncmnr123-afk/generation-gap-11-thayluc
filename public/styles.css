@@ -2548,6 +2548,51 @@ html.no-js .noel-welcome {
   pointer-events: none;
 }
 
+/* Randomly Rotating Concentric Tết Circles & Traditional Floral Motifs (pivoted cleanly at (0,0) inside translate(320 320)) */
+.tet-spin-layer,
+.tet-motif-spin {
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+html:not(.tet-rings-js) .tet-spin-outer {
+  animation: tetRingDriftCW 48s ease-in-out infinite;
+}
+
+html:not(.tet-rings-js) .tet-spin-pearl {
+  animation: tetRingDriftCCW 34s linear infinite;
+}
+
+html:not(.tet-rings-js) .tet-spin-filigree {
+  animation: tetRingDriftCW 56s ease-in-out infinite;
+}
+
+html:not(.tet-rings-js) .tet-spin-inner {
+  animation: tetRingDriftCCW 38s ease-in-out infinite;
+}
+
+html:not(.tet-rings-js) .tet-spin-dash {
+  animation: tetRingDriftCW 24s linear infinite;
+}
+
+html:not(.tet-rings-js) .tet-spin-mandala {
+  animation: tetRingDriftCCW 46s ease-in-out infinite;
+}
+
+html:not(.tet-rings-js) .tet-motif-spin {
+  animation: tetRingDriftCW 14s ease-in-out infinite;
+}
+
+@keyframes tetRingDriftCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes tetRingDriftCCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
 .tet-arc-text {
   font-family: "Inter", "Be Vietnam Pro", var(--font-sans);
   font-weight: 900;
@@ -2573,8 +2618,8 @@ html.no-js .noel-welcome {
 .tet-fox-rig {
   position: relative;
   z-index: 5;
-  width: 61%;
-  height: 61%;
+  width: 63.5%;
+  height: 63.5%;
   aspect-ratio: 1 / 1;
   will-change: transform;
   transform-origin: center bottom;
@@ -2597,10 +2642,10 @@ html.no-js .noel-welcome {
   z-index: 1;
 }
 
-/* Smooth Pixar-style waving right paw pivoted right at the red Áo Dài shoulder */
+/* Smooth Pixar-style waving right hand pivoted right at the baby goat's red Áo Dài shoulder */
 .tet-fox-arm {
   z-index: 2;
-  transform-origin: 37.8% 50.9%;
+  transform-origin: 39.62% 50.00%;
   will-change: transform;
   animation: tetFoxWave 2.1s ease-in-out infinite;
 }
